@@ -215,6 +215,14 @@ const isTasksHopCode = (code) => TASKS_HOP_GROW_CODES.has(code) || TASKS_HOP_SHR
 // factor: at the ceiling speed the graph doubles in about three quarters of a second.
 const TASKS_ZOOM_MOMENTUM_RATE = 0.0007;
 
+// Chrome and Safari report a trackpad wheel as wheelDeltaY === -3 * deltaY; a mouse notch breaks that ratio.
+// Firefox has no wheelDeltaY and reports a mouse notch in lines (deltaMode 1).
+// tasksIsMouseWheel({ deltaY: 100, wheelDeltaY: -120, deltaMode: 0 }) === true
+// tasksIsMouseWheel({ deltaY: 4, wheelDeltaY: -12, deltaMode: 0 }) === false
+function tasksIsMouseWheel(event) {
+    return event.wheelDeltaY ? event.wheelDeltaY !== -3 * event.deltaY : event.deltaMode !== 0;
+}
+
 const TASKS_EDGE_LABELS_VISIBLE_KEY = 'vyasa:tasks:edge-labels-visible';
 const TASKS_REFERENCE_EDGES_VISIBLE_KEY = 'vyasa:tasks:reference-edges-visible';
 
@@ -1731,6 +1739,33 @@ async function renderTasksGraphs(rootElement = document) {
             const lastLayoutRevisionKeyRef = React.useRef('');
             const lastGraphRevisionCauseRef = React.useRef('layout');
             const reactFlowApiRef = React.useRef(null);
+            // panOnScroll lets a trackpad swipe pan, but it also pans on a mouse wheel.
+            // A mouse wheel zooms around the cursor instead; pinch (ctrl+wheel) stays with React Flow.
+            React.useEffect(() => {
+                const onWheel = (event) => {
+                    const el = flowWrapperRef.current;
+                    if (event.defaultPrevented || !el?.contains(event.target) || event.ctrlKey || event.deltaX || !tasksIsMouseWheel(event)) return;
+                    if (!event.target.closest('.react-flow') || event.target.closest('.nowheel, .react-flow__panel')) return;
+                    const reactFlow = reactFlowApiRef.current;
+                    if (!reactFlow) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const viewport = reactFlow.getViewport();
+                    const nextZoom = Math.min(TASKS_GRAPH_MAX_ZOOM, Math.max(graphMinZoom, viewport.zoom * Math.pow(2, -event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.002))));
+                    if (nextZoom === viewport.zoom) return;
+                    const rect = el.getBoundingClientRect();
+                    const px = event.clientX - rect.left;
+                    const py = event.clientY - rect.top;
+                    reactFlow.setViewport({
+                        x: px - ((px - viewport.x) / viewport.zoom) * nextZoom,
+                        y: py - ((py - viewport.y) / viewport.zoom) * nextZoom,
+                        zoom: nextZoom,
+                    });
+                };
+                // The wrapper div remounts when the graph switches between slide and canvas mode.
+                window.addEventListener('wheel', onWheel, { capture: true, passive: false });
+                return () => window.removeEventListener('wheel', onWheel, { capture: true });
+            }, [graphMinZoom]);
             const searchInputRef = React.useRef(null);
             const prevExpandedCountRef = React.useRef(0);
             const groupToggleHoverIdRef = React.useRef('');
