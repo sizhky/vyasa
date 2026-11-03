@@ -69,7 +69,7 @@
     color: var(--vyasa-text);
     font-family: var(--vyasa-font-mono);
     font-size: var(--vyasa-text-base);
-    line-height: var(--vyasa-leading-prose);
+    line-height: var(--vyasa-leading-snug);
     resize: none;
     overflow-y: auto;
     outline: none;
