@@ -4820,8 +4820,7 @@ async function renderTasksGraphs(rootElement = document) {
                     row('Cmd + drag', 'lasso select'),
                     row('Alt + Shift + drag', 'append lasso selection'),
                     row('Two-finger scroll', 'pan'),
-                    row('Pinch / Cmd + wheel', 'zoom'),
-                    row('Drag canvas', 'pan'),
+                    row('Mouse wheel / pinch', 'zoom'),
                     sep(),
                     heading('Keys'),
                     row('D', 'toggle Git review'),
@@ -5055,7 +5054,7 @@ async function renderTasksGraphs(rootElement = document) {
                 }, 0);
             };
             // Trackpad gestures as on macOS: two-finger scroll pans, pinch zooms.
-            // A mouse wheel pans too; Cmd + wheel zooms (React Flow's zoom key).
+            // A trackpad swipe pans; the mouse-wheel zoom listener above takes a mouse wheel before React Flow.
             const flowViewportGestures = { panOnScroll: true, zoomOnPinch: true };
             const flowPointerHandlers = {
                 onClickCapture: focusNodeReferenceFromEvent,
