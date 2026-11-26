@@ -1,0 +1,40 @@
+@graph id=online-store-er title="Online store: entity-relationship diagram"
+hover_attrs=description,type,example
+default_open_depth=2
+color_by=kind
+
+@sources
+nodes=kg.nodes
+attrs=kg.attrs
+base:
+	edges=kg.edges
+palette=kg.palette
+
+@relations
+places color=relation.places
+contains color=relation.contains
+references color=relation.references
+settles color=relation.settles
+ships_to color=relation.ships_to
+classifies color=relation.classifies
+reviews color=relation.reviews
+
+@views
+entities:
+	source=base
+	group_by=domain
+	node_look=outline
+	edge_path=line
+	color_by=kind
+	edge_label_from=note
+	caption="Every table and every foreign key. Each box is one table. Each row inside it is one column. Each edge label gives the cardinality."
+layered:
+	source=base
+	layout=layered
+	layered_tier=domain
+	layered_order=people,sales,catalog
+	node_look=outline
+	edge_path=orthogonal
+	color_by=kind
+	edge_label_from=note
+	caption="Three bands. People place orders. Orders hold line items. Line items point at the catalog. An edge points from the referenced table to the table that holds the foreign key."

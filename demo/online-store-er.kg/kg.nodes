@@ -1,0 +1,148 @@
+customer: customer
+	kind=Entity
+	description=A person with an account. One row per sign-up.
+	example=Ada Lovelace, signed up on 2026-03-14.
+	customer-id: id
+		kind=PrimaryKey
+		type=bigint
+		description=Surrogate key. Never shown to the customer.
+	customer-email: email
+		kind=Column
+		type=text unique
+		description=Login name and receipt address. Unique across all customers.
+		example=ada@example.com
+	customer-created-at: created_at
+		kind=Column
+		type=timestamptz
+		description=Sign-up time in UTC.
+address: address
+	kind=Entity
+	description=A delivery location that belongs to one customer. A customer can keep several.
+	example=Home and office for the same customer.
+	address-id: id
+		kind=PrimaryKey
+		type=bigint
+		description=Surrogate key.
+	address-customer-id: customer_id
+		kind=ForeignKey
+		type=bigint -> customer.id
+		description=The owner of this address.
+	address-line: line
+		kind=Column
+		type=text
+		description=Street, city, and postcode as the customer typed them.
+		example=12 St James's Square, London SW1Y 4LB
+orders: orders
+	kind=Entity
+	description=One checkout. The table is named orders because ORDER is a reserved word in SQL.
+	example=Order 1042: two books, paid by card, shipped home.
+	orders-id: id
+		kind=PrimaryKey
+		type=bigint
+		description=Surrogate key. The order number on the receipt.
+	orders-customer-id: customer_id
+		kind=ForeignKey
+		type=bigint -> customer.id
+		description=The customer who checked out.
+	orders-address-id: ship_address_id
+		kind=ForeignKey
+		type=bigint -> address.id
+		description=The delivery address chosen at checkout.
+	orders-status: status
+		kind=Column
+		type=text
+		description=One of pending, paid, shipped, delivered, cancelled.
+		example=paid
+order-item: order_item
+	kind=Entity
+	description=One line on an order. It is the join table between orders and product.
+	example=2 x "The Beginning of Infinity" at \$18.00 each.
+	order-item-order-id: order_id
+		kind=ForeignKey
+		type=bigint -> orders.id, part of primary key
+		description=The order this line belongs to.
+	order-item-product-id: product_id
+		kind=ForeignKey
+		type=bigint -> product.id, part of primary key
+		description=The product on this line.
+	order-item-quantity: quantity
+		kind=Column
+		type=int check > 0
+		description=Units ordered.
+	order-item-unit-price: unit_price
+		kind=Column
+		type=numeric(10,2)
+		description=Price at checkout. It is copied, so a later price change does not alter old orders.
+payment: payment
+	kind=Entity
+	description=One attempt to collect money for an order. A failed card and a retry make two rows.
+	example=Card ending 4242, captured, \$36.00.
+	payment-id: id
+		kind=PrimaryKey
+		type=bigint
+		description=Surrogate key.
+	payment-order-id: order_id
+		kind=ForeignKey
+		type=bigint -> orders.id
+		description=The order this payment settles.
+	payment-amount: amount
+		kind=Column
+		type=numeric(10,2)
+		description=Amount charged, in the store currency.
+	payment-status: status
+		kind=Column
+		type=text
+		description=One of authorized, captured, failed, refunded.
+category: category
+	kind=Entity
+	description=A shelf in the catalog. A category can sit inside a parent category.
+	example=Books > Science > Physics.
+	category-id: id
+		kind=PrimaryKey
+		type=bigint
+		description=Surrogate key.
+	category-parent-id: parent_id
+		kind=ForeignKey
+		type=bigint -> category.id, nullable
+		description=The parent shelf. Null for a top-level category.
+	category-name: name
+		kind=Column
+		type=text
+		example=Physics
+product: product
+	kind=Entity
+	description=One thing the store sells.
+	example=Hardcover "The Beginning of Infinity".
+	product-id: id
+		kind=PrimaryKey
+		type=bigint
+		description=Surrogate key.
+	product-category-id: category_id
+		kind=ForeignKey
+		type=bigint -> category.id
+		description=The shelf the product appears on.
+	product-sku: sku
+		kind=Column
+		type=text unique
+		description=Stock-keeping unit printed on the label.
+		example=BK-DEUTSCH-BOI-HC
+	product-price: price
+		kind=Column
+		type=numeric(10,2)
+		description=Current list price.
+review: review
+	kind=Entity
+	description=A customer's rating of a product. One review per customer per product.
+	example=5 stars: "Changed how I think about explanations."
+	review-customer-id: customer_id
+		kind=ForeignKey
+		type=bigint -> customer.id, part of primary key
+		description=The reviewer.
+	review-product-id: product_id
+		kind=ForeignKey
+		type=bigint -> product.id, part of primary key
+		description=The product under review.
+	review-rating: rating
+		kind=Column
+		type=smallint check 1..5
+		description=Star rating.

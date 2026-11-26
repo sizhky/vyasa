@@ -1,0 +1,5 @@
+@node_attrs
+domain:
+  people: customer address
+  sales: orders order-item payment
+  catalog: category product review

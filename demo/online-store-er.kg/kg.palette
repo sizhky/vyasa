@@ -1,0 +1,26 @@
+{
+  "node_color_palettes": {
+    "kind": {
+      "Entity": "#2563eb",
+      "PrimaryKey": "#ca8a04",
+      "ForeignKey": "#7c3aed",
+      "Column": "#64748b"
+    },
+    "domain": {
+      "people": "#0891b2",
+      "sales": "#16a34a",
+      "catalog": "#dc2626"
+    }
+  },
+  "edge_color_palettes": {
+    "relation": {
+      "places": "#16a34a",
+      "contains": "#2563eb",
+      "references": "#7c3aed",
+      "settles": "#ca8a04",
+      "ships_to": "#0891b2",
+      "classifies": "#dc2626",
+      "reviews": "#db2777"
+    }
+  }
+}
