@@ -174,6 +174,10 @@ def cli() -> None:
         from .notebook_kg import notebook_kg_command
 
         sys.exit(notebook_kg_command(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == 'sql-kg':
+        from .sql_kg import sql_kg_command
+
+        sys.exit(sql_kg_command(sys.argv[2:]))
     
     parser = argparse.ArgumentParser(description='Run Vyasa server')
     parser.add_argument('directory', nargs='?', help='Path to markdown files directory')

@@ -1,0 +1,28 @@
+replication_control: replication_control
+	kind=Entity
+	replication_control--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	replication_control--current_schema_sequence: current_schema_sequence
+		kind=Column
+		type=INTEGER
+	replication_control--current_replication_sequence: current_replication_sequence
+		kind=Column
+		type=INTEGER
+		nullable=true
+	replication_control--last_replication_date: last_replication_date
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+unreferenced_row_log: unreferenced_row_log
+	kind=Entity
+	unreferenced_row_log--table_name: table_name
+		kind=PrimaryKey
+		type=VARCHAR
+	unreferenced_row_log--row_id: row_id
+		kind=PrimaryKey
+		type=INTEGER
+	unreferenced_row_log--inserted: inserted
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true

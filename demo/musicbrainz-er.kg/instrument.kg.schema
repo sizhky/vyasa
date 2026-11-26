@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-instrument title="MusicBrainz schema: instrument"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=instrument.kg.nodes
+base:
+	edges=instrument.kg.edges
+palette=kg.palette

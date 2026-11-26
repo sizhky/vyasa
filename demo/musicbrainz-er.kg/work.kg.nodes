@@ -1,0 +1,350 @@
+iswc: iswc
+	kind=Entity
+	iswc--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	iswc--work: work
+		kind=ForeignKey
+		type=INTEGER
+	iswc--iswc: iswc
+		kind=Column
+		type=CHARACTER(15)
+		nullable=true
+	iswc--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	iswc--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+work: work
+	kind=Entity
+	work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	work--gid: gid
+		kind=Column
+		type=UUID
+	work--name: name
+		kind=Column
+		type=VARCHAR
+	work--type: type
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	work--comment: comment
+		kind=Column
+		type=VARCHAR(255)
+	work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+work_alias: work_alias
+	kind=Entity
+	work_alias--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	work_alias--work: work
+		kind=ForeignKey
+		type=INTEGER
+	work_alias--name: name
+		kind=Column
+		type=VARCHAR
+	work_alias--locale: locale
+		kind=Column
+		type=TEXT
+		nullable=true
+	work_alias--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	work_alias--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	work_alias--type: type
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	work_alias--sort_name: sort_name
+		kind=Column
+		type=VARCHAR
+	work_alias--begin_date_year: begin_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	work_alias--begin_date_month: begin_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	work_alias--begin_date_day: begin_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	work_alias--end_date_year: end_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	work_alias--end_date_month: end_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	work_alias--end_date_day: end_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	work_alias--primary_for_locale: primary_for_locale
+		kind=Column
+		type=BOOLEAN
+	work_alias--ended: ended
+		kind=Column
+		type=BOOLEAN
+work_alias_type: work_alias_type
+	kind=Entity
+	work_alias_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	work_alias_type--name: name
+		kind=Column
+		type=TEXT
+	work_alias_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	work_alias_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	work_alias_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	work_alias_type--gid: gid
+		kind=Column
+		type=uuid
+work_annotation: work_annotation
+	kind=AssociativeEntity
+	work_annotation--work: work
+		kind=PrimaryKey
+		type=INTEGER
+	work_annotation--annotation: annotation
+		kind=PrimaryKey
+		type=INTEGER
+work_attribute: work_attribute
+	kind=Entity
+	work_attribute--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	work_attribute--work: work
+		kind=ForeignKey
+		type=INTEGER
+	work_attribute--work_attribute_type: work_attribute_type
+		kind=ForeignKey
+		type=INTEGER
+	work_attribute--work_attribute_type_allowed_value: work_attribute_type_allowed_value
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	work_attribute--work_attribute_text: work_attribute_text
+		kind=Column
+		type=TEXT
+work_attribute_type: work_attribute_type
+	kind=Entity
+	work_attribute_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	work_attribute_type--name: name
+		kind=Column
+		type=VARCHAR(255)
+	work_attribute_type--comment: comment
+		kind=Column
+		type=VARCHAR(255)
+	work_attribute_type--free_text: free_text
+		kind=Column
+		type=BOOLEAN
+	work_attribute_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	work_attribute_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	work_attribute_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	work_attribute_type--gid: gid
+		kind=Column
+		type=uuid
+work_attribute_type_allowed_value: work_attribute_type_allowed_value
+	kind=Entity
+	work_attribute_type_allowed_value--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	work_attribute_type_allowed_value--work_attribute_type: work_attribute_type
+		kind=ForeignKey
+		type=INTEGER
+	work_attribute_type_allowed_value--value: value
+		kind=Column
+		type=TEXT
+		nullable=true
+	work_attribute_type_allowed_value--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	work_attribute_type_allowed_value--child_order: child_order
+		kind=Column
+		type=INTEGER
+	work_attribute_type_allowed_value--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	work_attribute_type_allowed_value--gid: gid
+		kind=Column
+		type=uuid
+work_gid_redirect: work_gid_redirect
+	kind=Entity
+	work_gid_redirect--gid: gid
+		kind=PrimaryKey
+		type=UUID
+	work_gid_redirect--new_id: new_id
+		kind=ForeignKey
+		type=INTEGER
+	work_gid_redirect--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+work_language: work_language
+	kind=AssociativeEntity
+	work_language--work: work
+		kind=PrimaryKey
+		type=INTEGER
+	work_language--language: language
+		kind=PrimaryKey
+		type=INTEGER
+	work_language--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	work_language--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+work_meta: work_meta
+	kind=Entity
+	work_meta--id: id
+		kind=PrimaryKey
+		type=INTEGER
+	work_meta--rating: rating
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	work_meta--rating_count: rating_count
+		kind=Column
+		type=INTEGER
+		nullable=true
+work_rating_raw: work_rating_raw
+	kind=AssociativeEntity
+	work_rating_raw--work: work
+		kind=PrimaryKey
+		type=INTEGER
+	work_rating_raw--editor: editor
+		kind=PrimaryKey
+		type=INTEGER
+	work_rating_raw--rating: rating
+		kind=Column
+		type=SMALLINT
+work_tag: work_tag
+	kind=AssociativeEntity
+	work_tag--work: work
+		kind=PrimaryKey
+		type=INTEGER
+	work_tag--tag: tag
+		kind=PrimaryKey
+		type=INTEGER
+	work_tag--count: count
+		kind=Column
+		type=INTEGER
+	work_tag--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+work_tag_raw: work_tag_raw
+	kind=AssociativeEntity
+	work_tag_raw--work: work
+		kind=PrimaryKey
+		type=INTEGER
+	work_tag_raw--editor: editor
+		kind=PrimaryKey
+		type=INTEGER
+	work_tag_raw--tag: tag
+		kind=PrimaryKey
+		type=INTEGER
+	work_tag_raw--is_upvote: is_upvote
+		kind=Column
+		type=BOOLEAN
+work_type: work_type
+	kind=Entity
+	work_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	work_type--name: name
+		kind=Column
+		type=VARCHAR(255)
+	work_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	work_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	work_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	work_type--gid: gid
+		kind=Column
+		type=uuid
+annotation: annotation
+	kind=External
+	area=editor
+	internals=editor.kg.schema
+	description=Lives in the editor area. Open its internals to see that area.
+	annotation--id: id
+		kind=PrimaryKey
+		type=SERIAL
+editor: editor
+	kind=External
+	area=editor
+	internals=editor.kg.schema
+	description=Lives in the editor area. Open its internals to see that area.
+	editor--id: id
+		kind=PrimaryKey
+		type=SERIAL
+language: language
+	kind=External
+	area=release
+	internals=release.kg.schema
+	description=Lives in the release area. Open its internals to see that area.
+	language--id: id
+		kind=PrimaryKey
+		type=SERIAL
+tag: tag
+	kind=External
+	area=classification
+	internals=classification.kg.schema
+	description=Lives in the classification area. Open its internals to see that area.
+	tag--id: id
+		kind=PrimaryKey
+		type=SERIAL
+from-editing: editing area
+	kind=ExternalArea
+	internals=editing.kg.schema
+	description=Tables in the editing area that reference this area.
+from-editor: editor area
+	kind=ExternalArea
+	internals=editor.kg.schema
+	description=Tables in the editor area that reference this area.
+from-relationships: relationships area
+	kind=ExternalArea
+	internals=relationships.kg.schema
+	description=Tables in the relationships area that reference this area.

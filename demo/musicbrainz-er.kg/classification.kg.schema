@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-classification title="MusicBrainz schema: classification"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=classification.kg.nodes
+base:
+	edges=classification.kg.edges
+palette=kg.palette

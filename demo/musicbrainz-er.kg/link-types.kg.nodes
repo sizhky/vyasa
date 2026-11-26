@@ -1,0 +1,200 @@
+link: link
+	kind=Entity
+	link--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	link--link_type: link_type
+		kind=ForeignKey
+		type=INTEGER
+	link--begin_date_year: begin_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	link--begin_date_month: begin_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	link--begin_date_day: begin_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	link--end_date_year: end_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	link--end_date_month: end_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	link--end_date_day: end_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	link--attribute_count: attribute_count
+		kind=Column
+		type=INTEGER
+	link--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	link--ended: ended
+		kind=Column
+		type=BOOLEAN
+link_attribute: link_attribute
+	kind=AssociativeEntity
+	link_attribute--link: link
+		kind=PrimaryKey
+		type=INTEGER
+	link_attribute--attribute_type: attribute_type
+		kind=PrimaryKey
+		type=INTEGER
+	link_attribute--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+link_attribute_credit: link_attribute_credit
+	kind=AssociativeEntity
+	link_attribute_credit--link: link
+		kind=PrimaryKey
+		type=INT
+	link_attribute_credit--attribute_type: attribute_type
+		kind=PrimaryKey
+		type=INT
+	link_attribute_credit--credited_as: credited_as
+		kind=Column
+		type=TEXT
+link_attribute_text_value: link_attribute_text_value
+	kind=AssociativeEntity
+	link_attribute_text_value--link: link
+		kind=PrimaryKey
+		type=INT
+	link_attribute_text_value--attribute_type: attribute_type
+		kind=PrimaryKey
+		type=INT
+	link_attribute_text_value--text_value: text_value
+		kind=Column
+		type=TEXT
+link_attribute_type: link_attribute_type
+	kind=Entity
+	link_attribute_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	link_attribute_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	link_attribute_type--root: root
+		kind=ForeignKey
+		type=INTEGER
+	link_attribute_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	link_attribute_type--gid: gid
+		kind=Column
+		type=UUID
+	link_attribute_type--name: name
+		kind=Column
+		type=VARCHAR(255)
+	link_attribute_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	link_attribute_type--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+link_creditable_attribute_type: link_creditable_attribute_type
+	kind=Entity
+	link_creditable_attribute_type--attribute_type: attribute_type
+		kind=PrimaryKey
+		type=INT
+link_text_attribute_type: link_text_attribute_type
+	kind=Entity
+	link_text_attribute_type--attribute_type: attribute_type
+		kind=PrimaryKey
+		type=INT
+link_type: link_type
+	kind=Entity
+	link_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	link_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	link_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	link_type--gid: gid
+		kind=Column
+		type=UUID
+	link_type--entity_type0: entity_type0
+		kind=Column
+		type=VARCHAR(50)
+	link_type--entity_type1: entity_type1
+		kind=Column
+		type=VARCHAR(50)
+	link_type--name: name
+		kind=Column
+		type=VARCHAR(255)
+	link_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	link_type--link_phrase: link_phrase
+		kind=Column
+		type=VARCHAR(255)
+	link_type--reverse_link_phrase: reverse_link_phrase
+		kind=Column
+		type=VARCHAR(255)
+	link_type--long_link_phrase: long_link_phrase
+		kind=Column
+		type=VARCHAR(255)
+	link_type--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	link_type--is_deprecated: is_deprecated
+		kind=Column
+		type=BOOLEAN
+	link_type--has_dates: has_dates
+		kind=Column
+		type=BOOLEAN
+	link_type--entity0_cardinality: entity0_cardinality
+		kind=Column
+		type=SMALLINT
+	link_type--entity1_cardinality: entity1_cardinality
+		kind=Column
+		type=SMALLINT
+link_type_attribute_type: link_type_attribute_type
+	kind=AssociativeEntity
+	link_type_attribute_type--link_type: link_type
+		kind=PrimaryKey
+		type=INTEGER
+	link_type_attribute_type--attribute_type: attribute_type
+		kind=PrimaryKey
+		type=INTEGER
+	link_type_attribute_type--min: min
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	link_type_attribute_type--max: max
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	link_type_attribute_type--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+orderable_link_type: orderable_link_type
+	kind=Entity
+	orderable_link_type--link_type: link_type
+		kind=PrimaryKey
+		type=INTEGER
+	orderable_link_type--direction: direction
+		kind=Column
+		type=SMALLINT
+from-relationships: relationships area
+	kind=ExternalArea
+	internals=relationships.kg.schema
+	description=Tables in the relationships area that reference this area.

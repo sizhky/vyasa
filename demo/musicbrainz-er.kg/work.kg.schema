@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-work title="MusicBrainz schema: work"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=work.kg.nodes
+base:
+	edges=work.kg.edges
+palette=kg.palette

@@ -1,0 +1,87 @@
+fk0: alternative_medium--medium -> medium--id references source_end=zero_many target_end=one dashed=true
+	example=alternative_medium(medium) references medium(id)
+	constraint=alternative_medium_fk_medium
+fk1: alternative_medium--alternative_release -> alternative_release--id references source_end=zero_many target_end=one dashed=true
+	example=alternative_medium(alternative_release) references alternative_release(id)
+	constraint=alternative_medium_fk_alternative_release
+fk2: alternative_medium_track--alternative_medium -> alternative_medium--id references source_end=zero_many target_end=one
+	example=alternative_medium_track(alternative_medium) references alternative_medium(id)
+	constraint=alternative_medium_track_fk_alternative_medium
+fk3: alternative_medium_track--track -> track--id references source_end=zero_many target_end=one
+	example=alternative_medium_track(track) references track(id)
+	constraint=alternative_medium_track_fk_track
+fk4: alternative_medium_track--alternative_track -> alternative_track--id references source_end=zero_many target_end=one dashed=true
+	example=alternative_medium_track(alternative_track) references alternative_track(id)
+	constraint=alternative_medium_track_fk_alternative_track
+fk11: alternative_track--artist_credit -> artist_credit--id references source_end=zero_many target_end=zero_one dashed=true
+	example=alternative_track(artist_credit) references artist_credit(id)
+	constraint=alternative_track_fk_artist_credit
+fk76: cdtoc_raw--release -> release_raw--id references source_end=zero_many target_end=one dashed=true
+	example=cdtoc_raw(release) references release_raw(id)
+	constraint=cdtoc_raw_fk_release
+fk581: medium--release -> release--id references source_end=zero_many target_end=one dashed=true
+	example=medium(release) references release(id)
+	constraint=medium_fk_release
+fk582: medium--format -> medium_format--id references source_end=zero_many target_end=zero_one dashed=true
+	example=medium(format) references medium_format(id)
+	constraint=medium_fk_format
+fk583: medium_attribute--medium -> medium--id references source_end=zero_many target_end=one dashed=true
+	example=medium_attribute(medium) references medium(id)
+	constraint=medium_attribute_fk_medium
+fk584: medium_attribute--medium_attribute_type -> medium_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=medium_attribute(medium_attribute_type) references medium_attribute_type(id)
+	constraint=medium_attribute_fk_medium_attribute_type
+fk585: medium_attribute--medium_attribute_type_allowed_value -> medium_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=medium_attribute(medium_attribute_type_allowed_value) references medium_attribute_type_allowed_value(id)
+	constraint=medium_attribute_fk_medium_attribute_type_allowed_value
+fk586: medium_attribute_type--parent -> medium_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=medium_attribute_type(parent) references medium_attribute_type(id)
+	constraint=medium_attribute_type_fk_parent
+fk587: medium_attribute_type_allowed_format--medium_format -> medium_format--id references source_end=zero_many target_end=one
+	example=medium_attribute_type_allowed_format(medium_format) references medium_format(id)
+	constraint=medium_attribute_type_allowed_format_fk_medium_format
+fk588: medium_attribute_type_allowed_format--medium_attribute_type -> medium_attribute_type--id references source_end=zero_many target_end=one
+	example=medium_attribute_type_allowed_format(medium_attribute_type) references medium_attribute_type(id)
+	constraint=medium_attribute_type_allowed_format_fk_medium_attribute_type
+fk589: medium_attribute_type_allowed_value--medium_attribute_type -> medium_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=medium_attribute_type_allowed_value(medium_attribute_type) references medium_attribute_type(id)
+	constraint=medium_attribute_type_allowed_value_fk_medium_attribute_type
+fk590: medium_attribute_type_allowed_value--parent -> medium_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=medium_attribute_type_allowed_value(parent) references medium_attribute_type_allowed_value(id)
+	constraint=medium_attribute_type_allowed_value_fk_parent
+fk591: medium_attribute_type_allowed_value_allowed_format--medium_format -> medium_format--id references source_end=zero_many target_end=one
+	example=medium_attribute_type_allowed_value_allowed_format(medium_format) references medium_format(id)
+	constraint=medium_attribute_type_allowed_value_allowed_format_fk_medium_format
+fk592: medium_attribute_type_allowed_value_allowed_format--medium_attribute_type_allowed_value -> medium_attribute_type_allowed_value--id references source_end=zero_many target_end=one
+	example=medium_attribute_type_allowed_value_allowed_format(medium_attribute_type_allowed_value) references medium_attribute_type_allowed_value(id)
+	constraint=medium_attribute_type_allowed_value_allowed_format_fk_medium_attribute_type_allowed_value
+fk593: medium_cdtoc--medium -> medium--id references source_end=zero_many target_end=one dashed=true
+	example=medium_cdtoc(medium) references medium(id)
+	constraint=medium_cdtoc_fk_medium
+fk594: medium_cdtoc--cdtoc -> cdtoc--id references source_end=zero_many target_end=one dashed=true
+	example=medium_cdtoc(cdtoc) references cdtoc(id)
+	constraint=medium_cdtoc_fk_cdtoc
+fk595: medium_format--parent -> medium_format--id references source_end=zero_many target_end=zero_one dashed=true
+	example=medium_format(parent) references medium_format(id)
+	constraint=medium_format_fk_parent
+fk596: medium_gid_redirect--new_id -> medium--id references source_end=zero_many target_end=one dashed=true
+	example=medium_gid_redirect(new_id) references medium(id)
+	constraint=medium_gid_redirect_fk_new_id
+fk597: medium_index--medium -> medium--id references source_end=zero_one target_end=one
+	example=medium_index(medium) references medium(id)
+	constraint=medium_index_fk_medium
+fk730: track--recording -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=track(recording) references recording(id)
+	constraint=track_fk_recording
+fk731: track--medium -> medium--id references source_end=zero_many target_end=one dashed=true
+	example=track(medium) references medium(id)
+	constraint=track_fk_medium
+fk732: track--artist_credit -> artist_credit--id references source_end=zero_many target_end=one dashed=true
+	example=track(artist_credit) references artist_credit(id)
+	constraint=track_fk_artist_credit
+fk733: track_gid_redirect--new_id -> track--id references source_end=zero_many target_end=one dashed=true
+	example=track_gid_redirect(new_id) references track(id)
+	constraint=track_gid_redirect_fk_new_id
+fk734: track_raw--release -> release_raw--id references source_end=zero_many target_end=one dashed=true
+	example=track_raw(release) references release_raw(id)
+	constraint=track_raw_fk_release

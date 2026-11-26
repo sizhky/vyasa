@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-link-types title="MusicBrainz schema: link_types"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=link-types.kg.nodes
+base:
+	edges=link-types.kg.edges
+palette=kg.palette

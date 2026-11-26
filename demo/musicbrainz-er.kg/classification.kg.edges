@@ -1,0 +1,84 @@
+fk198: genre_alias--genre -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=genre_alias(genre) references genre(id)
+	constraint=genre_alias_fk_genre
+fk199: genre_alias--type -> genre_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=genre_alias(type) references genre_alias_type(id)
+	constraint=genre_alias_fk_type
+fk200: genre_alias_type--parent -> genre_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=genre_alias_type(parent) references genre_alias_type(id)
+	constraint=genre_alias_type_fk_parent
+fk201: genre_annotation--genre -> genre--id references source_end=zero_many target_end=one
+	example=genre_annotation(genre) references genre(id)
+	constraint=genre_annotation_fk_genre
+fk202: genre_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=genre_annotation(annotation) references annotation(id)
+	constraint=genre_annotation_fk_annotation
+fk598: mood_alias--mood -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=mood_alias(mood) references mood(id)
+	constraint=mood_alias_fk_mood
+fk599: mood_alias--type -> mood_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=mood_alias(type) references mood_alias_type(id)
+	constraint=mood_alias_fk_type
+fk600: mood_alias_type--parent -> mood_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=mood_alias_type(parent) references mood_alias_type(id)
+	constraint=mood_alias_type_fk_parent
+fk601: mood_annotation--mood -> mood--id references source_end=zero_many target_end=one
+	example=mood_annotation(mood) references mood(id)
+	constraint=mood_annotation_fk_mood
+fk602: mood_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=mood_annotation(annotation) references annotation(id)
+	constraint=mood_annotation_fk_annotation
+fk728: tag_relation--tag1 -> tag--id references source_end=zero_many target_end=one
+	example=tag_relation(tag1) references tag(id)
+	constraint=tag_relation_fk_tag1
+fk729: tag_relation--tag2 -> tag--id references source_end=zero_many target_end=one
+	example=tag_relation(tag2) references tag(id)
+	constraint=tag_relation_fk_tag2
+in0: from-area -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=area_tag, area_tag_raw
+in1: from-artist -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=artist_tag, artist_tag_raw
+in2: from-editing -> genre--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_genre
+in3: from-editing -> mood--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_mood
+in4: from-editor -> genre--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=editor_collection_genre
+in5: from-event -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=event_tag, event_tag_raw
+in6: from-instrument -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=instrument_tag, instrument_tag_raw
+in7: from-label -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=label_tag, label_tag_raw
+in8: from-place -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=place_tag, place_tag_raw
+in9: from-recording -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=recording_tag, recording_tag_raw
+in10: from-relationships -> genre--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_genre, l_artist_genre, l_event_genre, l_genre_genre, l_genre_instrument, l_genre_label, l_genre_mood, l_genre_place, l_genre_recording, l_genre_release, l_genre_release_group, l_genre_series, l_genre_url, l_genre_work
+in11: from-relationships -> mood--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_mood, l_artist_mood, l_event_mood, l_genre_mood, l_instrument_mood, l_label_mood, l_mood_mood, l_mood_place, l_mood_recording, l_mood_release, l_mood_release_group, l_mood_series, l_mood_url, l_mood_work
+in12: from-release -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=release_tag, release_tag_raw
+in13: from-release-group -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=release_group_tag, release_group_tag_raw
+in14: from-series -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=series_tag, series_tag_raw
+in15: from-work -> tag--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=work_tag, work_tag_raw

@@ -1,0 +1,87 @@
+fk542: label--type -> label_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=label(type) references label_type(id)
+	constraint=label_fk_type
+fk543: label--area -> area--id references source_end=zero_many target_end=zero_one dashed=true
+	example=label(area) references area(id)
+	constraint=label_fk_area
+fk544: label_alias--label -> label--id references source_end=zero_many target_end=one dashed=true
+	example=label_alias(label) references label(id)
+	constraint=label_alias_fk_label
+fk545: label_alias--type -> label_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=label_alias(type) references label_alias_type(id)
+	constraint=label_alias_fk_type
+fk546: label_alias_type--parent -> label_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=label_alias_type(parent) references label_alias_type(id)
+	constraint=label_alias_type_fk_parent
+fk547: label_annotation--label -> label--id references source_end=zero_many target_end=one
+	example=label_annotation(label) references label(id)
+	constraint=label_annotation_fk_label
+fk548: label_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=label_annotation(annotation) references annotation(id)
+	constraint=label_annotation_fk_annotation
+fk549: label_attribute--label -> label--id references source_end=zero_many target_end=one dashed=true
+	example=label_attribute(label) references label(id)
+	constraint=label_attribute_fk_label
+fk550: label_attribute--label_attribute_type -> label_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=label_attribute(label_attribute_type) references label_attribute_type(id)
+	constraint=label_attribute_fk_label_attribute_type
+fk551: label_attribute--label_attribute_type_allowed_value -> label_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=label_attribute(label_attribute_type_allowed_value) references label_attribute_type_allowed_value(id)
+	constraint=label_attribute_fk_label_attribute_type_allowed_value
+fk552: label_attribute_type--parent -> label_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=label_attribute_type(parent) references label_attribute_type(id)
+	constraint=label_attribute_type_fk_parent
+fk553: label_attribute_type_allowed_value--label_attribute_type -> label_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=label_attribute_type_allowed_value(label_attribute_type) references label_attribute_type(id)
+	constraint=label_attribute_type_allowed_value_fk_label_attribute_type
+fk554: label_attribute_type_allowed_value--parent -> label_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=label_attribute_type_allowed_value(parent) references label_attribute_type_allowed_value(id)
+	constraint=label_attribute_type_allowed_value_fk_parent
+fk555: label_gid_redirect--new_id -> label--id references source_end=zero_many target_end=one dashed=true
+	example=label_gid_redirect(new_id) references label(id)
+	constraint=label_gid_redirect_fk_new_id
+fk556: label_ipi--label -> label--id references source_end=zero_many target_end=one
+	example=label_ipi(label) references label(id)
+	constraint=label_ipi_fk_label
+fk557: label_isni--label -> label--id references source_end=zero_many target_end=one
+	example=label_isni(label) references label(id)
+	constraint=label_isni_fk_label
+fk558: label_meta--id -> label--id references source_end=zero_one target_end=one
+	example=label_meta(id) references label(id)
+	constraint=label_meta_fk_id
+fk559: label_rating_raw--label -> label--id references source_end=zero_many target_end=one
+	example=label_rating_raw(label) references label(id)
+	constraint=label_rating_raw_fk_label
+fk560: label_rating_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=label_rating_raw(editor) references editor(id)
+	constraint=label_rating_raw_fk_editor
+fk561: label_tag--label -> label--id references source_end=zero_many target_end=one
+	example=label_tag(label) references label(id)
+	constraint=label_tag_fk_label
+fk562: label_tag--tag -> tag--id references source_end=zero_many target_end=one
+	example=label_tag(tag) references tag(id)
+	constraint=label_tag_fk_tag
+fk563: label_tag_raw--label -> label--id references source_end=zero_many target_end=one
+	example=label_tag_raw(label) references label(id)
+	constraint=label_tag_raw_fk_label
+fk564: label_tag_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=label_tag_raw(editor) references editor(id)
+	constraint=label_tag_raw_fk_editor
+fk565: label_tag_raw--tag -> tag--id references source_end=zero_many target_end=one
+	example=label_tag_raw(tag) references tag(id)
+	constraint=label_tag_raw_fk_tag
+fk566: label_type--parent -> label_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=label_type(parent) references label_type(id)
+	constraint=label_type_fk_parent
+in0: from-editing -> label--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_label
+in1: from-editor -> label--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=editor_collection_label, editor_subscribe_label
+in2: from-relationships -> label--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_label, l_artist_label, l_event_label, l_genre_label, l_instrument_label, l_label_label, l_label_mood, l_label_place, l_label_recording, l_label_release, l_label_release_group, l_label_series, l_label_url, l_label_work
+in3: from-release -> label--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=release_label

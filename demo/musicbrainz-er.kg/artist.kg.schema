@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-artist title="MusicBrainz schema: artist"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=artist.kg.nodes
+base:
+	edges=artist.kg.edges
+palette=kg.palette

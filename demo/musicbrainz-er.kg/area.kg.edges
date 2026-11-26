@@ -1,0 +1,96 @@
+fk14: area--type -> area_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=area(type) references area_type(id)
+	constraint=area_fk_type
+fk15: area_alias--area -> area--id references source_end=zero_many target_end=one dashed=true
+	example=area_alias(area) references area(id)
+	constraint=area_alias_fk_area
+fk16: area_alias--type -> area_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=area_alias(type) references area_alias_type(id)
+	constraint=area_alias_fk_type
+fk17: area_alias_type--parent -> area_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=area_alias_type(parent) references area_alias_type(id)
+	constraint=area_alias_type_fk_parent
+fk18: area_annotation--area -> area--id references source_end=zero_many target_end=one
+	example=area_annotation(area) references area(id)
+	constraint=area_annotation_fk_area
+fk19: area_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=area_annotation(annotation) references annotation(id)
+	constraint=area_annotation_fk_annotation
+fk20: area_attribute--area -> area--id references source_end=zero_many target_end=one dashed=true
+	example=area_attribute(area) references area(id)
+	constraint=area_attribute_fk_area
+fk21: area_attribute--area_attribute_type -> area_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=area_attribute(area_attribute_type) references area_attribute_type(id)
+	constraint=area_attribute_fk_area_attribute_type
+fk22: area_attribute--area_attribute_type_allowed_value -> area_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=area_attribute(area_attribute_type_allowed_value) references area_attribute_type_allowed_value(id)
+	constraint=area_attribute_fk_area_attribute_type_allowed_value
+fk23: area_attribute_type--parent -> area_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=area_attribute_type(parent) references area_attribute_type(id)
+	constraint=area_attribute_type_fk_parent
+fk24: area_attribute_type_allowed_value--area_attribute_type -> area_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=area_attribute_type_allowed_value(area_attribute_type) references area_attribute_type(id)
+	constraint=area_attribute_type_allowed_value_fk_area_attribute_type
+fk25: area_attribute_type_allowed_value--parent -> area_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=area_attribute_type_allowed_value(parent) references area_attribute_type_allowed_value(id)
+	constraint=area_attribute_type_allowed_value_fk_parent
+fk26: area_containment--descendant -> area--id references source_end=zero_many target_end=one
+	example=area_containment(descendant) references area(id)
+	constraint=area_containment_fk_descendant
+fk27: area_containment--parent -> area--id references source_end=zero_many target_end=one
+	example=area_containment(parent) references area(id)
+	constraint=area_containment_fk_parent
+fk28: area_gid_redirect--new_id -> area--id references source_end=zero_many target_end=one dashed=true
+	example=area_gid_redirect(new_id) references area(id)
+	constraint=area_gid_redirect_fk_new_id
+fk29: area_tag--area -> area--id references source_end=zero_many target_end=one
+	example=area_tag(area) references area(id)
+	constraint=area_tag_fk_area
+fk30: area_tag--tag -> tag--id references source_end=zero_many target_end=one
+	example=area_tag(tag) references tag(id)
+	constraint=area_tag_fk_tag
+fk31: area_tag_raw--area -> area--id references source_end=zero_many target_end=one
+	example=area_tag_raw(area) references area(id)
+	constraint=area_tag_raw_fk_area
+fk32: area_tag_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=area_tag_raw(editor) references editor(id)
+	constraint=area_tag_raw_fk_editor
+fk33: area_tag_raw--tag -> tag--id references source_end=zero_many target_end=one
+	example=area_tag_raw(tag) references tag(id)
+	constraint=area_tag_raw_fk_tag
+fk34: area_type--parent -> area_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=area_type(parent) references area_type(id)
+	constraint=area_type_fk_parent
+fk77: country_area--area -> area--id references source_end=zero_one target_end=one
+	example=country_area(area) references area(id)
+	constraint=country_area_fk_area
+fk222: iso_3166_1--area -> area--id references source_end=zero_many target_end=one dashed=true
+	example=iso_3166_1(area) references area(id)
+	constraint=iso_3166_1_fk_area
+fk223: iso_3166_2--area -> area--id references source_end=zero_many target_end=one dashed=true
+	example=iso_3166_2(area) references area(id)
+	constraint=iso_3166_2_fk_area
+fk224: iso_3166_3--area -> area--id references source_end=zero_many target_end=one dashed=true
+	example=iso_3166_3(area) references area(id)
+	constraint=iso_3166_3_fk_area
+in0: from-artist -> area--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=3
+	example=artist
+in1: from-editing -> area--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_area
+in2: from-editor -> area--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=editor, editor_collection_area
+in3: from-label -> area--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=label
+in4: from-place -> area--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=place
+in5: from-relationships -> area--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_area, l_area_artist, l_area_event, l_area_genre, l_area_instrument, l_area_label, l_area_mood, l_area_place, l_area_recording, l_area_release, l_area_release_group, l_area_series, l_area_url, l_area_work
+in6: from-release -> country_area--area references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=release_country

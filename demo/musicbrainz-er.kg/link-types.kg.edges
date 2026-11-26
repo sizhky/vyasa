@@ -1,0 +1,48 @@
+fk567: link--link_type -> link_type--id references source_end=zero_many target_end=one dashed=true
+	example=link(link_type) references link_type(id)
+	constraint=link_fk_link_type
+fk568: link_attribute--link -> link--id references source_end=zero_many target_end=one
+	example=link_attribute(link) references link(id)
+	constraint=link_attribute_fk_link
+fk569: link_attribute--attribute_type -> link_attribute_type--id references source_end=zero_many target_end=one
+	example=link_attribute(attribute_type) references link_attribute_type(id)
+	constraint=link_attribute_fk_attribute_type
+fk570: link_attribute_credit--link -> link--id references source_end=zero_many target_end=one
+	example=link_attribute_credit(link) references link(id)
+	constraint=link_attribute_credit_fk_link
+fk571: link_attribute_credit--attribute_type -> link_creditable_attribute_type--attribute_type references source_end=zero_many target_end=one
+	example=link_attribute_credit(attribute_type) references link_creditable_attribute_type(attribute_type)
+	constraint=link_attribute_credit_fk_attribute_type
+fk572: link_attribute_text_value--link -> link--id references source_end=zero_many target_end=one
+	example=link_attribute_text_value(link) references link(id)
+	constraint=link_attribute_text_value_fk_link
+fk573: link_attribute_text_value--attribute_type -> link_text_attribute_type--attribute_type references source_end=zero_many target_end=one
+	example=link_attribute_text_value(attribute_type) references link_text_attribute_type(attribute_type)
+	constraint=link_attribute_text_value_fk_attribute_type
+fk574: link_attribute_type--parent -> link_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=link_attribute_type(parent) references link_attribute_type(id)
+	constraint=link_attribute_type_fk_parent
+fk575: link_attribute_type--root -> link_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=link_attribute_type(root) references link_attribute_type(id)
+	constraint=link_attribute_type_fk_root
+fk576: link_creditable_attribute_type--attribute_type -> link_attribute_type--id references source_end=zero_one target_end=one
+	example=link_creditable_attribute_type(attribute_type) references link_attribute_type(id)
+	constraint=link_creditable_attribute_type_fk_attribute_type
+fk577: link_text_attribute_type--attribute_type -> link_attribute_type--id references source_end=zero_one target_end=one
+	example=link_text_attribute_type(attribute_type) references link_attribute_type(id)
+	constraint=link_text_attribute_type_fk_attribute_type
+fk578: link_type--parent -> link_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=link_type(parent) references link_type(id)
+	constraint=link_type_fk_parent
+fk579: link_type_attribute_type--link_type -> link_type--id references source_end=zero_many target_end=one
+	example=link_type_attribute_type(link_type) references link_type(id)
+	constraint=link_type_attribute_type_fk_link_type
+fk580: link_type_attribute_type--attribute_type -> link_attribute_type--id references source_end=zero_many target_end=one
+	example=link_type_attribute_type(attribute_type) references link_attribute_type(id)
+	constraint=link_type_attribute_type_fk_attribute_type
+fk603: orderable_link_type--link_type -> link_type--id references source_end=zero_one target_end=one
+	example=orderable_link_type(link_type) references link_type(id)
+	constraint=orderable_link_type_fk_link_type
+in0: from-relationships -> link--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=105
+	example=l_area_area, l_area_artist, l_area_event, l_area_genre, l_area_instrument, l_area_label, l_area_mood, l_area_place, l_area_recording, l_area_release, l_area_release_group, l_area_series, l_area_url, l_area_work, l_artist_artist, l_artist_event, l_artist_genre, l_artist_instrument, l_artist_label, l_artist_mood, l_artist_place, l_artist_recording, l_artist_release, l_artist_release_group, l_artist_series, l_artist_url, l_artist_work, l_event_event, l_event_genre, l_event_instrument, l_event_label, l_event_mood, l_event_place, l_event_recording, l_event_release, l_event_release_group, l_event_series, l_event_url, l_event_work, l_genre_genre, l_genre_instrument, l_genre_label, l_genre_mood, l_genre_place, l_genre_recording, l_genre_release, l_genre_release_group, l_genre_series, l_genre_url, l_genre_work, l_instrument_instrument, l_instrument_label, l_instrument_mood, l_instrument_place, l_instrument_recording, l_instrument_release, l_instrument_release_group, l_instrument_series, l_instrument_url, l_instrument_work, l_label_label, l_label_mood, l_label_place, l_label_recording, l_label_release, l_label_release_group, l_label_series, l_label_url, l_label_work, l_mood_mood, l_mood_place, l_mood_recording, l_mood_release, l_mood_release_group, l_mood_series, l_mood_url, l_mood_work, l_place_place, l_place_recording, l_place_release, l_place_release_group, l_place_series, l_place_url, l_place_work, l_recording_recording, l_recording_release, l_recording_release_group, l_recording_series, l_recording_url, l_recording_work, l_release_group_release_group, l_release_group_series, l_release_group_url, l_release_group_work, l_release_release, l_release_release_group, l_release_series, l_release_url, l_release_work, l_series_series, l_series_url, l_series_work, l_url_url, l_url_work, l_work_work

@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-medium title="MusicBrainz schema: medium"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=medium.kg.nodes
+base:
+	edges=medium.kg.edges
+palette=kg.palette

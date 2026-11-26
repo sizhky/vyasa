@@ -1,0 +1,93 @@
+fk670: release_group--artist_credit -> artist_credit--id references source_end=zero_many target_end=one dashed=true
+	example=release_group(artist_credit) references artist_credit(id)
+	constraint=release_group_fk_artist_credit
+fk671: release_group--type -> release_group_primary_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_group(type) references release_group_primary_type(id)
+	constraint=release_group_fk_type
+fk672: release_group_alias--release_group -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=release_group_alias(release_group) references release_group(id)
+	constraint=release_group_alias_fk_release_group
+fk673: release_group_alias--type -> release_group_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_group_alias(type) references release_group_alias_type(id)
+	constraint=release_group_alias_fk_type
+fk674: release_group_alias_type--parent -> release_group_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_group_alias_type(parent) references release_group_alias_type(id)
+	constraint=release_group_alias_type_fk_parent
+fk675: release_group_annotation--release_group -> release_group--id references source_end=zero_many target_end=one
+	example=release_group_annotation(release_group) references release_group(id)
+	constraint=release_group_annotation_fk_release_group
+fk676: release_group_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=release_group_annotation(annotation) references annotation(id)
+	constraint=release_group_annotation_fk_annotation
+fk677: release_group_attribute--release_group -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=release_group_attribute(release_group) references release_group(id)
+	constraint=release_group_attribute_fk_release_group
+fk678: release_group_attribute--release_group_attribute_type -> release_group_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=release_group_attribute(release_group_attribute_type) references release_group_attribute_type(id)
+	constraint=release_group_attribute_fk_release_group_attribute_type
+fk679: release_group_attribute--release_group_attribute_type_allowed_value -> release_group_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_group_attribute(release_group_attribute_type_allowed_value) references release_group_attribute_type_allowed_value(id)
+	constraint=release_group_attribute_fk_release_group_attribute_type_allowed_value
+fk680: release_group_attribute_type--parent -> release_group_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_group_attribute_type(parent) references release_group_attribute_type(id)
+	constraint=release_group_attribute_type_fk_parent
+fk681: release_group_attribute_type_allowed_value--release_group_attribute_type -> release_group_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=release_group_attribute_type_allowed_value(release_group_attribute_type) references release_group_attribute_type(id)
+	constraint=release_group_attribute_type_allowed_value_fk_release_group_attribute_type
+fk682: release_group_attribute_type_allowed_value--parent -> release_group_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_group_attribute_type_allowed_value(parent) references release_group_attribute_type_allowed_value(id)
+	constraint=release_group_attribute_type_allowed_value_fk_parent
+fk683: release_group_gid_redirect--new_id -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=release_group_gid_redirect(new_id) references release_group(id)
+	constraint=release_group_gid_redirect_fk_new_id
+fk684: release_group_meta--id -> release_group--id references source_end=zero_one target_end=one
+	example=release_group_meta(id) references release_group(id)
+	constraint=release_group_meta_fk_id
+fk685: release_group_primary_type--parent -> release_group_primary_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_group_primary_type(parent) references release_group_primary_type(id)
+	constraint=release_group_primary_type_fk_parent
+fk686: release_group_rating_raw--release_group -> release_group--id references source_end=zero_many target_end=one
+	example=release_group_rating_raw(release_group) references release_group(id)
+	constraint=release_group_rating_raw_fk_release_group
+fk687: release_group_rating_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=release_group_rating_raw(editor) references editor(id)
+	constraint=release_group_rating_raw_fk_editor
+fk688: release_group_secondary_type--parent -> release_group_secondary_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_group_secondary_type(parent) references release_group_secondary_type(id)
+	constraint=release_group_secondary_type_fk_parent
+fk689: release_group_secondary_type_join--release_group -> release_group--id references source_end=zero_many target_end=one
+	example=release_group_secondary_type_join(release_group) references release_group(id)
+	constraint=release_group_secondary_type_join_fk_release_group
+fk690: release_group_secondary_type_join--secondary_type -> release_group_secondary_type--id references source_end=zero_many target_end=one
+	example=release_group_secondary_type_join(secondary_type) references release_group_secondary_type(id)
+	constraint=release_group_secondary_type_join_fk_secondary_type
+fk691: release_group_tag--release_group -> release_group--id references source_end=zero_many target_end=one
+	example=release_group_tag(release_group) references release_group(id)
+	constraint=release_group_tag_fk_release_group
+fk692: release_group_tag--tag -> tag--id references source_end=zero_many target_end=one
+	example=release_group_tag(tag) references tag(id)
+	constraint=release_group_tag_fk_tag
+fk693: release_group_tag_raw--release_group -> release_group--id references source_end=zero_many target_end=one
+	example=release_group_tag_raw(release_group) references release_group(id)
+	constraint=release_group_tag_raw_fk_release_group
+fk694: release_group_tag_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=release_group_tag_raw(editor) references editor(id)
+	constraint=release_group_tag_raw_fk_editor
+fk695: release_group_tag_raw--tag -> tag--id references source_end=zero_many target_end=one
+	example=release_group_tag_raw(tag) references tag(id)
+	constraint=release_group_tag_raw_fk_tag
+in0: from-artist -> release_group--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=artist_release_group
+in1: from-editing -> release_group--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_release_group
+in2: from-editor -> release_group--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=editor_collection_release_group
+in3: from-relationships -> release_group--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_release_group, l_artist_release_group, l_event_release_group, l_genre_release_group, l_instrument_release_group, l_label_release_group, l_mood_release_group, l_place_release_group, l_recording_release_group, l_release_group_release_group, l_release_group_series, l_release_group_url, l_release_group_work, l_release_release_group
+in4: from-release -> release_group--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=release

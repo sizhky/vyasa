@@ -1,0 +1,132 @@
+fk35: artist--type -> artist_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist(type) references artist_type(id)
+	constraint=artist_fk_type
+fk36: artist--area -> area--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist(area) references area(id)
+	constraint=artist_fk_area
+fk37: artist--gender -> gender--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist(gender) references gender(id)
+	constraint=artist_fk_gender
+fk38: artist--begin_area -> area--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist(begin_area) references area(id)
+	constraint=artist_fk_begin_area
+fk39: artist--end_area -> area--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist(end_area) references area(id)
+	constraint=artist_fk_end_area
+fk40: artist_alias--artist -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=artist_alias(artist) references artist(id)
+	constraint=artist_alias_fk_artist
+fk41: artist_alias--type -> artist_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist_alias(type) references artist_alias_type(id)
+	constraint=artist_alias_fk_type
+fk42: artist_alias_type--parent -> artist_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist_alias_type(parent) references artist_alias_type(id)
+	constraint=artist_alias_type_fk_parent
+fk43: artist_annotation--artist -> artist--id references source_end=zero_many target_end=one
+	example=artist_annotation(artist) references artist(id)
+	constraint=artist_annotation_fk_artist
+fk44: artist_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=artist_annotation(annotation) references annotation(id)
+	constraint=artist_annotation_fk_annotation
+fk45: artist_attribute--artist -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=artist_attribute(artist) references artist(id)
+	constraint=artist_attribute_fk_artist
+fk46: artist_attribute--artist_attribute_type -> artist_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=artist_attribute(artist_attribute_type) references artist_attribute_type(id)
+	constraint=artist_attribute_fk_artist_attribute_type
+fk47: artist_attribute--artist_attribute_type_allowed_value -> artist_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist_attribute(artist_attribute_type_allowed_value) references artist_attribute_type_allowed_value(id)
+	constraint=artist_attribute_fk_artist_attribute_type_allowed_value
+fk48: artist_attribute_type--parent -> artist_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist_attribute_type(parent) references artist_attribute_type(id)
+	constraint=artist_attribute_type_fk_parent
+fk49: artist_attribute_type_allowed_value--artist_attribute_type -> artist_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=artist_attribute_type_allowed_value(artist_attribute_type) references artist_attribute_type(id)
+	constraint=artist_attribute_type_allowed_value_fk_artist_attribute_type
+fk50: artist_attribute_type_allowed_value--parent -> artist_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist_attribute_type_allowed_value(parent) references artist_attribute_type_allowed_value(id)
+	constraint=artist_attribute_type_allowed_value_fk_parent
+fk51: artist_credit_gid_redirect--new_id -> artist_credit--id references source_end=zero_many target_end=one dashed=true
+	example=artist_credit_gid_redirect(new_id) references artist_credit(id)
+	constraint=artist_credit_gid_redirect_fk_new_id
+fk52: artist_credit_name--artist_credit -> artist_credit--id references source_end=zero_many target_end=one
+	example=artist_credit_name(artist_credit) references artist_credit(id)
+	constraint=artist_credit_name_fk_artist_credit
+fk53: artist_credit_name--artist -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=artist_credit_name(artist) references artist(id)
+	constraint=artist_credit_name_fk_artist
+fk54: artist_gid_redirect--new_id -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=artist_gid_redirect(new_id) references artist(id)
+	constraint=artist_gid_redirect_fk_new_id
+fk55: artist_ipi--artist -> artist--id references source_end=zero_many target_end=one
+	example=artist_ipi(artist) references artist(id)
+	constraint=artist_ipi_fk_artist
+fk56: artist_isni--artist -> artist--id references source_end=zero_many target_end=one
+	example=artist_isni(artist) references artist(id)
+	constraint=artist_isni_fk_artist
+fk57: artist_meta--id -> artist--id references source_end=zero_one target_end=one
+	example=artist_meta(id) references artist(id)
+	constraint=artist_meta_fk_id
+fk58: artist_rating_raw--artist -> artist--id references source_end=zero_many target_end=one
+	example=artist_rating_raw(artist) references artist(id)
+	constraint=artist_rating_raw_fk_artist
+fk59: artist_rating_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=artist_rating_raw(editor) references editor(id)
+	constraint=artist_rating_raw_fk_editor
+fk60: artist_release--artist -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=artist_release(artist) references artist(id)
+	constraint=artist_release_fk_artist
+fk61: artist_release--release -> release--id references source_end=zero_many target_end=one dashed=true
+	example=artist_release(release) references release(id)
+	constraint=artist_release_fk_release
+fk62: artist_release_group--artist -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=artist_release_group(artist) references artist(id)
+	constraint=artist_release_group_fk_artist
+fk63: artist_release_group--release_group -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=artist_release_group(release_group) references release_group(id)
+	constraint=artist_release_group_fk_release_group
+fk64: artist_tag--artist -> artist--id references source_end=zero_many target_end=one
+	example=artist_tag(artist) references artist(id)
+	constraint=artist_tag_fk_artist
+fk65: artist_tag--tag -> tag--id references source_end=zero_many target_end=one
+	example=artist_tag(tag) references tag(id)
+	constraint=artist_tag_fk_tag
+fk66: artist_tag_raw--artist -> artist--id references source_end=zero_many target_end=one
+	example=artist_tag_raw(artist) references artist(id)
+	constraint=artist_tag_raw_fk_artist
+fk67: artist_tag_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=artist_tag_raw(editor) references editor(id)
+	constraint=artist_tag_raw_fk_editor
+fk68: artist_tag_raw--tag -> tag--id references source_end=zero_many target_end=one
+	example=artist_tag_raw(tag) references tag(id)
+	constraint=artist_tag_raw_fk_tag
+fk69: artist_type--parent -> artist_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=artist_type(parent) references artist_type(id)
+	constraint=artist_type_fk_parent
+fk197: gender--parent -> gender--id references source_end=zero_many target_end=zero_one dashed=true
+	example=gender(parent) references gender(id)
+	constraint=gender_fk_parent
+in0: from-editing -> artist--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_artist
+in1: from-editor -> artist--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=editor_collection_artist, editor_subscribe_artist
+in2: from-editor -> gender--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=editor
+in3: from-medium -> artist_credit--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=alternative_track, track
+in4: from-recording -> artist_credit--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=recording
+in5: from-relationships -> artist--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_artist, l_artist_artist, l_artist_event, l_artist_genre, l_artist_instrument, l_artist_label, l_artist_mood, l_artist_place, l_artist_recording, l_artist_release, l_artist_release_group, l_artist_series, l_artist_url, l_artist_work
+in6: from-release -> artist_credit--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=alternative_release, release
+in7: from-release-group -> artist_credit--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=release_group

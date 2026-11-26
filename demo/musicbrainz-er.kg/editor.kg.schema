@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-editor title="MusicBrainz schema: editor"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=editor.kg.nodes
+base:
+	edges=editor.kg.edges
+palette=kg.palette

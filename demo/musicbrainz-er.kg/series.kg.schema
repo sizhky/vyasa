@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-series title="MusicBrainz schema: series"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=series.kg.nodes
+base:
+	edges=series.kg.edges
+palette=kg.palette

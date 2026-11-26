@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-release-group title="MusicBrainz schema: release_group"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=release-group.kg.nodes
+base:
+	edges=release-group.kg.edges
+palette=kg.palette

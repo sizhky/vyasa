@@ -1,0 +1,38 @@
+url: url
+	kind=Entity
+	url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	url--gid: gid
+		kind=Column
+		type=UUID
+	url--url: url
+		kind=Column
+		type=TEXT
+	url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+url_gid_redirect: url_gid_redirect
+	kind=Entity
+	url_gid_redirect--gid: gid
+		kind=PrimaryKey
+		type=UUID
+	url_gid_redirect--new_id: new_id
+		kind=ForeignKey
+		type=INTEGER
+	url_gid_redirect--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+from-editing: editing area
+	kind=ExternalArea
+	internals=editing.kg.schema
+	description=Tables in the editing area that reference this area.
+from-relationships: relationships area
+	kind=ExternalArea
+	internals=relationships.kg.schema
+	description=Tables in the relationships area that reference this area.

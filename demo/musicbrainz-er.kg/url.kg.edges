@@ -1,0 +1,9 @@
+fk735: url_gid_redirect--new_id -> url--id references source_end=zero_many target_end=one dashed=true
+	example=url_gid_redirect(new_id) references url(id)
+	constraint=url_gid_redirect_fk_new_id
+in0: from-editing -> url--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_url
+in1: from-relationships -> url--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_url, l_artist_url, l_event_url, l_genre_url, l_instrument_url, l_label_url, l_mood_url, l_place_url, l_recording_url, l_release_group_url, l_release_url, l_series_url, l_url_url, l_url_work

@@ -1,0 +1,158 @@
+m0: area -> classification references
+	foreign_keys=2
+m1: area -> editor references
+	foreign_keys=2
+m2: artist -> area references
+	foreign_keys=3
+m3: artist -> classification references
+	foreign_keys=2
+m4: artist -> editor references
+	foreign_keys=3
+m5: artist -> release references
+	foreign_keys=1
+m6: artist -> release-group references
+	foreign_keys=1
+m7: classification -> editor references
+	foreign_keys=2
+m8: editing -> area references
+	foreign_keys=1
+m9: editing -> artist references
+	foreign_keys=1
+m10: editing -> classification references
+	foreign_keys=2
+m11: editing -> editor references
+	foreign_keys=10
+m12: editing -> event references
+	foreign_keys=1
+m13: editing -> instrument references
+	foreign_keys=1
+m14: editing -> label references
+	foreign_keys=1
+m15: editing -> place references
+	foreign_keys=1
+m16: editing -> recording references
+	foreign_keys=1
+m17: editing -> release references
+	foreign_keys=2
+m18: editing -> release-group references
+	foreign_keys=1
+m19: editing -> series references
+	foreign_keys=1
+m20: editing -> url references
+	foreign_keys=1
+m21: editing -> work references
+	foreign_keys=1
+m22: editor -> area references
+	foreign_keys=2
+m23: editor -> artist references
+	foreign_keys=3
+m24: editor -> classification references
+	foreign_keys=1
+m25: editor -> editing references
+	foreign_keys=6
+m26: editor -> event references
+	foreign_keys=1
+m27: editor -> instrument references
+	foreign_keys=1
+m28: editor -> label references
+	foreign_keys=2
+m29: editor -> place references
+	foreign_keys=1
+m30: editor -> recording references
+	foreign_keys=1
+m31: editor -> release references
+	foreign_keys=2
+m32: editor -> release-group references
+	foreign_keys=1
+m33: editor -> series references
+	foreign_keys=2
+m34: editor -> work references
+	foreign_keys=1
+m35: event -> classification references
+	foreign_keys=2
+m36: event -> editor references
+	foreign_keys=3
+m37: instrument -> classification references
+	foreign_keys=2
+m38: instrument -> editor references
+	foreign_keys=2
+m39: label -> area references
+	foreign_keys=1
+m40: label -> classification references
+	foreign_keys=2
+m41: label -> editor references
+	foreign_keys=3
+m42: medium -> artist references
+	foreign_keys=2
+m43: medium -> recording references
+	foreign_keys=1
+m44: medium -> release references
+	foreign_keys=4
+m45: place -> area references
+	foreign_keys=1
+m46: place -> classification references
+	foreign_keys=2
+m47: place -> editor references
+	foreign_keys=3
+m48: recording -> artist references
+	foreign_keys=1
+m49: recording -> classification references
+	foreign_keys=2
+m50: recording -> editor references
+	foreign_keys=3
+m51: relationships -> area references
+	foreign_keys=15
+m52: relationships -> artist references
+	foreign_keys=15
+m53: relationships -> classification references
+	foreign_keys=30
+m54: relationships -> event references
+	foreign_keys=15
+m55: relationships -> instrument references
+	foreign_keys=15
+m56: relationships -> label references
+	foreign_keys=15
+m57: relationships -> link-types references
+	foreign_keys=105
+m58: relationships -> place references
+	foreign_keys=15
+m59: relationships -> recording references
+	foreign_keys=15
+m60: relationships -> release references
+	foreign_keys=15
+m61: relationships -> release-group references
+	foreign_keys=15
+m62: relationships -> series references
+	foreign_keys=15
+m63: relationships -> url references
+	foreign_keys=15
+m64: relationships -> work references
+	foreign_keys=15
+m65: release -> area references
+	foreign_keys=1
+m66: release -> artist references
+	foreign_keys=2
+m67: release -> classification references
+	foreign_keys=2
+m68: release -> editor references
+	foreign_keys=2
+m69: release -> label references
+	foreign_keys=1
+m70: release -> release-group references
+	foreign_keys=1
+m71: release-group -> artist references
+	foreign_keys=1
+m72: release-group -> classification references
+	foreign_keys=2
+m73: release-group -> editor references
+	foreign_keys=3
+m74: series -> classification references
+	foreign_keys=2
+m75: series -> editor references
+	foreign_keys=2
+m76: work -> classification references
+	foreign_keys=2
+m77: work -> editor references
+	foreign_keys=3
+m78: work -> release references
+	foreign_keys=1

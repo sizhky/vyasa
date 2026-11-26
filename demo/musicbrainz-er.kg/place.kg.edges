@@ -1,0 +1,78 @@
+fk604: place--type -> place_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=place(type) references place_type(id)
+	constraint=place_fk_type
+fk605: place--area -> area--id references source_end=zero_many target_end=zero_one dashed=true
+	example=place(area) references area(id)
+	constraint=place_fk_area
+fk606: place_alias--place -> place--id references source_end=zero_many target_end=one dashed=true
+	example=place_alias(place) references place(id)
+	constraint=place_alias_fk_place
+fk607: place_alias--type -> place_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=place_alias(type) references place_alias_type(id)
+	constraint=place_alias_fk_type
+fk608: place_alias_type--parent -> place_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=place_alias_type(parent) references place_alias_type(id)
+	constraint=place_alias_type_fk_parent
+fk609: place_annotation--place -> place--id references source_end=zero_many target_end=one
+	example=place_annotation(place) references place(id)
+	constraint=place_annotation_fk_place
+fk610: place_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=place_annotation(annotation) references annotation(id)
+	constraint=place_annotation_fk_annotation
+fk611: place_attribute--place -> place--id references source_end=zero_many target_end=one dashed=true
+	example=place_attribute(place) references place(id)
+	constraint=place_attribute_fk_place
+fk612: place_attribute--place_attribute_type -> place_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=place_attribute(place_attribute_type) references place_attribute_type(id)
+	constraint=place_attribute_fk_place_attribute_type
+fk613: place_attribute--place_attribute_type_allowed_value -> place_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=place_attribute(place_attribute_type_allowed_value) references place_attribute_type_allowed_value(id)
+	constraint=place_attribute_fk_place_attribute_type_allowed_value
+fk614: place_attribute_type--parent -> place_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=place_attribute_type(parent) references place_attribute_type(id)
+	constraint=place_attribute_type_fk_parent
+fk615: place_attribute_type_allowed_value--place_attribute_type -> place_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=place_attribute_type_allowed_value(place_attribute_type) references place_attribute_type(id)
+	constraint=place_attribute_type_allowed_value_fk_place_attribute_type
+fk616: place_attribute_type_allowed_value--parent -> place_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=place_attribute_type_allowed_value(parent) references place_attribute_type_allowed_value(id)
+	constraint=place_attribute_type_allowed_value_fk_parent
+fk617: place_gid_redirect--new_id -> place--id references source_end=zero_many target_end=one dashed=true
+	example=place_gid_redirect(new_id) references place(id)
+	constraint=place_gid_redirect_fk_new_id
+fk618: place_meta--id -> place--id references source_end=zero_one target_end=one
+	example=place_meta(id) references place(id)
+	constraint=place_meta_fk_id
+fk619: place_rating_raw--place -> place--id references source_end=zero_many target_end=one
+	example=place_rating_raw(place) references place(id)
+	constraint=place_rating_raw_fk_place
+fk620: place_rating_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=place_rating_raw(editor) references editor(id)
+	constraint=place_rating_raw_fk_editor
+fk621: place_tag--place -> place--id references source_end=zero_many target_end=one
+	example=place_tag(place) references place(id)
+	constraint=place_tag_fk_place
+fk622: place_tag--tag -> tag--id references source_end=zero_many target_end=one
+	example=place_tag(tag) references tag(id)
+	constraint=place_tag_fk_tag
+fk623: place_tag_raw--place -> place--id references source_end=zero_many target_end=one
+	example=place_tag_raw(place) references place(id)
+	constraint=place_tag_raw_fk_place
+fk624: place_tag_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=place_tag_raw(editor) references editor(id)
+	constraint=place_tag_raw_fk_editor
+fk625: place_tag_raw--tag -> tag--id references source_end=zero_many target_end=one
+	example=place_tag_raw(tag) references tag(id)
+	constraint=place_tag_raw_fk_tag
+fk626: place_type--parent -> place_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=place_type(parent) references place_type(id)
+	constraint=place_type_fk_parent
+in0: from-editing -> place--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_place
+in1: from-editor -> place--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=editor_collection_place
+in2: from-relationships -> place--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_place, l_artist_place, l_event_place, l_genre_place, l_instrument_place, l_label_place, l_mood_place, l_place_place, l_place_recording, l_place_release, l_place_release_group, l_place_series, l_place_url, l_place_work

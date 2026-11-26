@@ -1,0 +1,84 @@
+fk226: iswc--work -> work--id references source_end=zero_many target_end=one dashed=true
+	example=iswc(work) references work(id)
+	constraint=iswc_fk_work
+fk738: work--type -> work_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=work(type) references work_type(id)
+	constraint=work_fk_type
+fk739: work_alias--work -> work--id references source_end=zero_many target_end=one dashed=true
+	example=work_alias(work) references work(id)
+	constraint=work_alias_fk_work
+fk740: work_alias--type -> work_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=work_alias(type) references work_alias_type(id)
+	constraint=work_alias_fk_type
+fk741: work_alias_type--parent -> work_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=work_alias_type(parent) references work_alias_type(id)
+	constraint=work_alias_type_fk_parent
+fk742: work_annotation--work -> work--id references source_end=zero_many target_end=one
+	example=work_annotation(work) references work(id)
+	constraint=work_annotation_fk_work
+fk743: work_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=work_annotation(annotation) references annotation(id)
+	constraint=work_annotation_fk_annotation
+fk744: work_attribute--work -> work--id references source_end=zero_many target_end=one dashed=true
+	example=work_attribute(work) references work(id)
+	constraint=work_attribute_fk_work
+fk745: work_attribute--work_attribute_type -> work_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=work_attribute(work_attribute_type) references work_attribute_type(id)
+	constraint=work_attribute_fk_work_attribute_type
+fk746: work_attribute--work_attribute_type_allowed_value -> work_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=work_attribute(work_attribute_type_allowed_value) references work_attribute_type_allowed_value(id)
+	constraint=work_attribute_fk_work_attribute_type_allowed_value
+fk747: work_attribute_type--parent -> work_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=work_attribute_type(parent) references work_attribute_type(id)
+	constraint=work_attribute_type_fk_parent
+fk748: work_attribute_type_allowed_value--work_attribute_type -> work_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=work_attribute_type_allowed_value(work_attribute_type) references work_attribute_type(id)
+	constraint=work_attribute_type_allowed_value_fk_work_attribute_type
+fk749: work_attribute_type_allowed_value--parent -> work_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=work_attribute_type_allowed_value(parent) references work_attribute_type_allowed_value(id)
+	constraint=work_attribute_type_allowed_value_fk_parent
+fk750: work_gid_redirect--new_id -> work--id references source_end=zero_many target_end=one dashed=true
+	example=work_gid_redirect(new_id) references work(id)
+	constraint=work_gid_redirect_fk_new_id
+fk751: work_language--work -> work--id references source_end=zero_many target_end=one
+	example=work_language(work) references work(id)
+	constraint=work_language_fk_work
+fk752: work_language--language -> language--id references source_end=zero_many target_end=one
+	example=work_language(language) references language(id)
+	constraint=work_language_fk_language
+fk753: work_meta--id -> work--id references source_end=zero_one target_end=one
+	example=work_meta(id) references work(id)
+	constraint=work_meta_fk_id
+fk754: work_rating_raw--work -> work--id references source_end=zero_many target_end=one
+	example=work_rating_raw(work) references work(id)
+	constraint=work_rating_raw_fk_work
+fk755: work_rating_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=work_rating_raw(editor) references editor(id)
+	constraint=work_rating_raw_fk_editor
+fk756: work_tag--work -> work--id references source_end=zero_many target_end=one
+	example=work_tag(work) references work(id)
+	constraint=work_tag_fk_work
+fk757: work_tag--tag -> tag--id references source_end=zero_many target_end=one
+	example=work_tag(tag) references tag(id)
+	constraint=work_tag_fk_tag
+fk758: work_tag_raw--work -> work--id references source_end=zero_many target_end=one
+	example=work_tag_raw(work) references work(id)
+	constraint=work_tag_raw_fk_work
+fk759: work_tag_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=work_tag_raw(editor) references editor(id)
+	constraint=work_tag_raw_fk_editor
+fk760: work_tag_raw--tag -> tag--id references source_end=zero_many target_end=one
+	example=work_tag_raw(tag) references tag(id)
+	constraint=work_tag_raw_fk_tag
+fk761: work_type--parent -> work_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=work_type(parent) references work_type(id)
+	constraint=work_type_fk_parent
+in0: from-editing -> work--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_work
+in1: from-editor -> work--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=editor_collection_work
+in2: from-relationships -> work--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_work, l_artist_work, l_event_work, l_genre_work, l_instrument_work, l_label_work, l_mood_work, l_place_work, l_recording_work, l_release_group_work, l_release_work, l_series_work, l_url_work, l_work_work

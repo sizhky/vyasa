@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-url title="MusicBrainz schema: url"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=url.kg.nodes
+base:
+	edges=url.kg.edges
+palette=kg.palette

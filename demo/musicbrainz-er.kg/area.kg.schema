@@ -1,0 +1,10 @@
+@graph id=musicbrainz-schema-area title="MusicBrainz schema: area"
+hover_attrs=type,example,description
+default_open_depth=1
+color_by=kind
+
+@sources
+nodes=area.kg.nodes
+base:
+	edges=area.kg.edges
+palette=kg.palette

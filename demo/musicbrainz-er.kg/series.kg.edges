@@ -1,0 +1,72 @@
+fk707: series--type -> series_type--id references source_end=zero_many target_end=one dashed=true
+	example=series(type) references series_type(id)
+	constraint=series_fk_type
+fk708: series--ordering_type -> series_ordering_type--id references source_end=zero_many target_end=one dashed=true
+	example=series(ordering_type) references series_ordering_type(id)
+	constraint=series_fk_ordering_type
+fk709: series_alias--series -> series--id references source_end=zero_many target_end=one dashed=true
+	example=series_alias(series) references series(id)
+	constraint=series_alias_fk_series
+fk710: series_alias--type -> series_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=series_alias(type) references series_alias_type(id)
+	constraint=series_alias_fk_type
+fk711: series_alias_type--parent -> series_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=series_alias_type(parent) references series_alias_type(id)
+	constraint=series_alias_type_fk_parent
+fk712: series_annotation--series -> series--id references source_end=zero_many target_end=one
+	example=series_annotation(series) references series(id)
+	constraint=series_annotation_fk_series
+fk713: series_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=series_annotation(annotation) references annotation(id)
+	constraint=series_annotation_fk_annotation
+fk714: series_attribute--series -> series--id references source_end=zero_many target_end=one dashed=true
+	example=series_attribute(series) references series(id)
+	constraint=series_attribute_fk_series
+fk715: series_attribute--series_attribute_type -> series_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=series_attribute(series_attribute_type) references series_attribute_type(id)
+	constraint=series_attribute_fk_series_attribute_type
+fk716: series_attribute--series_attribute_type_allowed_value -> series_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=series_attribute(series_attribute_type_allowed_value) references series_attribute_type_allowed_value(id)
+	constraint=series_attribute_fk_series_attribute_type_allowed_value
+fk717: series_attribute_type--parent -> series_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=series_attribute_type(parent) references series_attribute_type(id)
+	constraint=series_attribute_type_fk_parent
+fk718: series_attribute_type_allowed_value--series_attribute_type -> series_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=series_attribute_type_allowed_value(series_attribute_type) references series_attribute_type(id)
+	constraint=series_attribute_type_allowed_value_fk_series_attribute_type
+fk719: series_attribute_type_allowed_value--parent -> series_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=series_attribute_type_allowed_value(parent) references series_attribute_type_allowed_value(id)
+	constraint=series_attribute_type_allowed_value_fk_parent
+fk720: series_gid_redirect--new_id -> series--id references source_end=zero_many target_end=one dashed=true
+	example=series_gid_redirect(new_id) references series(id)
+	constraint=series_gid_redirect_fk_new_id
+fk721: series_ordering_type--parent -> series_ordering_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=series_ordering_type(parent) references series_ordering_type(id)
+	constraint=series_ordering_type_fk_parent
+fk722: series_tag--series -> series--id references source_end=zero_many target_end=one
+	example=series_tag(series) references series(id)
+	constraint=series_tag_fk_series
+fk723: series_tag--tag -> tag--id references source_end=zero_many target_end=one
+	example=series_tag(tag) references tag(id)
+	constraint=series_tag_fk_tag
+fk724: series_tag_raw--series -> series--id references source_end=zero_many target_end=one
+	example=series_tag_raw(series) references series(id)
+	constraint=series_tag_raw_fk_series
+fk725: series_tag_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=series_tag_raw(editor) references editor(id)
+	constraint=series_tag_raw_fk_editor
+fk726: series_tag_raw--tag -> tag--id references source_end=zero_many target_end=one
+	example=series_tag_raw(tag) references tag(id)
+	constraint=series_tag_raw_fk_tag
+fk727: series_type--parent -> series_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=series_type(parent) references series_type(id)
+	constraint=series_type_fk_parent
+in0: from-editing -> series--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_series
+in1: from-editor -> series--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=editor_collection_series, editor_subscribe_series
+in2: from-relationships -> series--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_series, l_artist_series, l_event_series, l_genre_series, l_instrument_series, l_label_series, l_mood_series, l_place_series, l_recording_series, l_release_group_series, l_release_series, l_series_series, l_series_url, l_series_work

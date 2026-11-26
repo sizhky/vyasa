@@ -1,0 +1,945 @@
+fk227: l_area_area--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_area(link) references link(id)
+	constraint=l_area_area_fk_link
+fk228: l_area_area--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_area(entity0) references area(id)
+	constraint=l_area_area_fk_entity0
+fk229: l_area_area--entity1 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_area(entity1) references area(id)
+	constraint=l_area_area_fk_entity1
+fk230: l_area_artist--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_artist(link) references link(id)
+	constraint=l_area_artist_fk_link
+fk231: l_area_artist--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_artist(entity0) references area(id)
+	constraint=l_area_artist_fk_entity0
+fk232: l_area_artist--entity1 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_artist(entity1) references artist(id)
+	constraint=l_area_artist_fk_entity1
+fk233: l_area_event--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_event(link) references link(id)
+	constraint=l_area_event_fk_link
+fk234: l_area_event--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_event(entity0) references area(id)
+	constraint=l_area_event_fk_entity0
+fk235: l_area_event--entity1 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_event(entity1) references event(id)
+	constraint=l_area_event_fk_entity1
+fk236: l_area_genre--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_genre(link) references link(id)
+	constraint=l_area_genre_fk_link
+fk237: l_area_genre--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_genre(entity0) references area(id)
+	constraint=l_area_genre_fk_entity0
+fk238: l_area_genre--entity1 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_genre(entity1) references genre(id)
+	constraint=l_area_genre_fk_entity1
+fk239: l_area_instrument--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_instrument(link) references link(id)
+	constraint=l_area_instrument_fk_link
+fk240: l_area_instrument--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_instrument(entity0) references area(id)
+	constraint=l_area_instrument_fk_entity0
+fk241: l_area_instrument--entity1 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_instrument(entity1) references instrument(id)
+	constraint=l_area_instrument_fk_entity1
+fk242: l_area_label--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_label(link) references link(id)
+	constraint=l_area_label_fk_link
+fk243: l_area_label--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_label(entity0) references area(id)
+	constraint=l_area_label_fk_entity0
+fk244: l_area_label--entity1 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_label(entity1) references label(id)
+	constraint=l_area_label_fk_entity1
+fk245: l_area_mood--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_mood(link) references link(id)
+	constraint=l_area_mood_fk_link
+fk246: l_area_mood--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_mood(entity0) references area(id)
+	constraint=l_area_mood_fk_entity0
+fk247: l_area_mood--entity1 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_mood(entity1) references mood(id)
+	constraint=l_area_mood_fk_entity1
+fk248: l_area_place--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_place(link) references link(id)
+	constraint=l_area_place_fk_link
+fk249: l_area_place--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_place(entity0) references area(id)
+	constraint=l_area_place_fk_entity0
+fk250: l_area_place--entity1 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_place(entity1) references place(id)
+	constraint=l_area_place_fk_entity1
+fk251: l_area_recording--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_recording(link) references link(id)
+	constraint=l_area_recording_fk_link
+fk252: l_area_recording--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_recording(entity0) references area(id)
+	constraint=l_area_recording_fk_entity0
+fk253: l_area_recording--entity1 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_recording(entity1) references recording(id)
+	constraint=l_area_recording_fk_entity1
+fk254: l_area_release--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_release(link) references link(id)
+	constraint=l_area_release_fk_link
+fk255: l_area_release--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_release(entity0) references area(id)
+	constraint=l_area_release_fk_entity0
+fk256: l_area_release--entity1 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_release(entity1) references release(id)
+	constraint=l_area_release_fk_entity1
+fk257: l_area_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_release_group(link) references link(id)
+	constraint=l_area_release_group_fk_link
+fk258: l_area_release_group--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_release_group(entity0) references area(id)
+	constraint=l_area_release_group_fk_entity0
+fk259: l_area_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_release_group(entity1) references release_group(id)
+	constraint=l_area_release_group_fk_entity1
+fk260: l_area_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_series(link) references link(id)
+	constraint=l_area_series_fk_link
+fk261: l_area_series--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_series(entity0) references area(id)
+	constraint=l_area_series_fk_entity0
+fk262: l_area_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_series(entity1) references series(id)
+	constraint=l_area_series_fk_entity1
+fk263: l_area_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_url(link) references link(id)
+	constraint=l_area_url_fk_link
+fk264: l_area_url--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_url(entity0) references area(id)
+	constraint=l_area_url_fk_entity0
+fk265: l_area_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_url(entity1) references url(id)
+	constraint=l_area_url_fk_entity1
+fk266: l_area_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_work(link) references link(id)
+	constraint=l_area_work_fk_link
+fk267: l_area_work--entity0 -> area--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_work(entity0) references area(id)
+	constraint=l_area_work_fk_entity0
+fk268: l_area_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_area_work(entity1) references work(id)
+	constraint=l_area_work_fk_entity1
+fk269: l_artist_artist--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_artist(link) references link(id)
+	constraint=l_artist_artist_fk_link
+fk270: l_artist_artist--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_artist(entity0) references artist(id)
+	constraint=l_artist_artist_fk_entity0
+fk271: l_artist_artist--entity1 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_artist(entity1) references artist(id)
+	constraint=l_artist_artist_fk_entity1
+fk272: l_artist_event--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_event(link) references link(id)
+	constraint=l_artist_event_fk_link
+fk273: l_artist_event--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_event(entity0) references artist(id)
+	constraint=l_artist_event_fk_entity0
+fk274: l_artist_event--entity1 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_event(entity1) references event(id)
+	constraint=l_artist_event_fk_entity1
+fk275: l_artist_genre--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_genre(link) references link(id)
+	constraint=l_artist_genre_fk_link
+fk276: l_artist_genre--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_genre(entity0) references artist(id)
+	constraint=l_artist_genre_fk_entity0
+fk277: l_artist_genre--entity1 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_genre(entity1) references genre(id)
+	constraint=l_artist_genre_fk_entity1
+fk278: l_artist_instrument--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_instrument(link) references link(id)
+	constraint=l_artist_instrument_fk_link
+fk279: l_artist_instrument--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_instrument(entity0) references artist(id)
+	constraint=l_artist_instrument_fk_entity0
+fk280: l_artist_instrument--entity1 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_instrument(entity1) references instrument(id)
+	constraint=l_artist_instrument_fk_entity1
+fk281: l_artist_label--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_label(link) references link(id)
+	constraint=l_artist_label_fk_link
+fk282: l_artist_label--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_label(entity0) references artist(id)
+	constraint=l_artist_label_fk_entity0
+fk283: l_artist_label--entity1 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_label(entity1) references label(id)
+	constraint=l_artist_label_fk_entity1
+fk284: l_artist_mood--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_mood(link) references link(id)
+	constraint=l_artist_mood_fk_link
+fk285: l_artist_mood--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_mood(entity0) references artist(id)
+	constraint=l_artist_mood_fk_entity0
+fk286: l_artist_mood--entity1 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_mood(entity1) references mood(id)
+	constraint=l_artist_mood_fk_entity1
+fk287: l_artist_place--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_place(link) references link(id)
+	constraint=l_artist_place_fk_link
+fk288: l_artist_place--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_place(entity0) references artist(id)
+	constraint=l_artist_place_fk_entity0
+fk289: l_artist_place--entity1 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_place(entity1) references place(id)
+	constraint=l_artist_place_fk_entity1
+fk290: l_artist_recording--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_recording(link) references link(id)
+	constraint=l_artist_recording_fk_link
+fk291: l_artist_recording--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_recording(entity0) references artist(id)
+	constraint=l_artist_recording_fk_entity0
+fk292: l_artist_recording--entity1 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_recording(entity1) references recording(id)
+	constraint=l_artist_recording_fk_entity1
+fk293: l_artist_release--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_release(link) references link(id)
+	constraint=l_artist_release_fk_link
+fk294: l_artist_release--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_release(entity0) references artist(id)
+	constraint=l_artist_release_fk_entity0
+fk295: l_artist_release--entity1 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_release(entity1) references release(id)
+	constraint=l_artist_release_fk_entity1
+fk296: l_artist_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_release_group(link) references link(id)
+	constraint=l_artist_release_group_fk_link
+fk297: l_artist_release_group--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_release_group(entity0) references artist(id)
+	constraint=l_artist_release_group_fk_entity0
+fk298: l_artist_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_release_group(entity1) references release_group(id)
+	constraint=l_artist_release_group_fk_entity1
+fk299: l_artist_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_series(link) references link(id)
+	constraint=l_artist_series_fk_link
+fk300: l_artist_series--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_series(entity0) references artist(id)
+	constraint=l_artist_series_fk_entity0
+fk301: l_artist_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_series(entity1) references series(id)
+	constraint=l_artist_series_fk_entity1
+fk302: l_artist_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_url(link) references link(id)
+	constraint=l_artist_url_fk_link
+fk303: l_artist_url--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_url(entity0) references artist(id)
+	constraint=l_artist_url_fk_entity0
+fk304: l_artist_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_url(entity1) references url(id)
+	constraint=l_artist_url_fk_entity1
+fk305: l_artist_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_work(link) references link(id)
+	constraint=l_artist_work_fk_link
+fk306: l_artist_work--entity0 -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_work(entity0) references artist(id)
+	constraint=l_artist_work_fk_entity0
+fk307: l_artist_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_artist_work(entity1) references work(id)
+	constraint=l_artist_work_fk_entity1
+fk308: l_event_event--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_event(link) references link(id)
+	constraint=l_event_event_fk_link
+fk309: l_event_event--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_event(entity0) references event(id)
+	constraint=l_event_event_fk_entity0
+fk310: l_event_event--entity1 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_event(entity1) references event(id)
+	constraint=l_event_event_fk_entity1
+fk311: l_event_genre--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_genre(link) references link(id)
+	constraint=l_event_genre_fk_link
+fk312: l_event_genre--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_genre(entity0) references event(id)
+	constraint=l_event_genre_fk_entity0
+fk313: l_event_genre--entity1 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_genre(entity1) references genre(id)
+	constraint=l_event_genre_fk_entity1
+fk314: l_event_instrument--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_instrument(link) references link(id)
+	constraint=l_event_instrument_fk_link
+fk315: l_event_instrument--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_instrument(entity0) references event(id)
+	constraint=l_event_instrument_fk_entity0
+fk316: l_event_instrument--entity1 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_instrument(entity1) references instrument(id)
+	constraint=l_event_instrument_fk_entity1
+fk317: l_event_label--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_label(link) references link(id)
+	constraint=l_event_label_fk_link
+fk318: l_event_label--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_label(entity0) references event(id)
+	constraint=l_event_label_fk_entity0
+fk319: l_event_label--entity1 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_label(entity1) references label(id)
+	constraint=l_event_label_fk_entity1
+fk320: l_event_mood--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_mood(link) references link(id)
+	constraint=l_event_mood_fk_link
+fk321: l_event_mood--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_mood(entity0) references event(id)
+	constraint=l_event_mood_fk_entity0
+fk322: l_event_mood--entity1 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_mood(entity1) references mood(id)
+	constraint=l_event_mood_fk_entity1
+fk323: l_event_place--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_place(link) references link(id)
+	constraint=l_event_place_fk_link
+fk324: l_event_place--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_place(entity0) references event(id)
+	constraint=l_event_place_fk_entity0
+fk325: l_event_place--entity1 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_place(entity1) references place(id)
+	constraint=l_event_place_fk_entity1
+fk326: l_event_recording--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_recording(link) references link(id)
+	constraint=l_event_recording_fk_link
+fk327: l_event_recording--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_recording(entity0) references event(id)
+	constraint=l_event_recording_fk_entity0
+fk328: l_event_recording--entity1 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_recording(entity1) references recording(id)
+	constraint=l_event_recording_fk_entity1
+fk329: l_event_release--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_release(link) references link(id)
+	constraint=l_event_release_fk_link
+fk330: l_event_release--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_release(entity0) references event(id)
+	constraint=l_event_release_fk_entity0
+fk331: l_event_release--entity1 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_release(entity1) references release(id)
+	constraint=l_event_release_fk_entity1
+fk332: l_event_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_release_group(link) references link(id)
+	constraint=l_event_release_group_fk_link
+fk333: l_event_release_group--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_release_group(entity0) references event(id)
+	constraint=l_event_release_group_fk_entity0
+fk334: l_event_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_release_group(entity1) references release_group(id)
+	constraint=l_event_release_group_fk_entity1
+fk335: l_event_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_series(link) references link(id)
+	constraint=l_event_series_fk_link
+fk336: l_event_series--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_series(entity0) references event(id)
+	constraint=l_event_series_fk_entity0
+fk337: l_event_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_series(entity1) references series(id)
+	constraint=l_event_series_fk_entity1
+fk338: l_event_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_url(link) references link(id)
+	constraint=l_event_url_fk_link
+fk339: l_event_url--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_url(entity0) references event(id)
+	constraint=l_event_url_fk_entity0
+fk340: l_event_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_url(entity1) references url(id)
+	constraint=l_event_url_fk_entity1
+fk341: l_event_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_work(link) references link(id)
+	constraint=l_event_work_fk_link
+fk342: l_event_work--entity0 -> event--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_work(entity0) references event(id)
+	constraint=l_event_work_fk_entity0
+fk343: l_event_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_event_work(entity1) references work(id)
+	constraint=l_event_work_fk_entity1
+fk344: l_genre_genre--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_genre(link) references link(id)
+	constraint=l_genre_genre_fk_link
+fk345: l_genre_genre--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_genre(entity0) references genre(id)
+	constraint=l_genre_genre_fk_entity0
+fk346: l_genre_genre--entity1 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_genre(entity1) references genre(id)
+	constraint=l_genre_genre_fk_entity1
+fk347: l_genre_instrument--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_instrument(link) references link(id)
+	constraint=l_genre_instrument_fk_link
+fk348: l_genre_instrument--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_instrument(entity0) references genre(id)
+	constraint=l_genre_instrument_fk_entity0
+fk349: l_genre_instrument--entity1 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_instrument(entity1) references instrument(id)
+	constraint=l_genre_instrument_fk_entity1
+fk350: l_genre_label--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_label(link) references link(id)
+	constraint=l_genre_label_fk_link
+fk351: l_genre_label--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_label(entity0) references genre(id)
+	constraint=l_genre_label_fk_entity0
+fk352: l_genre_label--entity1 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_label(entity1) references label(id)
+	constraint=l_genre_label_fk_entity1
+fk353: l_genre_mood--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_mood(link) references link(id)
+	constraint=l_genre_mood_fk_link
+fk354: l_genre_mood--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_mood(entity0) references genre(id)
+	constraint=l_genre_mood_fk_entity0
+fk355: l_genre_mood--entity1 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_mood(entity1) references mood(id)
+	constraint=l_genre_mood_fk_entity1
+fk356: l_genre_place--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_place(link) references link(id)
+	constraint=l_genre_place_fk_link
+fk357: l_genre_place--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_place(entity0) references genre(id)
+	constraint=l_genre_place_fk_entity0
+fk358: l_genre_place--entity1 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_place(entity1) references place(id)
+	constraint=l_genre_place_fk_entity1
+fk359: l_genre_recording--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_recording(link) references link(id)
+	constraint=l_genre_recording_fk_link
+fk360: l_genre_recording--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_recording(entity0) references genre(id)
+	constraint=l_genre_recording_fk_entity0
+fk361: l_genre_recording--entity1 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_recording(entity1) references recording(id)
+	constraint=l_genre_recording_fk_entity1
+fk362: l_genre_release--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_release(link) references link(id)
+	constraint=l_genre_release_fk_link
+fk363: l_genre_release--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_release(entity0) references genre(id)
+	constraint=l_genre_release_fk_entity0
+fk364: l_genre_release--entity1 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_release(entity1) references release(id)
+	constraint=l_genre_release_fk_entity1
+fk365: l_genre_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_release_group(link) references link(id)
+	constraint=l_genre_release_group_fk_link
+fk366: l_genre_release_group--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_release_group(entity0) references genre(id)
+	constraint=l_genre_release_group_fk_entity0
+fk367: l_genre_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_release_group(entity1) references release_group(id)
+	constraint=l_genre_release_group_fk_entity1
+fk368: l_genre_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_series(link) references link(id)
+	constraint=l_genre_series_fk_link
+fk369: l_genre_series--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_series(entity0) references genre(id)
+	constraint=l_genre_series_fk_entity0
+fk370: l_genre_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_series(entity1) references series(id)
+	constraint=l_genre_series_fk_entity1
+fk371: l_genre_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_url(link) references link(id)
+	constraint=l_genre_url_fk_link
+fk372: l_genre_url--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_url(entity0) references genre(id)
+	constraint=l_genre_url_fk_entity0
+fk373: l_genre_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_url(entity1) references url(id)
+	constraint=l_genre_url_fk_entity1
+fk374: l_genre_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_work(link) references link(id)
+	constraint=l_genre_work_fk_link
+fk375: l_genre_work--entity0 -> genre--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_work(entity0) references genre(id)
+	constraint=l_genre_work_fk_entity0
+fk376: l_genre_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_genre_work(entity1) references work(id)
+	constraint=l_genre_work_fk_entity1
+fk377: l_instrument_instrument--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_instrument(link) references link(id)
+	constraint=l_instrument_instrument_fk_link
+fk378: l_instrument_instrument--entity0 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_instrument(entity0) references instrument(id)
+	constraint=l_instrument_instrument_fk_entity0
+fk379: l_instrument_instrument--entity1 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_instrument(entity1) references instrument(id)
+	constraint=l_instrument_instrument_fk_entity1
+fk380: l_instrument_label--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_label(link) references link(id)
+	constraint=l_instrument_label_fk_link
+fk381: l_instrument_label--entity0 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_label(entity0) references instrument(id)
+	constraint=l_instrument_label_fk_entity0
+fk382: l_instrument_label--entity1 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_label(entity1) references label(id)
+	constraint=l_instrument_label_fk_entity1
+fk383: l_instrument_mood--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_mood(link) references link(id)
+	constraint=l_instrument_mood_fk_link
+fk384: l_instrument_mood--entity0 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_mood(entity0) references instrument(id)
+	constraint=l_instrument_mood_fk_entity0
+fk385: l_instrument_mood--entity1 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_mood(entity1) references mood(id)
+	constraint=l_instrument_mood_fk_entity1
+fk386: l_instrument_place--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_place(link) references link(id)
+	constraint=l_instrument_place_fk_link
+fk387: l_instrument_place--entity0 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_place(entity0) references instrument(id)
+	constraint=l_instrument_place_fk_entity0
+fk388: l_instrument_place--entity1 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_place(entity1) references place(id)
+	constraint=l_instrument_place_fk_entity1
+fk389: l_instrument_recording--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_recording(link) references link(id)
+	constraint=l_instrument_recording_fk_link
+fk390: l_instrument_recording--entity0 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_recording(entity0) references instrument(id)
+	constraint=l_instrument_recording_fk_entity0
+fk391: l_instrument_recording--entity1 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_recording(entity1) references recording(id)
+	constraint=l_instrument_recording_fk_entity1
+fk392: l_instrument_release--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_release(link) references link(id)
+	constraint=l_instrument_release_fk_link
+fk393: l_instrument_release--entity0 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_release(entity0) references instrument(id)
+	constraint=l_instrument_release_fk_entity0
+fk394: l_instrument_release--entity1 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_release(entity1) references release(id)
+	constraint=l_instrument_release_fk_entity1
+fk395: l_instrument_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_release_group(link) references link(id)
+	constraint=l_instrument_release_group_fk_link
+fk396: l_instrument_release_group--entity0 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_release_group(entity0) references instrument(id)
+	constraint=l_instrument_release_group_fk_entity0
+fk397: l_instrument_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_release_group(entity1) references release_group(id)
+	constraint=l_instrument_release_group_fk_entity1
+fk398: l_instrument_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_series(link) references link(id)
+	constraint=l_instrument_series_fk_link
+fk399: l_instrument_series--entity0 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_series(entity0) references instrument(id)
+	constraint=l_instrument_series_fk_entity0
+fk400: l_instrument_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_series(entity1) references series(id)
+	constraint=l_instrument_series_fk_entity1
+fk401: l_instrument_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_url(link) references link(id)
+	constraint=l_instrument_url_fk_link
+fk402: l_instrument_url--entity0 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_url(entity0) references instrument(id)
+	constraint=l_instrument_url_fk_entity0
+fk403: l_instrument_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_url(entity1) references url(id)
+	constraint=l_instrument_url_fk_entity1
+fk404: l_instrument_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_work(link) references link(id)
+	constraint=l_instrument_work_fk_link
+fk405: l_instrument_work--entity0 -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_work(entity0) references instrument(id)
+	constraint=l_instrument_work_fk_entity0
+fk406: l_instrument_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_instrument_work(entity1) references work(id)
+	constraint=l_instrument_work_fk_entity1
+fk407: l_label_label--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_label(link) references link(id)
+	constraint=l_label_label_fk_link
+fk408: l_label_label--entity0 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_label(entity0) references label(id)
+	constraint=l_label_label_fk_entity0
+fk409: l_label_label--entity1 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_label(entity1) references label(id)
+	constraint=l_label_label_fk_entity1
+fk410: l_label_mood--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_mood(link) references link(id)
+	constraint=l_label_mood_fk_link
+fk411: l_label_mood--entity0 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_mood(entity0) references label(id)
+	constraint=l_label_mood_fk_entity0
+fk412: l_label_mood--entity1 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_mood(entity1) references mood(id)
+	constraint=l_label_mood_fk_entity1
+fk413: l_label_place--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_place(link) references link(id)
+	constraint=l_label_place_fk_link
+fk414: l_label_place--entity0 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_place(entity0) references label(id)
+	constraint=l_label_place_fk_entity0
+fk415: l_label_place--entity1 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_place(entity1) references place(id)
+	constraint=l_label_place_fk_entity1
+fk416: l_label_recording--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_recording(link) references link(id)
+	constraint=l_label_recording_fk_link
+fk417: l_label_recording--entity0 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_recording(entity0) references label(id)
+	constraint=l_label_recording_fk_entity0
+fk418: l_label_recording--entity1 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_recording(entity1) references recording(id)
+	constraint=l_label_recording_fk_entity1
+fk419: l_label_release--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_release(link) references link(id)
+	constraint=l_label_release_fk_link
+fk420: l_label_release--entity0 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_release(entity0) references label(id)
+	constraint=l_label_release_fk_entity0
+fk421: l_label_release--entity1 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_release(entity1) references release(id)
+	constraint=l_label_release_fk_entity1
+fk422: l_label_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_release_group(link) references link(id)
+	constraint=l_label_release_group_fk_link
+fk423: l_label_release_group--entity0 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_release_group(entity0) references label(id)
+	constraint=l_label_release_group_fk_entity0
+fk424: l_label_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_release_group(entity1) references release_group(id)
+	constraint=l_label_release_group_fk_entity1
+fk425: l_label_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_series(link) references link(id)
+	constraint=l_label_series_fk_link
+fk426: l_label_series--entity0 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_series(entity0) references label(id)
+	constraint=l_label_series_fk_entity0
+fk427: l_label_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_series(entity1) references series(id)
+	constraint=l_label_series_fk_entity1
+fk428: l_label_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_url(link) references link(id)
+	constraint=l_label_url_fk_link
+fk429: l_label_url--entity0 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_url(entity0) references label(id)
+	constraint=l_label_url_fk_entity0
+fk430: l_label_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_url(entity1) references url(id)
+	constraint=l_label_url_fk_entity1
+fk431: l_label_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_work(link) references link(id)
+	constraint=l_label_work_fk_link
+fk432: l_label_work--entity0 -> label--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_work(entity0) references label(id)
+	constraint=l_label_work_fk_entity0
+fk433: l_label_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_label_work(entity1) references work(id)
+	constraint=l_label_work_fk_entity1
+fk434: l_mood_mood--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_mood(link) references link(id)
+	constraint=l_mood_mood_fk_link
+fk435: l_mood_mood--entity0 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_mood(entity0) references mood(id)
+	constraint=l_mood_mood_fk_entity0
+fk436: l_mood_mood--entity1 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_mood(entity1) references mood(id)
+	constraint=l_mood_mood_fk_entity1
+fk437: l_mood_place--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_place(link) references link(id)
+	constraint=l_mood_place_fk_link
+fk438: l_mood_place--entity0 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_place(entity0) references mood(id)
+	constraint=l_mood_place_fk_entity0
+fk439: l_mood_place--entity1 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_place(entity1) references place(id)
+	constraint=l_mood_place_fk_entity1
+fk440: l_mood_recording--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_recording(link) references link(id)
+	constraint=l_mood_recording_fk_link
+fk441: l_mood_recording--entity0 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_recording(entity0) references mood(id)
+	constraint=l_mood_recording_fk_entity0
+fk442: l_mood_recording--entity1 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_recording(entity1) references recording(id)
+	constraint=l_mood_recording_fk_entity1
+fk443: l_mood_release--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_release(link) references link(id)
+	constraint=l_mood_release_fk_link
+fk444: l_mood_release--entity0 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_release(entity0) references mood(id)
+	constraint=l_mood_release_fk_entity0
+fk445: l_mood_release--entity1 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_release(entity1) references release(id)
+	constraint=l_mood_release_fk_entity1
+fk446: l_mood_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_release_group(link) references link(id)
+	constraint=l_mood_release_group_fk_link
+fk447: l_mood_release_group--entity0 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_release_group(entity0) references mood(id)
+	constraint=l_mood_release_group_fk_entity0
+fk448: l_mood_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_release_group(entity1) references release_group(id)
+	constraint=l_mood_release_group_fk_entity1
+fk449: l_mood_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_series(link) references link(id)
+	constraint=l_mood_series_fk_link
+fk450: l_mood_series--entity0 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_series(entity0) references mood(id)
+	constraint=l_mood_series_fk_entity0
+fk451: l_mood_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_series(entity1) references series(id)
+	constraint=l_mood_series_fk_entity1
+fk452: l_mood_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_url(link) references link(id)
+	constraint=l_mood_url_fk_link
+fk453: l_mood_url--entity0 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_url(entity0) references mood(id)
+	constraint=l_mood_url_fk_entity0
+fk454: l_mood_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_url(entity1) references url(id)
+	constraint=l_mood_url_fk_entity1
+fk455: l_mood_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_work(link) references link(id)
+	constraint=l_mood_work_fk_link
+fk456: l_mood_work--entity0 -> mood--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_work(entity0) references mood(id)
+	constraint=l_mood_work_fk_entity0
+fk457: l_mood_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_mood_work(entity1) references work(id)
+	constraint=l_mood_work_fk_entity1
+fk458: l_place_place--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_place(link) references link(id)
+	constraint=l_place_place_fk_link
+fk459: l_place_place--entity0 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_place(entity0) references place(id)
+	constraint=l_place_place_fk_entity0
+fk460: l_place_place--entity1 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_place(entity1) references place(id)
+	constraint=l_place_place_fk_entity1
+fk461: l_place_recording--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_recording(link) references link(id)
+	constraint=l_place_recording_fk_link
+fk462: l_place_recording--entity0 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_recording(entity0) references place(id)
+	constraint=l_place_recording_fk_entity0
+fk463: l_place_recording--entity1 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_recording(entity1) references recording(id)
+	constraint=l_place_recording_fk_entity1
+fk464: l_place_release--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_release(link) references link(id)
+	constraint=l_place_release_fk_link
+fk465: l_place_release--entity0 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_release(entity0) references place(id)
+	constraint=l_place_release_fk_entity0
+fk466: l_place_release--entity1 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_release(entity1) references release(id)
+	constraint=l_place_release_fk_entity1
+fk467: l_place_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_release_group(link) references link(id)
+	constraint=l_place_release_group_fk_link
+fk468: l_place_release_group--entity0 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_release_group(entity0) references place(id)
+	constraint=l_place_release_group_fk_entity0
+fk469: l_place_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_release_group(entity1) references release_group(id)
+	constraint=l_place_release_group_fk_entity1
+fk470: l_place_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_series(link) references link(id)
+	constraint=l_place_series_fk_link
+fk471: l_place_series--entity0 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_series(entity0) references place(id)
+	constraint=l_place_series_fk_entity0
+fk472: l_place_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_series(entity1) references series(id)
+	constraint=l_place_series_fk_entity1
+fk473: l_place_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_url(link) references link(id)
+	constraint=l_place_url_fk_link
+fk474: l_place_url--entity0 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_url(entity0) references place(id)
+	constraint=l_place_url_fk_entity0
+fk475: l_place_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_url(entity1) references url(id)
+	constraint=l_place_url_fk_entity1
+fk476: l_place_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_work(link) references link(id)
+	constraint=l_place_work_fk_link
+fk477: l_place_work--entity0 -> place--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_work(entity0) references place(id)
+	constraint=l_place_work_fk_entity0
+fk478: l_place_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_place_work(entity1) references work(id)
+	constraint=l_place_work_fk_entity1
+fk479: l_recording_recording--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_recording(link) references link(id)
+	constraint=l_recording_recording_fk_link
+fk480: l_recording_recording--entity0 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_recording(entity0) references recording(id)
+	constraint=l_recording_recording_fk_entity0
+fk481: l_recording_recording--entity1 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_recording(entity1) references recording(id)
+	constraint=l_recording_recording_fk_entity1
+fk482: l_recording_release--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_release(link) references link(id)
+	constraint=l_recording_release_fk_link
+fk483: l_recording_release--entity0 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_release(entity0) references recording(id)
+	constraint=l_recording_release_fk_entity0
+fk484: l_recording_release--entity1 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_release(entity1) references release(id)
+	constraint=l_recording_release_fk_entity1
+fk485: l_recording_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_release_group(link) references link(id)
+	constraint=l_recording_release_group_fk_link
+fk486: l_recording_release_group--entity0 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_release_group(entity0) references recording(id)
+	constraint=l_recording_release_group_fk_entity0
+fk487: l_recording_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_release_group(entity1) references release_group(id)
+	constraint=l_recording_release_group_fk_entity1
+fk488: l_recording_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_series(link) references link(id)
+	constraint=l_recording_series_fk_link
+fk489: l_recording_series--entity0 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_series(entity0) references recording(id)
+	constraint=l_recording_series_fk_entity0
+fk490: l_recording_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_series(entity1) references series(id)
+	constraint=l_recording_series_fk_entity1
+fk491: l_recording_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_url(link) references link(id)
+	constraint=l_recording_url_fk_link
+fk492: l_recording_url--entity0 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_url(entity0) references recording(id)
+	constraint=l_recording_url_fk_entity0
+fk493: l_recording_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_url(entity1) references url(id)
+	constraint=l_recording_url_fk_entity1
+fk494: l_recording_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_work(link) references link(id)
+	constraint=l_recording_work_fk_link
+fk495: l_recording_work--entity0 -> recording--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_work(entity0) references recording(id)
+	constraint=l_recording_work_fk_entity0
+fk496: l_recording_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_recording_work(entity1) references work(id)
+	constraint=l_recording_work_fk_entity1
+fk497: l_release_group_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_release_group(link) references link(id)
+	constraint=l_release_group_release_group_fk_link
+fk498: l_release_group_release_group--entity0 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_release_group(entity0) references release_group(id)
+	constraint=l_release_group_release_group_fk_entity0
+fk499: l_release_group_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_release_group(entity1) references release_group(id)
+	constraint=l_release_group_release_group_fk_entity1
+fk500: l_release_group_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_series(link) references link(id)
+	constraint=l_release_group_series_fk_link
+fk501: l_release_group_series--entity0 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_series(entity0) references release_group(id)
+	constraint=l_release_group_series_fk_entity0
+fk502: l_release_group_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_series(entity1) references series(id)
+	constraint=l_release_group_series_fk_entity1
+fk503: l_release_group_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_url(link) references link(id)
+	constraint=l_release_group_url_fk_link
+fk504: l_release_group_url--entity0 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_url(entity0) references release_group(id)
+	constraint=l_release_group_url_fk_entity0
+fk505: l_release_group_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_url(entity1) references url(id)
+	constraint=l_release_group_url_fk_entity1
+fk506: l_release_group_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_work(link) references link(id)
+	constraint=l_release_group_work_fk_link
+fk507: l_release_group_work--entity0 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_work(entity0) references release_group(id)
+	constraint=l_release_group_work_fk_entity0
+fk508: l_release_group_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_group_work(entity1) references work(id)
+	constraint=l_release_group_work_fk_entity1
+fk509: l_release_release--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_release(link) references link(id)
+	constraint=l_release_release_fk_link
+fk510: l_release_release--entity0 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_release(entity0) references release(id)
+	constraint=l_release_release_fk_entity0
+fk511: l_release_release--entity1 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_release(entity1) references release(id)
+	constraint=l_release_release_fk_entity1
+fk512: l_release_release_group--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_release_group(link) references link(id)
+	constraint=l_release_release_group_fk_link
+fk513: l_release_release_group--entity0 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_release_group(entity0) references release(id)
+	constraint=l_release_release_group_fk_entity0
+fk514: l_release_release_group--entity1 -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_release_group(entity1) references release_group(id)
+	constraint=l_release_release_group_fk_entity1
+fk515: l_release_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_series(link) references link(id)
+	constraint=l_release_series_fk_link
+fk516: l_release_series--entity0 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_series(entity0) references release(id)
+	constraint=l_release_series_fk_entity0
+fk517: l_release_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_series(entity1) references series(id)
+	constraint=l_release_series_fk_entity1
+fk518: l_release_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_url(link) references link(id)
+	constraint=l_release_url_fk_link
+fk519: l_release_url--entity0 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_url(entity0) references release(id)
+	constraint=l_release_url_fk_entity0
+fk520: l_release_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_url(entity1) references url(id)
+	constraint=l_release_url_fk_entity1
+fk521: l_release_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_work(link) references link(id)
+	constraint=l_release_work_fk_link
+fk522: l_release_work--entity0 -> release--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_work(entity0) references release(id)
+	constraint=l_release_work_fk_entity0
+fk523: l_release_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_release_work(entity1) references work(id)
+	constraint=l_release_work_fk_entity1
+fk524: l_series_series--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_series_series(link) references link(id)
+	constraint=l_series_series_fk_link
+fk525: l_series_series--entity0 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_series_series(entity0) references series(id)
+	constraint=l_series_series_fk_entity0
+fk526: l_series_series--entity1 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_series_series(entity1) references series(id)
+	constraint=l_series_series_fk_entity1
+fk527: l_series_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_series_url(link) references link(id)
+	constraint=l_series_url_fk_link
+fk528: l_series_url--entity0 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_series_url(entity0) references series(id)
+	constraint=l_series_url_fk_entity0
+fk529: l_series_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_series_url(entity1) references url(id)
+	constraint=l_series_url_fk_entity1
+fk530: l_series_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_series_work(link) references link(id)
+	constraint=l_series_work_fk_link
+fk531: l_series_work--entity0 -> series--id references source_end=zero_many target_end=one dashed=true
+	example=l_series_work(entity0) references series(id)
+	constraint=l_series_work_fk_entity0
+fk532: l_series_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_series_work(entity1) references work(id)
+	constraint=l_series_work_fk_entity1
+fk533: l_url_url--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_url_url(link) references link(id)
+	constraint=l_url_url_fk_link
+fk534: l_url_url--entity0 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_url_url(entity0) references url(id)
+	constraint=l_url_url_fk_entity0
+fk535: l_url_url--entity1 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_url_url(entity1) references url(id)
+	constraint=l_url_url_fk_entity1
+fk536: l_url_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_url_work(link) references link(id)
+	constraint=l_url_work_fk_link
+fk537: l_url_work--entity0 -> url--id references source_end=zero_many target_end=one dashed=true
+	example=l_url_work(entity0) references url(id)
+	constraint=l_url_work_fk_entity0
+fk538: l_url_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_url_work(entity1) references work(id)
+	constraint=l_url_work_fk_entity1
+fk539: l_work_work--link -> link--id references source_end=zero_many target_end=one dashed=true
+	example=l_work_work(link) references link(id)
+	constraint=l_work_work_fk_link
+fk540: l_work_work--entity0 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_work_work(entity0) references work(id)
+	constraint=l_work_work_fk_entity0
+fk541: l_work_work--entity1 -> work--id references source_end=zero_many target_end=one dashed=true
+	example=l_work_work(entity1) references work(id)
+	constraint=l_work_work_fk_entity1

@@ -1,0 +1,310 @@
+genre: genre
+	kind=Entity
+	genre--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	genre--gid: gid
+		kind=Column
+		type=UUID
+	genre--name: name
+		kind=Column
+		type=VARCHAR
+	genre--comment: comment
+		kind=Column
+		type=VARCHAR(255)
+	genre--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	genre--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+genre_alias: genre_alias
+	kind=Entity
+	genre_alias--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	genre_alias--genre: genre
+		kind=ForeignKey
+		type=INTEGER
+	genre_alias--name: name
+		kind=Column
+		type=VARCHAR
+	genre_alias--locale: locale
+		kind=Column
+		type=TEXT
+		nullable=true
+	genre_alias--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	genre_alias--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	genre_alias--type: type
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	genre_alias--sort_name: sort_name
+		kind=Column
+		type=VARCHAR
+	genre_alias--begin_date_year: begin_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	genre_alias--begin_date_month: begin_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	genre_alias--begin_date_day: begin_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	genre_alias--end_date_year: end_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	genre_alias--end_date_month: end_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	genre_alias--end_date_day: end_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	genre_alias--primary_for_locale: primary_for_locale
+		kind=Column
+		type=BOOLEAN
+	genre_alias--ended: ended
+		kind=Column
+		type=BOOLEAN
+genre_alias_type: genre_alias_type
+	kind=Entity
+	genre_alias_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	genre_alias_type--name: name
+		kind=Column
+		type=TEXT
+	genre_alias_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	genre_alias_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	genre_alias_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	genre_alias_type--gid: gid
+		kind=Column
+		type=uuid
+genre_annotation: genre_annotation
+	kind=AssociativeEntity
+	genre_annotation--genre: genre
+		kind=PrimaryKey
+		type=INTEGER
+	genre_annotation--annotation: annotation
+		kind=PrimaryKey
+		type=INTEGER
+mood: mood
+	kind=Entity
+	mood--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	mood--gid: gid
+		kind=Column
+		type=UUID
+	mood--name: name
+		kind=Column
+		type=VARCHAR
+	mood--comment: comment
+		kind=Column
+		type=VARCHAR(255)
+	mood--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	mood--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+mood_alias: mood_alias
+	kind=Entity
+	mood_alias--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	mood_alias--mood: mood
+		kind=ForeignKey
+		type=INTEGER
+	mood_alias--name: name
+		kind=Column
+		type=VARCHAR
+	mood_alias--locale: locale
+		kind=Column
+		type=TEXT
+		nullable=true
+	mood_alias--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	mood_alias--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	mood_alias--type: type
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	mood_alias--sort_name: sort_name
+		kind=Column
+		type=VARCHAR
+	mood_alias--begin_date_year: begin_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	mood_alias--begin_date_month: begin_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	mood_alias--begin_date_day: begin_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	mood_alias--end_date_year: end_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	mood_alias--end_date_month: end_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	mood_alias--end_date_day: end_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	mood_alias--primary_for_locale: primary_for_locale
+		kind=Column
+		type=BOOLEAN
+	mood_alias--ended: ended
+		kind=Column
+		type=BOOLEAN
+mood_alias_type: mood_alias_type
+	kind=Entity
+	mood_alias_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	mood_alias_type--name: name
+		kind=Column
+		type=TEXT
+	mood_alias_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	mood_alias_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	mood_alias_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	mood_alias_type--gid: gid
+		kind=Column
+		type=uuid
+mood_annotation: mood_annotation
+	kind=AssociativeEntity
+	mood_annotation--mood: mood
+		kind=PrimaryKey
+		type=INTEGER
+	mood_annotation--annotation: annotation
+		kind=PrimaryKey
+		type=INTEGER
+tag: tag
+	kind=Entity
+	tag--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	tag--name: name
+		kind=Column
+		type=VARCHAR(255)
+	tag--ref_count: ref_count
+		kind=Column
+		type=INTEGER
+tag_relation: tag_relation
+	kind=AssociativeEntity
+	tag_relation--tag1: tag1
+		kind=PrimaryKey
+		type=INTEGER
+	tag_relation--tag2: tag2
+		kind=PrimaryKey
+		type=INTEGER
+	tag_relation--weight: weight
+		kind=Column
+		type=INTEGER
+	tag_relation--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+annotation: annotation
+	kind=External
+	area=editor
+	internals=editor.kg.schema
+	description=Lives in the editor area. Open its internals to see that area.
+	annotation--id: id
+		kind=PrimaryKey
+		type=SERIAL
+from-area: area area
+	kind=ExternalArea
+	internals=area.kg.schema
+	description=Tables in the area area that reference this area.
+from-artist: artist area
+	kind=ExternalArea
+	internals=artist.kg.schema
+	description=Tables in the artist area that reference this area.
+from-editing: editing area
+	kind=ExternalArea
+	internals=editing.kg.schema
+	description=Tables in the editing area that reference this area.
+from-editor: editor area
+	kind=ExternalArea
+	internals=editor.kg.schema
+	description=Tables in the editor area that reference this area.
+from-event: event area
+	kind=ExternalArea
+	internals=event.kg.schema
+	description=Tables in the event area that reference this area.
+from-instrument: instrument area
+	kind=ExternalArea
+	internals=instrument.kg.schema
+	description=Tables in the instrument area that reference this area.
+from-label: label area
+	kind=ExternalArea
+	internals=label.kg.schema
+	description=Tables in the label area that reference this area.
+from-place: place area
+	kind=ExternalArea
+	internals=place.kg.schema
+	description=Tables in the place area that reference this area.
+from-recording: recording area
+	kind=ExternalArea
+	internals=recording.kg.schema
+	description=Tables in the recording area that reference this area.
+from-relationships: relationships area
+	kind=ExternalArea
+	internals=relationships.kg.schema
+	description=Tables in the relationships area that reference this area.
+from-release: release area
+	kind=ExternalArea
+	internals=release.kg.schema
+	description=Tables in the release area that reference this area.
+from-release-group: release_group area
+	kind=ExternalArea
+	internals=release-group.kg.schema
+	description=Tables in the release_group area that reference this area.
+from-series: series area
+	kind=ExternalArea
+	internals=series.kg.schema
+	description=Tables in the series area that reference this area.
+from-work: work area
+	kind=ExternalArea
+	internals=work.kg.schema
+	description=Tables in the work area that reference this area.

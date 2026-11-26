@@ -1,0 +1,258 @@
+fk12: annotation--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=annotation(editor) references editor(id)
+	constraint=annotation_fk_editor
+fk13: application--owner -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=application(owner) references editor(id)
+	constraint=application_fk_owner
+fk115: editor--gender -> gender--id references source_end=zero_many target_end=zero_one dashed=true
+	example=editor(gender) references gender(id)
+	constraint=editor_fk_gender
+fk116: editor--area -> area--id references source_end=zero_many target_end=zero_one dashed=true
+	example=editor(area) references area(id)
+	constraint=editor_fk_area
+fk117: editor_collection--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=editor_collection(editor) references editor(id)
+	constraint=editor_collection_fk_editor
+fk118: editor_collection--type -> editor_collection_type--id references source_end=zero_many target_end=one dashed=true
+	example=editor_collection(type) references editor_collection_type(id)
+	constraint=editor_collection_fk_type
+fk119: editor_collection_area--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_area(collection) references editor_collection(id)
+	constraint=editor_collection_area_fk_collection
+fk120: editor_collection_area--area -> area--id references source_end=zero_many target_end=one
+	example=editor_collection_area(area) references area(id)
+	constraint=editor_collection_area_fk_area
+fk121: editor_collection_artist--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_artist(collection) references editor_collection(id)
+	constraint=editor_collection_artist_fk_collection
+fk122: editor_collection_artist--artist -> artist--id references source_end=zero_many target_end=one
+	example=editor_collection_artist(artist) references artist(id)
+	constraint=editor_collection_artist_fk_artist
+fk123: editor_collection_collaborator--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_collaborator(collection) references editor_collection(id)
+	constraint=editor_collection_collaborator_fk_collection
+fk124: editor_collection_collaborator--editor -> editor--id references source_end=zero_many target_end=one
+	example=editor_collection_collaborator(editor) references editor(id)
+	constraint=editor_collection_collaborator_fk_editor
+fk125: editor_collection_deleted_entity--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_deleted_entity(collection) references editor_collection(id)
+	constraint=editor_collection_deleted_entity_fk_collection
+fk126: editor_collection_deleted_entity--gid -> deleted_entity--gid references source_end=zero_many target_end=one
+	example=editor_collection_deleted_entity(gid) references deleted_entity(gid)
+	constraint=editor_collection_deleted_entity_fk_gid
+fk127: editor_collection_event--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_event(collection) references editor_collection(id)
+	constraint=editor_collection_event_fk_collection
+fk128: editor_collection_event--event -> event--id references source_end=zero_many target_end=one
+	example=editor_collection_event(event) references event(id)
+	constraint=editor_collection_event_fk_event
+fk129: editor_collection_genre--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_genre(collection) references editor_collection(id)
+	constraint=editor_collection_genre_fk_collection
+fk130: editor_collection_genre--genre -> genre--id references source_end=zero_many target_end=one
+	example=editor_collection_genre(genre) references genre(id)
+	constraint=editor_collection_genre_fk_genre
+fk131: editor_collection_gid_redirect--new_id -> editor_collection--id references source_end=zero_many target_end=one dashed=true
+	example=editor_collection_gid_redirect(new_id) references editor_collection(id)
+	constraint=editor_collection_gid_redirect_fk_new_id
+fk132: editor_collection_instrument--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_instrument(collection) references editor_collection(id)
+	constraint=editor_collection_instrument_fk_collection
+fk133: editor_collection_instrument--instrument -> instrument--id references source_end=zero_many target_end=one
+	example=editor_collection_instrument(instrument) references instrument(id)
+	constraint=editor_collection_instrument_fk_instrument
+fk134: editor_collection_label--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_label(collection) references editor_collection(id)
+	constraint=editor_collection_label_fk_collection
+fk135: editor_collection_label--label -> label--id references source_end=zero_many target_end=one
+	example=editor_collection_label(label) references label(id)
+	constraint=editor_collection_label_fk_label
+fk136: editor_collection_place--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_place(collection) references editor_collection(id)
+	constraint=editor_collection_place_fk_collection
+fk137: editor_collection_place--place -> place--id references source_end=zero_many target_end=one
+	example=editor_collection_place(place) references place(id)
+	constraint=editor_collection_place_fk_place
+fk138: editor_collection_recording--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_recording(collection) references editor_collection(id)
+	constraint=editor_collection_recording_fk_collection
+fk139: editor_collection_recording--recording -> recording--id references source_end=zero_many target_end=one
+	example=editor_collection_recording(recording) references recording(id)
+	constraint=editor_collection_recording_fk_recording
+fk140: editor_collection_release--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_release(collection) references editor_collection(id)
+	constraint=editor_collection_release_fk_collection
+fk141: editor_collection_release--release -> release--id references source_end=zero_many target_end=one
+	example=editor_collection_release(release) references release(id)
+	constraint=editor_collection_release_fk_release
+fk142: editor_collection_release_group--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_release_group(collection) references editor_collection(id)
+	constraint=editor_collection_release_group_fk_collection
+fk143: editor_collection_release_group--release_group -> release_group--id references source_end=zero_many target_end=one
+	example=editor_collection_release_group(release_group) references release_group(id)
+	constraint=editor_collection_release_group_fk_release_group
+fk144: editor_collection_series--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_series(collection) references editor_collection(id)
+	constraint=editor_collection_series_fk_collection
+fk145: editor_collection_series--series -> series--id references source_end=zero_many target_end=one
+	example=editor_collection_series(series) references series(id)
+	constraint=editor_collection_series_fk_series
+fk146: editor_collection_type--parent -> editor_collection_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=editor_collection_type(parent) references editor_collection_type(id)
+	constraint=editor_collection_type_fk_parent
+fk147: editor_collection_work--collection -> editor_collection--id references source_end=zero_many target_end=one
+	example=editor_collection_work(collection) references editor_collection(id)
+	constraint=editor_collection_work_fk_collection
+fk148: editor_collection_work--work -> work--id references source_end=zero_many target_end=one
+	example=editor_collection_work(work) references work(id)
+	constraint=editor_collection_work_fk_work
+fk149: editor_language--editor -> editor--id references source_end=zero_many target_end=one
+	example=editor_language(editor) references editor(id)
+	constraint=editor_language_fk_editor
+fk150: editor_language--language -> language--id references source_end=zero_many target_end=one
+	example=editor_language(language) references language(id)
+	constraint=editor_language_fk_language
+fk151: editor_oauth_token--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=editor_oauth_token(editor) references editor(id)
+	constraint=editor_oauth_token_fk_editor
+fk152: editor_oauth_token--application -> application--id references source_end=zero_many target_end=one dashed=true
+	example=editor_oauth_token(application) references application(id)
+	constraint=editor_oauth_token_fk_application
+fk153: editor_preference--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=editor_preference(editor) references editor(id)
+	constraint=editor_preference_fk_editor
+fk154: editor_subscribe_artist--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_artist(editor) references editor(id)
+	constraint=editor_subscribe_artist_fk_editor
+fk155: editor_subscribe_artist--artist -> artist--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_artist(artist) references artist(id)
+	constraint=editor_subscribe_artist_fk_artist
+fk156: editor_subscribe_artist--last_edit_sent -> edit--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_artist(last_edit_sent) references edit(id)
+	constraint=editor_subscribe_artist_fk_last_edit_sent
+fk157: editor_subscribe_artist_deleted--editor -> editor--id references source_end=zero_many target_end=one
+	example=editor_subscribe_artist_deleted(editor) references editor(id)
+	constraint=editor_subscribe_artist_deleted_fk_editor
+fk158: editor_subscribe_artist_deleted--gid -> deleted_entity--gid references source_end=zero_many target_end=one
+	example=editor_subscribe_artist_deleted(gid) references deleted_entity(gid)
+	constraint=editor_subscribe_artist_deleted_fk_gid
+fk159: editor_subscribe_artist_deleted--deleted_by -> edit--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_artist_deleted(deleted_by) references edit(id)
+	constraint=editor_subscribe_artist_deleted_fk_deleted_by
+fk160: editor_subscribe_collection--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_collection(editor) references editor(id)
+	constraint=editor_subscribe_collection_fk_editor
+fk161: editor_subscribe_editor--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_editor(editor) references editor(id)
+	constraint=editor_subscribe_editor_fk_editor
+fk162: editor_subscribe_editor--subscribed_editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_editor(subscribed_editor) references editor(id)
+	constraint=editor_subscribe_editor_fk_subscribed_editor
+fk163: editor_subscribe_label--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_label(editor) references editor(id)
+	constraint=editor_subscribe_label_fk_editor
+fk164: editor_subscribe_label--label -> label--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_label(label) references label(id)
+	constraint=editor_subscribe_label_fk_label
+fk165: editor_subscribe_label--last_edit_sent -> edit--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_label(last_edit_sent) references edit(id)
+	constraint=editor_subscribe_label_fk_last_edit_sent
+fk166: editor_subscribe_label_deleted--editor -> editor--id references source_end=zero_many target_end=one
+	example=editor_subscribe_label_deleted(editor) references editor(id)
+	constraint=editor_subscribe_label_deleted_fk_editor
+fk167: editor_subscribe_label_deleted--gid -> deleted_entity--gid references source_end=zero_many target_end=one
+	example=editor_subscribe_label_deleted(gid) references deleted_entity(gid)
+	constraint=editor_subscribe_label_deleted_fk_gid
+fk168: editor_subscribe_label_deleted--deleted_by -> edit--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_label_deleted(deleted_by) references edit(id)
+	constraint=editor_subscribe_label_deleted_fk_deleted_by
+fk169: editor_subscribe_series--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_series(editor) references editor(id)
+	constraint=editor_subscribe_series_fk_editor
+fk170: editor_subscribe_series--series -> series--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_series(series) references series(id)
+	constraint=editor_subscribe_series_fk_series
+fk171: editor_subscribe_series--last_edit_sent -> edit--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_series(last_edit_sent) references edit(id)
+	constraint=editor_subscribe_series_fk_last_edit_sent
+fk172: editor_subscribe_series_deleted--editor -> editor--id references source_end=zero_many target_end=one
+	example=editor_subscribe_series_deleted(editor) references editor(id)
+	constraint=editor_subscribe_series_deleted_fk_editor
+fk173: editor_subscribe_series_deleted--gid -> deleted_entity--gid references source_end=zero_many target_end=one
+	example=editor_subscribe_series_deleted(gid) references deleted_entity(gid)
+	constraint=editor_subscribe_series_deleted_fk_gid
+fk174: editor_subscribe_series_deleted--deleted_by -> edit--id references source_end=zero_many target_end=one dashed=true
+	example=editor_subscribe_series_deleted(deleted_by) references edit(id)
+	constraint=editor_subscribe_series_deleted_fk_deleted_by
+in0: from-area -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=area_annotation
+in1: from-area -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=area_tag_raw
+in2: from-artist -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=artist_annotation
+in3: from-artist -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=artist_rating_raw, artist_tag_raw
+in4: from-classification -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=genre_annotation, mood_annotation
+in5: from-editing -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=10
+	example=autoeditor_election, autoeditor_election_vote, edit, edit_note, edit_note_change, edit_note_recipient, vote
+in6: from-event -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=event_annotation
+in7: from-event -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=event_rating_raw, event_tag_raw
+in8: from-instrument -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=instrument_annotation
+in9: from-instrument -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=instrument_tag_raw
+in10: from-label -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=label_annotation
+in11: from-label -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=label_rating_raw, label_tag_raw
+in12: from-place -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=place_annotation
+in13: from-place -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=place_rating_raw, place_tag_raw
+in14: from-recording -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=recording_annotation
+in15: from-recording -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=recording_rating_raw, recording_tag_raw
+in16: from-release -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=release_annotation
+in17: from-release -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=release_tag_raw
+in18: from-release-group -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=release_group_annotation
+in19: from-release-group -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=release_group_rating_raw, release_group_tag_raw
+in20: from-series -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=series_annotation
+in21: from-series -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=series_tag_raw
+in22: from-work -> annotation--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=work_annotation
+in23: from-work -> editor--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=work_rating_raw, work_tag_raw

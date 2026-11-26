@@ -1,0 +1,3270 @@
+l_area_area: l_area_area
+	kind=Entity
+	l_area_area--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_area--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_area--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_area--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_area--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_area--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_area--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_area--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_area--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_artist: l_area_artist
+	kind=Entity
+	l_area_artist--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_artist--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_artist--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_artist--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_artist--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_artist--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_artist--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_artist--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_artist--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_event: l_area_event
+	kind=Entity
+	l_area_event--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_event--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_event--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_event--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_event--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_event--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_event--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_event--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_event--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_genre: l_area_genre
+	kind=Entity
+	l_area_genre--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_genre--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_genre--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_genre--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_genre--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_genre--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_genre--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_genre--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_genre--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_instrument: l_area_instrument
+	kind=Entity
+	l_area_instrument--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_instrument--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_instrument--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_instrument--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_instrument--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_instrument--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_instrument--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_instrument--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_instrument--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_label: l_area_label
+	kind=Entity
+	l_area_label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_label--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_label--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_label--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_label--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_label--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_label--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_label--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_label--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_mood: l_area_mood
+	kind=Entity
+	l_area_mood--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_mood--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_mood--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_mood--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_mood--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_mood--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_mood--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_mood--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_mood--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_place: l_area_place
+	kind=Entity
+	l_area_place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_place--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_place--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_place--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_place--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_place--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_place--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_place--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_place--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_recording: l_area_recording
+	kind=Entity
+	l_area_recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_recording--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_recording--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_recording--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_recording--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_recording--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_recording--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_recording--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_recording--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_release: l_area_release
+	kind=Entity
+	l_area_release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_release--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_release--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_release--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_release--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_release--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_release--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_release--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_release--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_release_group: l_area_release_group
+	kind=Entity
+	l_area_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_series: l_area_series
+	kind=Entity
+	l_area_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_url: l_area_url
+	kind=Entity
+	l_area_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_area_work: l_area_work
+	kind=Entity
+	l_area_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_area_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_area_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_area_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_area_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_area_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_area_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_area_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_area_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_artist: l_artist_artist
+	kind=Entity
+	l_artist_artist--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_artist--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_artist--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_artist--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_artist--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_artist--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_artist--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_artist--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_artist--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_event: l_artist_event
+	kind=Entity
+	l_artist_event--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_event--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_event--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_event--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_event--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_event--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_event--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_event--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_event--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_genre: l_artist_genre
+	kind=Entity
+	l_artist_genre--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_genre--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_genre--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_genre--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_genre--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_genre--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_genre--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_genre--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_genre--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_instrument: l_artist_instrument
+	kind=Entity
+	l_artist_instrument--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_instrument--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_instrument--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_instrument--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_instrument--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_instrument--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_instrument--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_instrument--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_instrument--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_label: l_artist_label
+	kind=Entity
+	l_artist_label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_label--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_label--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_label--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_label--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_label--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_label--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_label--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_label--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_mood: l_artist_mood
+	kind=Entity
+	l_artist_mood--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_mood--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_mood--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_mood--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_mood--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_mood--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_mood--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_mood--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_mood--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_place: l_artist_place
+	kind=Entity
+	l_artist_place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_place--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_place--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_place--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_place--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_place--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_place--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_place--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_place--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_recording: l_artist_recording
+	kind=Entity
+	l_artist_recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_recording--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_recording--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_recording--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_recording--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_recording--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_recording--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_recording--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_recording--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_release: l_artist_release
+	kind=Entity
+	l_artist_release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_release--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_release--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_release--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_release--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_release--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_release--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_release--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_release--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_release_group: l_artist_release_group
+	kind=Entity
+	l_artist_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_series: l_artist_series
+	kind=Entity
+	l_artist_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_url: l_artist_url
+	kind=Entity
+	l_artist_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_artist_work: l_artist_work
+	kind=Entity
+	l_artist_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_artist_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_artist_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_artist_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_artist_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_artist_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_artist_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_event: l_event_event
+	kind=Entity
+	l_event_event--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_event--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_event--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_event--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_event--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_event--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_event--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_event--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_event--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_genre: l_event_genre
+	kind=Entity
+	l_event_genre--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_genre--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_genre--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_genre--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_genre--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_genre--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_genre--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_genre--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_genre--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_instrument: l_event_instrument
+	kind=Entity
+	l_event_instrument--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_instrument--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_instrument--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_instrument--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_instrument--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_instrument--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_instrument--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_instrument--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_instrument--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_label: l_event_label
+	kind=Entity
+	l_event_label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_label--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_label--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_label--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_label--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_label--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_label--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_label--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_label--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_mood: l_event_mood
+	kind=Entity
+	l_event_mood--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_mood--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_mood--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_mood--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_mood--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_mood--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_mood--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_mood--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_mood--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_place: l_event_place
+	kind=Entity
+	l_event_place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_place--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_place--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_place--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_place--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_place--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_place--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_place--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_place--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_recording: l_event_recording
+	kind=Entity
+	l_event_recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_recording--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_recording--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_recording--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_recording--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_recording--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_recording--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_recording--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_recording--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_release: l_event_release
+	kind=Entity
+	l_event_release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_release--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_release--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_release--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_release--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_release--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_release--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_release--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_release--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_release_group: l_event_release_group
+	kind=Entity
+	l_event_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_series: l_event_series
+	kind=Entity
+	l_event_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_url: l_event_url
+	kind=Entity
+	l_event_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_event_work: l_event_work
+	kind=Entity
+	l_event_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_event_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_event_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_event_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_event_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_event_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_event_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_event_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_event_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_genre: l_genre_genre
+	kind=Entity
+	l_genre_genre--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_genre--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_genre--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_genre--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_genre--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_genre--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_genre--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_genre--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_genre--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_instrument: l_genre_instrument
+	kind=Entity
+	l_genre_instrument--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_instrument--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_instrument--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_instrument--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_instrument--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_instrument--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_instrument--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_instrument--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_instrument--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_label: l_genre_label
+	kind=Entity
+	l_genre_label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_label--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_label--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_label--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_label--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_label--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_label--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_label--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_label--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_mood: l_genre_mood
+	kind=Entity
+	l_genre_mood--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_mood--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_mood--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_mood--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_mood--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_mood--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_mood--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_mood--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_mood--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_place: l_genre_place
+	kind=Entity
+	l_genre_place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_place--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_place--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_place--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_place--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_place--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_place--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_place--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_place--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_recording: l_genre_recording
+	kind=Entity
+	l_genre_recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_recording--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_recording--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_recording--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_recording--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_recording--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_recording--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_recording--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_recording--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_release: l_genre_release
+	kind=Entity
+	l_genre_release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_release--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_release--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_release--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_release--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_release--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_release--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_release--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_release--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_release_group: l_genre_release_group
+	kind=Entity
+	l_genre_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_series: l_genre_series
+	kind=Entity
+	l_genre_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_url: l_genre_url
+	kind=Entity
+	l_genre_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_genre_work: l_genre_work
+	kind=Entity
+	l_genre_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_genre_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_genre_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_genre_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_genre_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_genre_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_genre_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_instrument_instrument: l_instrument_instrument
+	kind=Entity
+	l_instrument_instrument--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_instrument_instrument--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_instrument--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_instrument--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_instrument--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_instrument_instrument--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_instrument_instrument--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_instrument_instrument--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_instrument_instrument--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_instrument_label: l_instrument_label
+	kind=Entity
+	l_instrument_label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_instrument_label--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_label--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_label--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_label--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_instrument_label--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_instrument_label--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_instrument_label--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_instrument_label--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_instrument_mood: l_instrument_mood
+	kind=Entity
+	l_instrument_mood--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_instrument_mood--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_mood--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_mood--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_mood--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_instrument_mood--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_instrument_mood--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_instrument_mood--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_instrument_mood--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_instrument_place: l_instrument_place
+	kind=Entity
+	l_instrument_place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_instrument_place--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_place--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_place--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_place--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_instrument_place--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_instrument_place--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_instrument_place--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_instrument_place--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_instrument_recording: l_instrument_recording
+	kind=Entity
+	l_instrument_recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_instrument_recording--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_recording--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_recording--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_recording--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_instrument_recording--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_instrument_recording--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_instrument_recording--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_instrument_recording--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_instrument_release: l_instrument_release
+	kind=Entity
+	l_instrument_release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_instrument_release--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_release--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_release--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_release--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_instrument_release--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_instrument_release--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_instrument_release--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_instrument_release--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_instrument_release_group: l_instrument_release_group
+	kind=Entity
+	l_instrument_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_instrument_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_instrument_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_instrument_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_instrument_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_instrument_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_instrument_series: l_instrument_series
+	kind=Entity
+	l_instrument_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_instrument_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_instrument_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_instrument_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_instrument_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_instrument_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_instrument_url: l_instrument_url
+	kind=Entity
+	l_instrument_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_instrument_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_instrument_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_instrument_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_instrument_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_instrument_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_instrument_work: l_instrument_work
+	kind=Entity
+	l_instrument_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_instrument_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_instrument_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_instrument_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_instrument_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_instrument_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_instrument_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_label_label: l_label_label
+	kind=Entity
+	l_label_label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_label_label--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_label_label--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_label_label--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_label_label--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_label_label--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_label_label--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_label_label--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_label_label--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_label_mood: l_label_mood
+	kind=Entity
+	l_label_mood--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_label_mood--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_label_mood--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_label_mood--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_label_mood--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_label_mood--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_label_mood--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_label_mood--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_label_mood--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_label_place: l_label_place
+	kind=Entity
+	l_label_place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_label_place--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_label_place--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_label_place--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_label_place--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_label_place--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_label_place--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_label_place--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_label_place--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_label_recording: l_label_recording
+	kind=Entity
+	l_label_recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_label_recording--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_label_recording--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_label_recording--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_label_recording--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_label_recording--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_label_recording--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_label_recording--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_label_recording--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_label_release: l_label_release
+	kind=Entity
+	l_label_release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_label_release--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_label_release--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_label_release--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_label_release--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_label_release--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_label_release--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_label_release--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_label_release--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_label_release_group: l_label_release_group
+	kind=Entity
+	l_label_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_label_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_label_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_label_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_label_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_label_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_label_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_label_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_label_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_label_series: l_label_series
+	kind=Entity
+	l_label_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_label_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_label_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_label_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_label_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_label_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_label_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_label_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_label_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_label_url: l_label_url
+	kind=Entity
+	l_label_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_label_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_label_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_label_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_label_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_label_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_label_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_label_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_label_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_label_work: l_label_work
+	kind=Entity
+	l_label_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_label_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_label_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_label_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_label_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_label_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_label_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_label_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_label_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_mood_mood: l_mood_mood
+	kind=Entity
+	l_mood_mood--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_mood_mood--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_mood--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_mood--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_mood--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_mood_mood--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_mood_mood--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_mood_mood--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_mood_mood--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_mood_place: l_mood_place
+	kind=Entity
+	l_mood_place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_mood_place--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_place--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_place--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_place--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_mood_place--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_mood_place--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_mood_place--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_mood_place--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_mood_recording: l_mood_recording
+	kind=Entity
+	l_mood_recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_mood_recording--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_recording--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_recording--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_recording--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_mood_recording--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_mood_recording--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_mood_recording--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_mood_recording--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_mood_release: l_mood_release
+	kind=Entity
+	l_mood_release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_mood_release--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_release--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_release--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_release--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_mood_release--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_mood_release--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_mood_release--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_mood_release--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_mood_release_group: l_mood_release_group
+	kind=Entity
+	l_mood_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_mood_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_mood_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_mood_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_mood_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_mood_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_mood_series: l_mood_series
+	kind=Entity
+	l_mood_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_mood_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_mood_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_mood_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_mood_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_mood_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_mood_url: l_mood_url
+	kind=Entity
+	l_mood_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_mood_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_mood_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_mood_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_mood_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_mood_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_mood_work: l_mood_work
+	kind=Entity
+	l_mood_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_mood_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_mood_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_mood_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_mood_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_mood_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_mood_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_place_place: l_place_place
+	kind=Entity
+	l_place_place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_place_place--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_place_place--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_place_place--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_place_place--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_place_place--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_place_place--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_place_place--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_place_place--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_place_recording: l_place_recording
+	kind=Entity
+	l_place_recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_place_recording--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_place_recording--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_place_recording--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_place_recording--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_place_recording--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_place_recording--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_place_recording--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_place_recording--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_place_release: l_place_release
+	kind=Entity
+	l_place_release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_place_release--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_place_release--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_place_release--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_place_release--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_place_release--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_place_release--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_place_release--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_place_release--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_place_release_group: l_place_release_group
+	kind=Entity
+	l_place_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_place_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_place_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_place_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_place_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_place_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_place_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_place_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_place_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_place_series: l_place_series
+	kind=Entity
+	l_place_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_place_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_place_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_place_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_place_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_place_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_place_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_place_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_place_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_place_url: l_place_url
+	kind=Entity
+	l_place_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_place_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_place_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_place_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_place_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_place_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_place_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_place_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_place_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_place_work: l_place_work
+	kind=Entity
+	l_place_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_place_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_place_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_place_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_place_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_place_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_place_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_place_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_place_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_recording_recording: l_recording_recording
+	kind=Entity
+	l_recording_recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_recording_recording--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_recording--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_recording--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_recording--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_recording_recording--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_recording_recording--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_recording_recording--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_recording_recording--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_recording_release: l_recording_release
+	kind=Entity
+	l_recording_release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_recording_release--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_release--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_release--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_release--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_recording_release--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_recording_release--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_recording_release--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_recording_release--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_recording_release_group: l_recording_release_group
+	kind=Entity
+	l_recording_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_recording_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_recording_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_recording_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_recording_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_recording_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_recording_series: l_recording_series
+	kind=Entity
+	l_recording_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_recording_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_recording_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_recording_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_recording_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_recording_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_recording_url: l_recording_url
+	kind=Entity
+	l_recording_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_recording_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_recording_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_recording_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_recording_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_recording_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_recording_work: l_recording_work
+	kind=Entity
+	l_recording_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_recording_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_recording_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_recording_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_recording_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_recording_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_recording_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_release_group_release_group: l_release_group_release_group
+	kind=Entity
+	l_release_group_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_release_group_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_release_group_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_release_group_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_release_group_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_release_group_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_release_group_series: l_release_group_series
+	kind=Entity
+	l_release_group_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_release_group_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_release_group_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_release_group_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_release_group_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_release_group_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_release_group_url: l_release_group_url
+	kind=Entity
+	l_release_group_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_release_group_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_release_group_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_release_group_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_release_group_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_release_group_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_release_group_work: l_release_group_work
+	kind=Entity
+	l_release_group_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_release_group_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_release_group_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_release_group_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_release_group_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_release_group_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_release_group_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_release_release: l_release_release
+	kind=Entity
+	l_release_release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_release_release--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_release_release--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_release_release--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_release_release--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_release_release--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_release_release--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_release_release--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_release_release--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_release_release_group: l_release_release_group
+	kind=Entity
+	l_release_release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_release_release_group--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_release_release_group--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_release_release_group--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_release_release_group--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_release_release_group--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_release_release_group--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_release_release_group--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_release_release_group--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_release_series: l_release_series
+	kind=Entity
+	l_release_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_release_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_release_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_release_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_release_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_release_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_release_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_release_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_release_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_release_url: l_release_url
+	kind=Entity
+	l_release_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_release_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_release_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_release_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_release_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_release_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_release_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_release_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_release_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_release_work: l_release_work
+	kind=Entity
+	l_release_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_release_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_release_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_release_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_release_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_release_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_release_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_release_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_release_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_series_series: l_series_series
+	kind=Entity
+	l_series_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_series_series--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_series_series--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_series_series--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_series_series--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_series_series--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_series_series--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_series_series--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_series_series--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_series_url: l_series_url
+	kind=Entity
+	l_series_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_series_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_series_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_series_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_series_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_series_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_series_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_series_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_series_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_series_work: l_series_work
+	kind=Entity
+	l_series_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_series_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_series_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_series_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_series_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_series_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_series_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_series_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_series_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_url_url: l_url_url
+	kind=Entity
+	l_url_url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_url_url--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_url_url--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_url_url--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_url_url--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_url_url--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_url_url--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_url_url--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_url_url--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_url_work: l_url_work
+	kind=Entity
+	l_url_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_url_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_url_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_url_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_url_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_url_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_url_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_url_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_url_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+l_work_work: l_work_work
+	kind=Entity
+	l_work_work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	l_work_work--link: link
+		kind=ForeignKey
+		type=INTEGER
+	l_work_work--entity0: entity0
+		kind=ForeignKey
+		type=INTEGER
+	l_work_work--entity1: entity1
+		kind=ForeignKey
+		type=INTEGER
+	l_work_work--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	l_work_work--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	l_work_work--link_order: link_order
+		kind=Column
+		type=INTEGER
+	l_work_work--entity0_credit: entity0_credit
+		kind=Column
+		type=TEXT
+	l_work_work--entity1_credit: entity1_credit
+		kind=Column
+		type=TEXT
+area: area
+	kind=External
+	area=area
+	internals=area.kg.schema
+	description=Lives in the area area. Open its internals to see that area.
+	area--id: id
+		kind=PrimaryKey
+		type=SERIAL
+artist: artist
+	kind=External
+	area=artist
+	internals=artist.kg.schema
+	description=Lives in the artist area. Open its internals to see that area.
+	artist--id: id
+		kind=PrimaryKey
+		type=SERIAL
+event: event
+	kind=External
+	area=event
+	internals=event.kg.schema
+	description=Lives in the event area. Open its internals to see that area.
+	event--id: id
+		kind=PrimaryKey
+		type=SERIAL
+genre: genre
+	kind=External
+	area=classification
+	internals=classification.kg.schema
+	description=Lives in the classification area. Open its internals to see that area.
+	genre--id: id
+		kind=PrimaryKey
+		type=SERIAL
+instrument: instrument
+	kind=External
+	area=instrument
+	internals=instrument.kg.schema
+	description=Lives in the instrument area. Open its internals to see that area.
+	instrument--id: id
+		kind=PrimaryKey
+		type=SERIAL
+label: label
+	kind=External
+	area=label
+	internals=label.kg.schema
+	description=Lives in the label area. Open its internals to see that area.
+	label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+link: link
+	kind=External
+	area=link_types
+	internals=link-types.kg.schema
+	description=Lives in the link_types area. Open its internals to see that area.
+	link--id: id
+		kind=PrimaryKey
+		type=SERIAL
+mood: mood
+	kind=External
+	area=classification
+	internals=classification.kg.schema
+	description=Lives in the classification area. Open its internals to see that area.
+	mood--id: id
+		kind=PrimaryKey
+		type=SERIAL
+place: place
+	kind=External
+	area=place
+	internals=place.kg.schema
+	description=Lives in the place area. Open its internals to see that area.
+	place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+recording: recording
+	kind=External
+	area=recording
+	internals=recording.kg.schema
+	description=Lives in the recording area. Open its internals to see that area.
+	recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+release: release
+	kind=External
+	area=release
+	internals=release.kg.schema
+	description=Lives in the release area. Open its internals to see that area.
+	release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+release_group: release_group
+	kind=External
+	area=release_group
+	internals=release-group.kg.schema
+	description=Lives in the release_group area. Open its internals to see that area.
+	release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+series: series
+	kind=External
+	area=series
+	internals=series.kg.schema
+	description=Lives in the series area. Open its internals to see that area.
+	series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+url: url
+	kind=External
+	area=url
+	internals=url.kg.schema
+	description=Lives in the url area. Open its internals to see that area.
+	url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+work: work
+	kind=External
+	area=work
+	internals=work.kg.schema
+	description=Lives in the work area. Open its internals to see that area.
+	work--id: id
+		kind=PrimaryKey
+		type=SERIAL

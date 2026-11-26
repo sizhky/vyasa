@@ -1,0 +1,386 @@
+label: label
+	kind=Entity
+	label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	label--gid: gid
+		kind=Column
+		type=UUID
+	label--name: name
+		kind=Column
+		type=VARCHAR
+	label--begin_date_year: begin_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label--begin_date_month: begin_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label--begin_date_day: begin_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label--end_date_year: end_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label--end_date_month: end_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label--end_date_day: end_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label--label_code: label_code
+		kind=Column
+		type=INTEGER
+		nullable=true
+	label--type: type
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	label--area: area
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	label--comment: comment
+		kind=Column
+		type=VARCHAR(255)
+	label--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	label--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	label--ended: ended
+		kind=Column
+		type=BOOLEAN
+label_alias: label_alias
+	kind=Entity
+	label_alias--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	label_alias--label: label
+		kind=ForeignKey
+		type=INTEGER
+	label_alias--name: name
+		kind=Column
+		type=VARCHAR
+	label_alias--locale: locale
+		kind=Column
+		type=TEXT
+		nullable=true
+	label_alias--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	label_alias--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	label_alias--type: type
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	label_alias--sort_name: sort_name
+		kind=Column
+		type=VARCHAR
+	label_alias--begin_date_year: begin_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label_alias--begin_date_month: begin_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label_alias--begin_date_day: begin_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label_alias--end_date_year: end_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label_alias--end_date_month: end_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label_alias--end_date_day: end_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label_alias--primary_for_locale: primary_for_locale
+		kind=Column
+		type=BOOLEAN
+	label_alias--ended: ended
+		kind=Column
+		type=BOOLEAN
+label_alias_type: label_alias_type
+	kind=Entity
+	label_alias_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	label_alias_type--name: name
+		kind=Column
+		type=TEXT
+	label_alias_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	label_alias_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	label_alias_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	label_alias_type--gid: gid
+		kind=Column
+		type=uuid
+label_annotation: label_annotation
+	kind=AssociativeEntity
+	label_annotation--label: label
+		kind=PrimaryKey
+		type=INTEGER
+	label_annotation--annotation: annotation
+		kind=PrimaryKey
+		type=INTEGER
+label_attribute: label_attribute
+	kind=Entity
+	label_attribute--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	label_attribute--label: label
+		kind=ForeignKey
+		type=INTEGER
+	label_attribute--label_attribute_type: label_attribute_type
+		kind=ForeignKey
+		type=INTEGER
+	label_attribute--label_attribute_type_allowed_value: label_attribute_type_allowed_value
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	label_attribute--label_attribute_text: label_attribute_text
+		kind=Column
+		type=TEXT
+label_attribute_type: label_attribute_type
+	kind=Entity
+	label_attribute_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	label_attribute_type--name: name
+		kind=Column
+		type=VARCHAR(255)
+	label_attribute_type--comment: comment
+		kind=Column
+		type=VARCHAR(255)
+	label_attribute_type--free_text: free_text
+		kind=Column
+		type=BOOLEAN
+	label_attribute_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	label_attribute_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	label_attribute_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	label_attribute_type--gid: gid
+		kind=Column
+		type=uuid
+label_attribute_type_allowed_value: label_attribute_type_allowed_value
+	kind=Entity
+	label_attribute_type_allowed_value--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	label_attribute_type_allowed_value--label_attribute_type: label_attribute_type
+		kind=ForeignKey
+		type=INTEGER
+	label_attribute_type_allowed_value--value: value
+		kind=Column
+		type=TEXT
+		nullable=true
+	label_attribute_type_allowed_value--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	label_attribute_type_allowed_value--child_order: child_order
+		kind=Column
+		type=INTEGER
+	label_attribute_type_allowed_value--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	label_attribute_type_allowed_value--gid: gid
+		kind=Column
+		type=uuid
+label_gid_redirect: label_gid_redirect
+	kind=Entity
+	label_gid_redirect--gid: gid
+		kind=PrimaryKey
+		type=UUID
+	label_gid_redirect--new_id: new_id
+		kind=ForeignKey
+		type=INTEGER
+	label_gid_redirect--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+label_ipi: label_ipi
+	kind=Entity
+	label_ipi--label: label
+		kind=PrimaryKey
+		type=INTEGER
+	label_ipi--ipi: ipi
+		kind=PrimaryKey
+		type=CHAR(11)
+	label_ipi--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	label_ipi--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+label_isni: label_isni
+	kind=Entity
+	label_isni--label: label
+		kind=PrimaryKey
+		type=INTEGER
+	label_isni--isni: isni
+		kind=PrimaryKey
+		type=CHAR(16)
+	label_isni--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	label_isni--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+label_meta: label_meta
+	kind=Entity
+	label_meta--id: id
+		kind=PrimaryKey
+		type=INTEGER
+	label_meta--rating: rating
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	label_meta--rating_count: rating_count
+		kind=Column
+		type=INTEGER
+		nullable=true
+label_rating_raw: label_rating_raw
+	kind=AssociativeEntity
+	label_rating_raw--label: label
+		kind=PrimaryKey
+		type=INTEGER
+	label_rating_raw--editor: editor
+		kind=PrimaryKey
+		type=INTEGER
+	label_rating_raw--rating: rating
+		kind=Column
+		type=SMALLINT
+label_tag: label_tag
+	kind=AssociativeEntity
+	label_tag--label: label
+		kind=PrimaryKey
+		type=INTEGER
+	label_tag--tag: tag
+		kind=PrimaryKey
+		type=INTEGER
+	label_tag--count: count
+		kind=Column
+		type=INTEGER
+	label_tag--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+label_tag_raw: label_tag_raw
+	kind=AssociativeEntity
+	label_tag_raw--label: label
+		kind=PrimaryKey
+		type=INTEGER
+	label_tag_raw--editor: editor
+		kind=PrimaryKey
+		type=INTEGER
+	label_tag_raw--tag: tag
+		kind=PrimaryKey
+		type=INTEGER
+	label_tag_raw--is_upvote: is_upvote
+		kind=Column
+		type=BOOLEAN
+label_type: label_type
+	kind=Entity
+	label_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	label_type--name: name
+		kind=Column
+		type=VARCHAR(255)
+	label_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	label_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	label_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	label_type--gid: gid
+		kind=Column
+		type=uuid
+annotation: annotation
+	kind=External
+	area=editor
+	internals=editor.kg.schema
+	description=Lives in the editor area. Open its internals to see that area.
+	annotation--id: id
+		kind=PrimaryKey
+		type=SERIAL
+area: area
+	kind=External
+	area=area
+	internals=area.kg.schema
+	description=Lives in the area area. Open its internals to see that area.
+	area--id: id
+		kind=PrimaryKey
+		type=SERIAL
+editor: editor
+	kind=External
+	area=editor
+	internals=editor.kg.schema
+	description=Lives in the editor area. Open its internals to see that area.
+	editor--id: id
+		kind=PrimaryKey
+		type=SERIAL
+tag: tag
+	kind=External
+	area=classification
+	internals=classification.kg.schema
+	description=Lives in the classification area. Open its internals to see that area.
+	tag--id: id
+		kind=PrimaryKey
+		type=SERIAL
+from-editing: editing area
+	kind=ExternalArea
+	internals=editing.kg.schema
+	description=Tables in the editing area that reference this area.
+from-editor: editor area
+	kind=ExternalArea
+	internals=editor.kg.schema
+	description=Tables in the editor area that reference this area.
+from-relationships: relationships area
+	kind=ExternalArea
+	internals=relationships.kg.schema
+	description=Tables in the relationships area that reference this area.
+from-release: release area
+	kind=ExternalArea
+	internals=release.kg.schema
+	description=Tables in the release area that reference this area.

@@ -1,0 +1,288 @@
+instrument: instrument
+	kind=Entity
+	instrument--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	instrument--gid: gid
+		kind=Column
+		type=uuid
+	instrument--name: name
+		kind=Column
+		type=VARCHAR
+	instrument--type: type
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	instrument--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	instrument--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	instrument--comment: comment
+		kind=Column
+		type=VARCHAR(255)
+	instrument--description: description
+		kind=Column
+		type=TEXT
+instrument_alias: instrument_alias
+	kind=Entity
+	instrument_alias--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	instrument_alias--instrument: instrument
+		kind=ForeignKey
+		type=INTEGER
+	instrument_alias--name: name
+		kind=Column
+		type=VARCHAR
+	instrument_alias--locale: locale
+		kind=Column
+		type=TEXT
+		nullable=true
+	instrument_alias--edits_pending: edits_pending
+		kind=Column
+		type=INTEGER
+	instrument_alias--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	instrument_alias--type: type
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	instrument_alias--sort_name: sort_name
+		kind=Column
+		type=VARCHAR
+	instrument_alias--begin_date_year: begin_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	instrument_alias--begin_date_month: begin_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	instrument_alias--begin_date_day: begin_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	instrument_alias--end_date_year: end_date_year
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	instrument_alias--end_date_month: end_date_month
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	instrument_alias--end_date_day: end_date_day
+		kind=Column
+		type=SMALLINT
+		nullable=true
+	instrument_alias--primary_for_locale: primary_for_locale
+		kind=Column
+		type=BOOLEAN
+	instrument_alias--ended: ended
+		kind=Column
+		type=BOOLEAN
+instrument_alias_type: instrument_alias_type
+	kind=Entity
+	instrument_alias_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	instrument_alias_type--name: name
+		kind=Column
+		type=TEXT
+	instrument_alias_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	instrument_alias_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	instrument_alias_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	instrument_alias_type--gid: gid
+		kind=Column
+		type=uuid
+instrument_annotation: instrument_annotation
+	kind=AssociativeEntity
+	instrument_annotation--instrument: instrument
+		kind=PrimaryKey
+		type=INTEGER
+	instrument_annotation--annotation: annotation
+		kind=PrimaryKey
+		type=INTEGER
+instrument_attribute: instrument_attribute
+	kind=Entity
+	instrument_attribute--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	instrument_attribute--instrument: instrument
+		kind=ForeignKey
+		type=INTEGER
+	instrument_attribute--instrument_attribute_type: instrument_attribute_type
+		kind=ForeignKey
+		type=INTEGER
+	instrument_attribute--instrument_attribute_type_allowed_value: instrument_attribute_type_allowed_value
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	instrument_attribute--instrument_attribute_text: instrument_attribute_text
+		kind=Column
+		type=TEXT
+instrument_attribute_type: instrument_attribute_type
+	kind=Entity
+	instrument_attribute_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	instrument_attribute_type--name: name
+		kind=Column
+		type=VARCHAR(255)
+	instrument_attribute_type--comment: comment
+		kind=Column
+		type=VARCHAR(255)
+	instrument_attribute_type--free_text: free_text
+		kind=Column
+		type=BOOLEAN
+	instrument_attribute_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	instrument_attribute_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	instrument_attribute_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	instrument_attribute_type--gid: gid
+		kind=Column
+		type=uuid
+instrument_attribute_type_allowed_value: instrument_attribute_type_allowed_value
+	kind=Entity
+	instrument_attribute_type_allowed_value--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	instrument_attribute_type_allowed_value--instrument_attribute_type: instrument_attribute_type
+		kind=ForeignKey
+		type=INTEGER
+	instrument_attribute_type_allowed_value--value: value
+		kind=Column
+		type=TEXT
+		nullable=true
+	instrument_attribute_type_allowed_value--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	instrument_attribute_type_allowed_value--child_order: child_order
+		kind=Column
+		type=INTEGER
+	instrument_attribute_type_allowed_value--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	instrument_attribute_type_allowed_value--gid: gid
+		kind=Column
+		type=uuid
+instrument_gid_redirect: instrument_gid_redirect
+	kind=Entity
+	instrument_gid_redirect--gid: gid
+		kind=PrimaryKey
+		type=UUID
+	instrument_gid_redirect--new_id: new_id
+		kind=ForeignKey
+		type=INTEGER
+	instrument_gid_redirect--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+instrument_tag: instrument_tag
+	kind=AssociativeEntity
+	instrument_tag--instrument: instrument
+		kind=PrimaryKey
+		type=INTEGER
+	instrument_tag--tag: tag
+		kind=PrimaryKey
+		type=INTEGER
+	instrument_tag--count: count
+		kind=Column
+		type=INTEGER
+	instrument_tag--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+instrument_tag_raw: instrument_tag_raw
+	kind=AssociativeEntity
+	instrument_tag_raw--instrument: instrument
+		kind=PrimaryKey
+		type=INTEGER
+	instrument_tag_raw--editor: editor
+		kind=PrimaryKey
+		type=INTEGER
+	instrument_tag_raw--tag: tag
+		kind=PrimaryKey
+		type=INTEGER
+	instrument_tag_raw--is_upvote: is_upvote
+		kind=Column
+		type=BOOLEAN
+instrument_type: instrument_type
+	kind=Entity
+	instrument_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	instrument_type--name: name
+		kind=Column
+		type=VARCHAR(255)
+	instrument_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	instrument_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	instrument_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	instrument_type--gid: gid
+		kind=Column
+		type=uuid
+annotation: annotation
+	kind=External
+	area=editor
+	internals=editor.kg.schema
+	description=Lives in the editor area. Open its internals to see that area.
+	annotation--id: id
+		kind=PrimaryKey
+		type=SERIAL
+editor: editor
+	kind=External
+	area=editor
+	internals=editor.kg.schema
+	description=Lives in the editor area. Open its internals to see that area.
+	editor--id: id
+		kind=PrimaryKey
+		type=SERIAL
+tag: tag
+	kind=External
+	area=classification
+	internals=classification.kg.schema
+	description=Lives in the classification area. Open its internals to see that area.
+	tag--id: id
+		kind=PrimaryKey
+		type=SERIAL
+from-editing: editing area
+	kind=ExternalArea
+	internals=editing.kg.schema
+	description=Tables in the editing area that reference this area.
+from-editor: editor area
+	kind=ExternalArea
+	internals=editor.kg.schema
+	description=Tables in the editor area that reference this area.
+from-relationships: relationships area
+	kind=ExternalArea
+	internals=relationships.kg.schema
+	description=Tables in the relationships area that reference this area.

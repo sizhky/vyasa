@@ -1,0 +1,144 @@
+fk5: alternative_release--release -> release--id references source_end=zero_many target_end=one dashed=true
+	example=alternative_release(release) references release(id)
+	constraint=alternative_release_fk_release
+fk6: alternative_release--artist_credit -> artist_credit--id references source_end=zero_many target_end=zero_one dashed=true
+	example=alternative_release(artist_credit) references artist_credit(id)
+	constraint=alternative_release_fk_artist_credit
+fk7: alternative_release--type -> alternative_release_type--id references source_end=zero_many target_end=one dashed=true
+	example=alternative_release(type) references alternative_release_type(id)
+	constraint=alternative_release_fk_type
+fk8: alternative_release--language -> language--id references source_end=zero_many target_end=one dashed=true
+	example=alternative_release(language) references language(id)
+	constraint=alternative_release_fk_language
+fk9: alternative_release--script -> script--id references source_end=zero_many target_end=one dashed=true
+	example=alternative_release(script) references script(id)
+	constraint=alternative_release_fk_script
+fk10: alternative_release_type--parent -> alternative_release_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=alternative_release_type(parent) references alternative_release_type(id)
+	constraint=alternative_release_type_fk_parent
+fk649: release--artist_credit -> artist_credit--id references source_end=zero_many target_end=one dashed=true
+	example=release(artist_credit) references artist_credit(id)
+	constraint=release_fk_artist_credit
+fk650: release--release_group -> release_group--id references source_end=zero_many target_end=one dashed=true
+	example=release(release_group) references release_group(id)
+	constraint=release_fk_release_group
+fk651: release--status -> release_status--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release(status) references release_status(id)
+	constraint=release_fk_status
+fk652: release--packaging -> release_packaging--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release(packaging) references release_packaging(id)
+	constraint=release_fk_packaging
+fk653: release--language -> language--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release(language) references language(id)
+	constraint=release_fk_language
+fk654: release--script -> script--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release(script) references script(id)
+	constraint=release_fk_script
+fk655: release_alias--release -> release--id references source_end=zero_many target_end=one dashed=true
+	example=release_alias(release) references release(id)
+	constraint=release_alias_fk_release
+fk656: release_alias--type -> release_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_alias(type) references release_alias_type(id)
+	constraint=release_alias_fk_type
+fk657: release_alias_type--parent -> release_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_alias_type(parent) references release_alias_type(id)
+	constraint=release_alias_type_fk_parent
+fk658: release_annotation--release -> release--id references source_end=zero_many target_end=one
+	example=release_annotation(release) references release(id)
+	constraint=release_annotation_fk_release
+fk659: release_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=release_annotation(annotation) references annotation(id)
+	constraint=release_annotation_fk_annotation
+fk660: release_attribute--release -> release--id references source_end=zero_many target_end=one dashed=true
+	example=release_attribute(release) references release(id)
+	constraint=release_attribute_fk_release
+fk661: release_attribute--release_attribute_type -> release_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=release_attribute(release_attribute_type) references release_attribute_type(id)
+	constraint=release_attribute_fk_release_attribute_type
+fk662: release_attribute--release_attribute_type_allowed_value -> release_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_attribute(release_attribute_type_allowed_value) references release_attribute_type_allowed_value(id)
+	constraint=release_attribute_fk_release_attribute_type_allowed_value
+fk663: release_attribute_type--parent -> release_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_attribute_type(parent) references release_attribute_type(id)
+	constraint=release_attribute_type_fk_parent
+fk664: release_attribute_type_allowed_value--release_attribute_type -> release_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=release_attribute_type_allowed_value(release_attribute_type) references release_attribute_type(id)
+	constraint=release_attribute_type_allowed_value_fk_release_attribute_type
+fk665: release_attribute_type_allowed_value--parent -> release_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_attribute_type_allowed_value(parent) references release_attribute_type_allowed_value(id)
+	constraint=release_attribute_type_allowed_value_fk_parent
+fk666: release_country--release -> release--id references source_end=zero_many target_end=one
+	example=release_country(release) references release(id)
+	constraint=release_country_fk_release
+fk667: release_country--country -> country_area--area references source_end=zero_many target_end=one
+	example=release_country(country) references country_area(area)
+	constraint=release_country_fk_country
+fk668: release_first_release_date--release -> release--id references source_end=zero_one target_end=one
+	example=release_first_release_date(release) references release(id)
+	constraint=release_first_release_date_fk_release
+fk669: release_gid_redirect--new_id -> release--id references source_end=zero_many target_end=one dashed=true
+	example=release_gid_redirect(new_id) references release(id)
+	constraint=release_gid_redirect_fk_new_id
+fk696: release_label--release -> release--id references source_end=zero_many target_end=one dashed=true
+	example=release_label(release) references release(id)
+	constraint=release_label_fk_release
+fk697: release_label--label -> label--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_label(label) references label(id)
+	constraint=release_label_fk_label
+fk698: release_meta--id -> release--id references source_end=zero_one target_end=one
+	example=release_meta(id) references release(id)
+	constraint=release_meta_fk_id
+fk699: release_packaging--parent -> release_packaging--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_packaging(parent) references release_packaging(id)
+	constraint=release_packaging_fk_parent
+fk700: release_status--parent -> release_status--id references source_end=zero_many target_end=zero_one dashed=true
+	example=release_status(parent) references release_status(id)
+	constraint=release_status_fk_parent
+fk701: release_tag--release -> release--id references source_end=zero_many target_end=one
+	example=release_tag(release) references release(id)
+	constraint=release_tag_fk_release
+fk702: release_tag--tag -> tag--id references source_end=zero_many target_end=one
+	example=release_tag(tag) references tag(id)
+	constraint=release_tag_fk_tag
+fk703: release_tag_raw--release -> release--id references source_end=zero_many target_end=one
+	example=release_tag_raw(release) references release(id)
+	constraint=release_tag_raw_fk_release
+fk704: release_tag_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=release_tag_raw(editor) references editor(id)
+	constraint=release_tag_raw_fk_editor
+fk705: release_tag_raw--tag -> tag--id references source_end=zero_many target_end=one
+	example=release_tag_raw(tag) references tag(id)
+	constraint=release_tag_raw_fk_tag
+fk706: release_unknown_country--release -> release--id references source_end=zero_one target_end=one
+	example=release_unknown_country(release) references release(id)
+	constraint=release_unknown_country_fk_release
+in0: from-artist -> release--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=artist_release
+in1: from-editing -> language--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit
+in2: from-editing -> release--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_release
+in3: from-editor -> language--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=editor_language
+in4: from-editor -> release--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=editor_collection_release
+in5: from-medium -> alternative_release--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=alternative_medium
+in6: from-medium -> release--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=medium
+in7: from-medium -> release_raw--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=2
+	example=cdtoc_raw, track_raw
+in8: from-relationships -> release--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_release, l_artist_release, l_event_release, l_genre_release, l_instrument_release, l_label_release, l_mood_release, l_place_release, l_recording_release, l_release_release, l_release_release_group, l_release_series, l_release_url, l_release_work
+in9: from-work -> language--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=work_language

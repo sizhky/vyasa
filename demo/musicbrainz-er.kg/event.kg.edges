@@ -1,0 +1,75 @@
+fk175: event--type -> event_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=event(type) references event_type(id)
+	constraint=event_fk_type
+fk176: event_alias--event -> event--id references source_end=zero_many target_end=one dashed=true
+	example=event_alias(event) references event(id)
+	constraint=event_alias_fk_event
+fk177: event_alias--type -> event_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=event_alias(type) references event_alias_type(id)
+	constraint=event_alias_fk_type
+fk178: event_alias_type--parent -> event_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=event_alias_type(parent) references event_alias_type(id)
+	constraint=event_alias_type_fk_parent
+fk179: event_annotation--event -> event--id references source_end=zero_many target_end=one
+	example=event_annotation(event) references event(id)
+	constraint=event_annotation_fk_event
+fk180: event_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=event_annotation(annotation) references annotation(id)
+	constraint=event_annotation_fk_annotation
+fk181: event_attribute--event -> event--id references source_end=zero_many target_end=one dashed=true
+	example=event_attribute(event) references event(id)
+	constraint=event_attribute_fk_event
+fk182: event_attribute--event_attribute_type -> event_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=event_attribute(event_attribute_type) references event_attribute_type(id)
+	constraint=event_attribute_fk_event_attribute_type
+fk183: event_attribute--event_attribute_type_allowed_value -> event_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=event_attribute(event_attribute_type_allowed_value) references event_attribute_type_allowed_value(id)
+	constraint=event_attribute_fk_event_attribute_type_allowed_value
+fk184: event_attribute_type--parent -> event_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=event_attribute_type(parent) references event_attribute_type(id)
+	constraint=event_attribute_type_fk_parent
+fk185: event_attribute_type_allowed_value--event_attribute_type -> event_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=event_attribute_type_allowed_value(event_attribute_type) references event_attribute_type(id)
+	constraint=event_attribute_type_allowed_value_fk_event_attribute_type
+fk186: event_attribute_type_allowed_value--parent -> event_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=event_attribute_type_allowed_value(parent) references event_attribute_type_allowed_value(id)
+	constraint=event_attribute_type_allowed_value_fk_parent
+fk187: event_gid_redirect--new_id -> event--id references source_end=zero_many target_end=one dashed=true
+	example=event_gid_redirect(new_id) references event(id)
+	constraint=event_gid_redirect_fk_new_id
+fk188: event_meta--id -> event--id references source_end=zero_one target_end=one
+	example=event_meta(id) references event(id)
+	constraint=event_meta_fk_id
+fk189: event_rating_raw--event -> event--id references source_end=zero_many target_end=one
+	example=event_rating_raw(event) references event(id)
+	constraint=event_rating_raw_fk_event
+fk190: event_rating_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=event_rating_raw(editor) references editor(id)
+	constraint=event_rating_raw_fk_editor
+fk191: event_tag--event -> event--id references source_end=zero_many target_end=one
+	example=event_tag(event) references event(id)
+	constraint=event_tag_fk_event
+fk192: event_tag--tag -> tag--id references source_end=zero_many target_end=one
+	example=event_tag(tag) references tag(id)
+	constraint=event_tag_fk_tag
+fk193: event_tag_raw--event -> event--id references source_end=zero_many target_end=one
+	example=event_tag_raw(event) references event(id)
+	constraint=event_tag_raw_fk_event
+fk194: event_tag_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=event_tag_raw(editor) references editor(id)
+	constraint=event_tag_raw_fk_editor
+fk195: event_tag_raw--tag -> tag--id references source_end=zero_many target_end=one
+	example=event_tag_raw(tag) references tag(id)
+	constraint=event_tag_raw_fk_tag
+fk196: event_type--parent -> event_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=event_type(parent) references event_type(id)
+	constraint=event_type_fk_parent
+in0: from-editing -> event--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_event
+in1: from-editor -> event--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=editor_collection_event
+in2: from-relationships -> event--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_event, l_artist_event, l_event_event, l_event_genre, l_event_instrument, l_event_label, l_event_mood, l_event_place, l_event_recording, l_event_release, l_event_release_group, l_event_series, l_event_url, l_event_work

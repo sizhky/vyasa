@@ -1,0 +1,424 @@
+autoeditor_election: autoeditor_election
+	kind=Entity
+	autoeditor_election--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	autoeditor_election--candidate: candidate
+		kind=ForeignKey
+		type=INTEGER
+	autoeditor_election--proposer: proposer
+		kind=ForeignKey
+		type=INTEGER
+	autoeditor_election--seconder_1: seconder_1
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	autoeditor_election--seconder_2: seconder_2
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	autoeditor_election--status: status
+		kind=Column
+		type=INTEGER
+	autoeditor_election--yes_votes: yes_votes
+		kind=Column
+		type=INTEGER
+	autoeditor_election--no_votes: no_votes
+		kind=Column
+		type=INTEGER
+	autoeditor_election--propose_time: propose_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+	autoeditor_election--open_time: open_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	autoeditor_election--close_time: close_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+autoeditor_election_vote: autoeditor_election_vote
+	kind=Entity
+	autoeditor_election_vote--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	autoeditor_election_vote--autoeditor_election: autoeditor_election
+		kind=ForeignKey
+		type=INTEGER
+	autoeditor_election_vote--voter: voter
+		kind=ForeignKey
+		type=INTEGER
+	autoeditor_election_vote--vote: vote
+		kind=Column
+		type=INTEGER
+	autoeditor_election_vote--vote_time: vote_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+edit: edit
+	kind=Entity
+	edit--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	edit--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	edit--type: type
+		kind=Column
+		type=SMALLINT
+	edit--status: status
+		kind=Column
+		type=SMALLINT
+	edit--autoedit: autoedit
+		kind=Column
+		type=SMALLINT
+	edit--open_time: open_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	edit--close_time: close_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	edit--expire_time: expire_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+	edit--language: language
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	edit--quality: quality
+		kind=Column
+		type=SMALLINT
+edit_area: edit_area
+	kind=AssociativeEntity
+	edit_area--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_area--area: area
+		kind=PrimaryKey
+		type=INTEGER
+edit_artist: edit_artist
+	kind=AssociativeEntity
+	edit_artist--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_artist--artist: artist
+		kind=PrimaryKey
+		type=INTEGER
+	edit_artist--status: status
+		kind=Column
+		type=SMALLINT
+edit_data: edit_data
+	kind=Entity
+	edit_data--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_data--data: data
+		kind=Column
+		type=JSONB
+edit_event: edit_event
+	kind=AssociativeEntity
+	edit_event--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_event--event: event
+		kind=PrimaryKey
+		type=INTEGER
+edit_genre: edit_genre
+	kind=AssociativeEntity
+	edit_genre--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_genre--genre: genre
+		kind=PrimaryKey
+		type=INTEGER
+edit_instrument: edit_instrument
+	kind=AssociativeEntity
+	edit_instrument--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_instrument--instrument: instrument
+		kind=PrimaryKey
+		type=INTEGER
+edit_label: edit_label
+	kind=AssociativeEntity
+	edit_label--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_label--label: label
+		kind=PrimaryKey
+		type=INTEGER
+	edit_label--status: status
+		kind=Column
+		type=SMALLINT
+edit_mood: edit_mood
+	kind=AssociativeEntity
+	edit_mood--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_mood--mood: mood
+		kind=PrimaryKey
+		type=INTEGER
+edit_note: edit_note
+	kind=Entity
+	edit_note--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	edit_note--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	edit_note--edit: edit
+		kind=ForeignKey
+		type=INTEGER
+	edit_note--text: text
+		kind=Column
+		type=TEXT
+	edit_note--post_time: post_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+edit_note_change: edit_note_change
+	kind=Entity
+	edit_note_change--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	edit_note_change--status: status
+		kind=Column
+		type=edit_note_status
+		nullable=true
+	edit_note_change--edit_note: edit_note
+		kind=ForeignKey
+		type=INTEGER
+	edit_note_change--change_editor: change_editor
+		kind=ForeignKey
+		type=INTEGER
+	edit_note_change--change_time: change_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	edit_note_change--old_note: old_note
+		kind=Column
+		type=TEXT
+	edit_note_change--new_note: new_note
+		kind=Column
+		type=TEXT
+	edit_note_change--reason: reason
+		kind=Column
+		type=TEXT
+edit_note_recipient: edit_note_recipient
+	kind=AssociativeEntity
+	edit_note_recipient--recipient: recipient
+		kind=PrimaryKey
+		type=INTEGER
+	edit_note_recipient--edit_note: edit_note
+		kind=PrimaryKey
+		type=INTEGER
+edit_place: edit_place
+	kind=AssociativeEntity
+	edit_place--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_place--place: place
+		kind=PrimaryKey
+		type=INTEGER
+edit_recording: edit_recording
+	kind=AssociativeEntity
+	edit_recording--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_recording--recording: recording
+		kind=PrimaryKey
+		type=INTEGER
+edit_release: edit_release
+	kind=AssociativeEntity
+	edit_release--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_release--release: release
+		kind=PrimaryKey
+		type=INTEGER
+edit_release_group: edit_release_group
+	kind=AssociativeEntity
+	edit_release_group--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_release_group--release_group: release_group
+		kind=PrimaryKey
+		type=INTEGER
+edit_series: edit_series
+	kind=AssociativeEntity
+	edit_series--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_series--series: series
+		kind=PrimaryKey
+		type=INTEGER
+edit_url: edit_url
+	kind=AssociativeEntity
+	edit_url--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_url--url: url
+		kind=PrimaryKey
+		type=INTEGER
+edit_work: edit_work
+	kind=AssociativeEntity
+	edit_work--edit: edit
+		kind=PrimaryKey
+		type=INTEGER
+	edit_work--work: work
+		kind=PrimaryKey
+		type=INTEGER
+vote: vote
+	kind=Entity
+	vote--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	vote--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	vote--edit: edit
+		kind=ForeignKey
+		type=INTEGER
+	vote--vote: vote
+		kind=Column
+		type=SMALLINT
+	vote--vote_time: vote_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	vote--superseded: superseded
+		kind=Column
+		type=BOOLEAN
+area: area
+	kind=External
+	area=area
+	internals=area.kg.schema
+	description=Lives in the area area. Open its internals to see that area.
+	area--id: id
+		kind=PrimaryKey
+		type=SERIAL
+artist: artist
+	kind=External
+	area=artist
+	internals=artist.kg.schema
+	description=Lives in the artist area. Open its internals to see that area.
+	artist--id: id
+		kind=PrimaryKey
+		type=SERIAL
+editor: editor
+	kind=External
+	area=editor
+	internals=editor.kg.schema
+	description=Lives in the editor area. Open its internals to see that area.
+	editor--id: id
+		kind=PrimaryKey
+		type=SERIAL
+event: event
+	kind=External
+	area=event
+	internals=event.kg.schema
+	description=Lives in the event area. Open its internals to see that area.
+	event--id: id
+		kind=PrimaryKey
+		type=SERIAL
+genre: genre
+	kind=External
+	area=classification
+	internals=classification.kg.schema
+	description=Lives in the classification area. Open its internals to see that area.
+	genre--id: id
+		kind=PrimaryKey
+		type=SERIAL
+instrument: instrument
+	kind=External
+	area=instrument
+	internals=instrument.kg.schema
+	description=Lives in the instrument area. Open its internals to see that area.
+	instrument--id: id
+		kind=PrimaryKey
+		type=SERIAL
+label: label
+	kind=External
+	area=label
+	internals=label.kg.schema
+	description=Lives in the label area. Open its internals to see that area.
+	label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+language: language
+	kind=External
+	area=release
+	internals=release.kg.schema
+	description=Lives in the release area. Open its internals to see that area.
+	language--id: id
+		kind=PrimaryKey
+		type=SERIAL
+mood: mood
+	kind=External
+	area=classification
+	internals=classification.kg.schema
+	description=Lives in the classification area. Open its internals to see that area.
+	mood--id: id
+		kind=PrimaryKey
+		type=SERIAL
+place: place
+	kind=External
+	area=place
+	internals=place.kg.schema
+	description=Lives in the place area. Open its internals to see that area.
+	place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+recording: recording
+	kind=External
+	area=recording
+	internals=recording.kg.schema
+	description=Lives in the recording area. Open its internals to see that area.
+	recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+release: release
+	kind=External
+	area=release
+	internals=release.kg.schema
+	description=Lives in the release area. Open its internals to see that area.
+	release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+release_group: release_group
+	kind=External
+	area=release_group
+	internals=release-group.kg.schema
+	description=Lives in the release_group area. Open its internals to see that area.
+	release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+series: series
+	kind=External
+	area=series
+	internals=series.kg.schema
+	description=Lives in the series area. Open its internals to see that area.
+	series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+url: url
+	kind=External
+	area=url
+	internals=url.kg.schema
+	description=Lives in the url area. Open its internals to see that area.
+	url--id: id
+		kind=PrimaryKey
+		type=SERIAL
+work: work
+	kind=External
+	area=work
+	internals=work.kg.schema
+	description=Lives in the work area. Open its internals to see that area.
+	work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+from-editor: editor area
+	kind=ExternalArea
+	internals=editor.kg.schema
+	description=Tables in the editor area that reference this area.

@@ -1,0 +1,762 @@
+annotation: annotation
+	kind=Entity
+	annotation--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	annotation--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	annotation--text: text
+		kind=Column
+		type=TEXT
+		nullable=true
+	annotation--changelog: changelog
+		kind=Column
+		type=VARCHAR(255)
+		nullable=true
+	annotation--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+application: application
+	kind=Entity
+	application--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	application--owner: owner
+		kind=ForeignKey
+		type=INTEGER
+	application--name: name
+		kind=Column
+		type=TEXT
+	application--oauth_id: oauth_id
+		kind=Column
+		type=TEXT
+	application--oauth_secret: oauth_secret
+		kind=Column
+		type=TEXT
+	application--oauth_redirect_uri: oauth_redirect_uri
+		kind=Column
+		type=TEXT
+		nullable=true
+deleted_entity: deleted_entity
+	kind=Entity
+	deleted_entity--gid: gid
+		kind=PrimaryKey
+		type=UUID
+	deleted_entity--data: data
+		kind=Column
+		type=JSONB
+	deleted_entity--deleted_at: deleted_at
+		kind=Column
+		type=timestamptz
+editor: editor
+	kind=Entity
+	editor--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	editor--name: name
+		kind=Column
+		type=VARCHAR(64)
+	editor--privs: privs
+		kind=Column
+		type=INTEGER
+		nullable=true
+	editor--email: email
+		kind=Column
+		type=VARCHAR(64)
+		nullable=true
+	editor--website: website
+		kind=Column
+		type=VARCHAR(255)
+		nullable=true
+	editor--bio: bio
+		kind=Column
+		type=TEXT
+		nullable=true
+	editor--member_since: member_since
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor--email_confirm_date: email_confirm_date
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor--last_login_date: last_login_date
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor--last_updated: last_updated
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor--birth_date: birth_date
+		kind=Column
+		type=DATE
+		nullable=true
+	editor--gender: gender
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	editor--area: area
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	editor--password: password
+		kind=Column
+		type=VARCHAR(128)
+	editor--ha1: ha1
+		kind=Column
+		type=CHAR(32)
+	editor--deleted: deleted
+		kind=Column
+		type=BOOLEAN
+editor_collection: editor_collection
+	kind=Entity
+	editor_collection--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	editor_collection--gid: gid
+		kind=Column
+		type=UUID
+	editor_collection--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	editor_collection--name: name
+		kind=Column
+		type=VARCHAR
+	editor_collection--public: public
+		kind=Column
+		type=BOOLEAN
+	editor_collection--description: description
+		kind=Column
+		type=TEXT
+	editor_collection--type: type
+		kind=ForeignKey
+		type=INTEGER
+editor_collection_area: editor_collection_area
+	kind=AssociativeEntity
+	editor_collection_area--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_area--area: area
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_area--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_area--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_area--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_artist: editor_collection_artist
+	kind=AssociativeEntity
+	editor_collection_artist--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_artist--artist: artist
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_artist--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_artist--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_artist--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_collaborator: editor_collection_collaborator
+	kind=AssociativeEntity
+	editor_collection_collaborator--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_collaborator--editor: editor
+		kind=PrimaryKey
+		type=INTEGER
+editor_collection_deleted_entity: editor_collection_deleted_entity
+	kind=AssociativeEntity
+	editor_collection_deleted_entity--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_deleted_entity--gid: gid
+		kind=PrimaryKey
+		type=UUID
+	editor_collection_deleted_entity--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_deleted_entity--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_deleted_entity--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_event: editor_collection_event
+	kind=AssociativeEntity
+	editor_collection_event--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_event--event: event
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_event--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_event--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_event--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_genre: editor_collection_genre
+	kind=AssociativeEntity
+	editor_collection_genre--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_genre--genre: genre
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_genre--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_genre--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_genre--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_gid_redirect: editor_collection_gid_redirect
+	kind=Entity
+	editor_collection_gid_redirect--gid: gid
+		kind=PrimaryKey
+		type=UUID
+	editor_collection_gid_redirect--new_id: new_id
+		kind=ForeignKey
+		type=INTEGER
+	editor_collection_gid_redirect--created: created
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+editor_collection_instrument: editor_collection_instrument
+	kind=AssociativeEntity
+	editor_collection_instrument--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_instrument--instrument: instrument
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_instrument--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_instrument--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_instrument--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_label: editor_collection_label
+	kind=AssociativeEntity
+	editor_collection_label--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_label--label: label
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_label--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_label--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_label--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_place: editor_collection_place
+	kind=AssociativeEntity
+	editor_collection_place--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_place--place: place
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_place--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_place--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_place--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_recording: editor_collection_recording
+	kind=AssociativeEntity
+	editor_collection_recording--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_recording--recording: recording
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_recording--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_recording--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_recording--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_release: editor_collection_release
+	kind=AssociativeEntity
+	editor_collection_release--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_release--release: release
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_release--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_release--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_release--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_release_group: editor_collection_release_group
+	kind=AssociativeEntity
+	editor_collection_release_group--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_release_group--release_group: release_group
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_release_group--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_release_group--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_release_group--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_series: editor_collection_series
+	kind=AssociativeEntity
+	editor_collection_series--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_series--series: series
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_series--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_series--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_series--comment: comment
+		kind=Column
+		type=TEXT
+editor_collection_type: editor_collection_type
+	kind=Entity
+	editor_collection_type--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	editor_collection_type--name: name
+		kind=Column
+		type=VARCHAR(255)
+	editor_collection_type--entity_type: entity_type
+		kind=Column
+		type=VARCHAR(50)
+	editor_collection_type--parent: parent
+		kind=ForeignKey
+		type=INTEGER
+		nullable=true
+	editor_collection_type--child_order: child_order
+		kind=Column
+		type=INTEGER
+	editor_collection_type--description: description
+		kind=Column
+		type=TEXT
+		nullable=true
+	editor_collection_type--gid: gid
+		kind=Column
+		type=uuid
+editor_collection_work: editor_collection_work
+	kind=AssociativeEntity
+	editor_collection_work--collection: collection
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_work--work: work
+		kind=PrimaryKey
+		type=INTEGER
+	editor_collection_work--added: added
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+		nullable=true
+	editor_collection_work--position: position
+		kind=Column
+		type=INTEGER
+	editor_collection_work--comment: comment
+		kind=Column
+		type=TEXT
+editor_language: editor_language
+	kind=AssociativeEntity
+	editor_language--editor: editor
+		kind=PrimaryKey
+		type=INTEGER
+	editor_language--language: language
+		kind=PrimaryKey
+		type=INTEGER
+	editor_language--fluency: fluency
+		kind=Column
+		type=FLUENCY
+editor_oauth_token: editor_oauth_token
+	kind=Entity
+	editor_oauth_token--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	editor_oauth_token--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	editor_oauth_token--application: application
+		kind=ForeignKey
+		type=INTEGER
+	editor_oauth_token--authorization_code: authorization_code
+		kind=Column
+		type=TEXT
+		nullable=true
+	editor_oauth_token--refresh_token: refresh_token
+		kind=Column
+		type=TEXT
+		nullable=true
+	editor_oauth_token--access_token: access_token
+		kind=Column
+		type=TEXT
+		nullable=true
+	editor_oauth_token--expire_time: expire_time
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+	editor_oauth_token--scope: scope
+		kind=Column
+		type=INTEGER
+	editor_oauth_token--granted: granted
+		kind=Column
+		type=TIMESTAMP WITH TIME ZONE
+	editor_oauth_token--code_challenge: code_challenge
+		kind=Column
+		type=TEXT
+		nullable=true
+	editor_oauth_token--code_challenge_method: code_challenge_method
+		kind=Column
+		type=oauth_code_challenge_method
+		nullable=true
+editor_preference: editor_preference
+	kind=Entity
+	editor_preference--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	editor_preference--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	editor_preference--name: name
+		kind=Column
+		type=VARCHAR(50)
+	editor_preference--value: value
+		kind=Column
+		type=VARCHAR(100)
+editor_subscribe_artist: editor_subscribe_artist
+	kind=Entity
+	editor_subscribe_artist--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	editor_subscribe_artist--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	editor_subscribe_artist--artist: artist
+		kind=ForeignKey
+		type=INTEGER
+	editor_subscribe_artist--last_edit_sent: last_edit_sent
+		kind=ForeignKey
+		type=INTEGER
+editor_subscribe_artist_deleted: editor_subscribe_artist_deleted
+	kind=AssociativeEntity
+	editor_subscribe_artist_deleted--editor: editor
+		kind=PrimaryKey
+		type=INTEGER
+	editor_subscribe_artist_deleted--gid: gid
+		kind=PrimaryKey
+		type=UUID
+	editor_subscribe_artist_deleted--deleted_by: deleted_by
+		kind=ForeignKey
+		type=INTEGER
+editor_subscribe_collection: editor_subscribe_collection
+	kind=Entity
+	editor_subscribe_collection--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	editor_subscribe_collection--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	editor_subscribe_collection--collection: collection
+		kind=Column
+		type=INTEGER
+	editor_subscribe_collection--last_edit_sent: last_edit_sent
+		kind=Column
+		type=INTEGER
+	editor_subscribe_collection--available: available
+		kind=Column
+		type=BOOLEAN
+	editor_subscribe_collection--last_seen_name: last_seen_name
+		kind=Column
+		type=VARCHAR(255)
+		nullable=true
+editor_subscribe_editor: editor_subscribe_editor
+	kind=Entity
+	editor_subscribe_editor--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	editor_subscribe_editor--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	editor_subscribe_editor--subscribed_editor: subscribed_editor
+		kind=ForeignKey
+		type=INTEGER
+	editor_subscribe_editor--last_edit_sent: last_edit_sent
+		kind=Column
+		type=INTEGER
+editor_subscribe_label: editor_subscribe_label
+	kind=Entity
+	editor_subscribe_label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	editor_subscribe_label--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	editor_subscribe_label--label: label
+		kind=ForeignKey
+		type=INTEGER
+	editor_subscribe_label--last_edit_sent: last_edit_sent
+		kind=ForeignKey
+		type=INTEGER
+editor_subscribe_label_deleted: editor_subscribe_label_deleted
+	kind=AssociativeEntity
+	editor_subscribe_label_deleted--editor: editor
+		kind=PrimaryKey
+		type=INTEGER
+	editor_subscribe_label_deleted--gid: gid
+		kind=PrimaryKey
+		type=UUID
+	editor_subscribe_label_deleted--deleted_by: deleted_by
+		kind=ForeignKey
+		type=INTEGER
+editor_subscribe_series: editor_subscribe_series
+	kind=Entity
+	editor_subscribe_series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+	editor_subscribe_series--editor: editor
+		kind=ForeignKey
+		type=INTEGER
+	editor_subscribe_series--series: series
+		kind=ForeignKey
+		type=INTEGER
+	editor_subscribe_series--last_edit_sent: last_edit_sent
+		kind=ForeignKey
+		type=INTEGER
+editor_subscribe_series_deleted: editor_subscribe_series_deleted
+	kind=AssociativeEntity
+	editor_subscribe_series_deleted--editor: editor
+		kind=PrimaryKey
+		type=INTEGER
+	editor_subscribe_series_deleted--gid: gid
+		kind=PrimaryKey
+		type=UUID
+	editor_subscribe_series_deleted--deleted_by: deleted_by
+		kind=ForeignKey
+		type=INTEGER
+area: area
+	kind=External
+	area=area
+	internals=area.kg.schema
+	description=Lives in the area area. Open its internals to see that area.
+	area--id: id
+		kind=PrimaryKey
+		type=SERIAL
+artist: artist
+	kind=External
+	area=artist
+	internals=artist.kg.schema
+	description=Lives in the artist area. Open its internals to see that area.
+	artist--id: id
+		kind=PrimaryKey
+		type=SERIAL
+edit: edit
+	kind=External
+	area=editing
+	internals=editing.kg.schema
+	description=Lives in the editing area. Open its internals to see that area.
+	edit--id: id
+		kind=PrimaryKey
+		type=SERIAL
+event: event
+	kind=External
+	area=event
+	internals=event.kg.schema
+	description=Lives in the event area. Open its internals to see that area.
+	event--id: id
+		kind=PrimaryKey
+		type=SERIAL
+gender: gender
+	kind=External
+	area=artist
+	internals=artist.kg.schema
+	description=Lives in the artist area. Open its internals to see that area.
+	gender--id: id
+		kind=PrimaryKey
+		type=SERIAL
+genre: genre
+	kind=External
+	area=classification
+	internals=classification.kg.schema
+	description=Lives in the classification area. Open its internals to see that area.
+	genre--id: id
+		kind=PrimaryKey
+		type=SERIAL
+instrument: instrument
+	kind=External
+	area=instrument
+	internals=instrument.kg.schema
+	description=Lives in the instrument area. Open its internals to see that area.
+	instrument--id: id
+		kind=PrimaryKey
+		type=SERIAL
+label: label
+	kind=External
+	area=label
+	internals=label.kg.schema
+	description=Lives in the label area. Open its internals to see that area.
+	label--id: id
+		kind=PrimaryKey
+		type=SERIAL
+language: language
+	kind=External
+	area=release
+	internals=release.kg.schema
+	description=Lives in the release area. Open its internals to see that area.
+	language--id: id
+		kind=PrimaryKey
+		type=SERIAL
+place: place
+	kind=External
+	area=place
+	internals=place.kg.schema
+	description=Lives in the place area. Open its internals to see that area.
+	place--id: id
+		kind=PrimaryKey
+		type=SERIAL
+recording: recording
+	kind=External
+	area=recording
+	internals=recording.kg.schema
+	description=Lives in the recording area. Open its internals to see that area.
+	recording--id: id
+		kind=PrimaryKey
+		type=SERIAL
+release: release
+	kind=External
+	area=release
+	internals=release.kg.schema
+	description=Lives in the release area. Open its internals to see that area.
+	release--id: id
+		kind=PrimaryKey
+		type=SERIAL
+release_group: release_group
+	kind=External
+	area=release_group
+	internals=release-group.kg.schema
+	description=Lives in the release_group area. Open its internals to see that area.
+	release_group--id: id
+		kind=PrimaryKey
+		type=SERIAL
+series: series
+	kind=External
+	area=series
+	internals=series.kg.schema
+	description=Lives in the series area. Open its internals to see that area.
+	series--id: id
+		kind=PrimaryKey
+		type=SERIAL
+work: work
+	kind=External
+	area=work
+	internals=work.kg.schema
+	description=Lives in the work area. Open its internals to see that area.
+	work--id: id
+		kind=PrimaryKey
+		type=SERIAL
+from-area: area area
+	kind=ExternalArea
+	internals=area.kg.schema
+	description=Tables in the area area that reference this area.
+from-artist: artist area
+	kind=ExternalArea
+	internals=artist.kg.schema
+	description=Tables in the artist area that reference this area.
+from-classification: classification area
+	kind=ExternalArea
+	internals=classification.kg.schema
+	description=Tables in the classification area that reference this area.
+from-editing: editing area
+	kind=ExternalArea
+	internals=editing.kg.schema
+	description=Tables in the editing area that reference this area.
+from-event: event area
+	kind=ExternalArea
+	internals=event.kg.schema
+	description=Tables in the event area that reference this area.
+from-instrument: instrument area
+	kind=ExternalArea
+	internals=instrument.kg.schema
+	description=Tables in the instrument area that reference this area.
+from-label: label area
+	kind=ExternalArea
+	internals=label.kg.schema
+	description=Tables in the label area that reference this area.
+from-place: place area
+	kind=ExternalArea
+	internals=place.kg.schema
+	description=Tables in the place area that reference this area.
+from-recording: recording area
+	kind=ExternalArea
+	internals=recording.kg.schema
+	description=Tables in the recording area that reference this area.
+from-release: release area
+	kind=ExternalArea
+	internals=release.kg.schema
+	description=Tables in the release area that reference this area.
+from-release-group: release_group area
+	kind=ExternalArea
+	internals=release-group.kg.schema
+	description=Tables in the release_group area that reference this area.
+from-series: series area
+	kind=ExternalArea
+	internals=series.kg.schema
+	description=Tables in the series area that reference this area.
+from-work: work area
+	kind=ExternalArea
+	internals=work.kg.schema
+	description=Tables in the work area that reference this area.

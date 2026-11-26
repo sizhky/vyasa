@@ -1,0 +1,138 @@
+fk70: autoeditor_election--candidate -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=autoeditor_election(candidate) references editor(id)
+	constraint=autoeditor_election_fk_candidate
+fk71: autoeditor_election--proposer -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=autoeditor_election(proposer) references editor(id)
+	constraint=autoeditor_election_fk_proposer
+fk72: autoeditor_election--seconder_1 -> editor--id references source_end=zero_many target_end=zero_one dashed=true
+	example=autoeditor_election(seconder_1) references editor(id)
+	constraint=autoeditor_election_fk_seconder_1
+fk73: autoeditor_election--seconder_2 -> editor--id references source_end=zero_many target_end=zero_one dashed=true
+	example=autoeditor_election(seconder_2) references editor(id)
+	constraint=autoeditor_election_fk_seconder_2
+fk74: autoeditor_election_vote--autoeditor_election -> autoeditor_election--id references source_end=zero_many target_end=one dashed=true
+	example=autoeditor_election_vote(autoeditor_election) references autoeditor_election(id)
+	constraint=autoeditor_election_vote_fk_autoeditor_election
+fk75: autoeditor_election_vote--voter -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=autoeditor_election_vote(voter) references editor(id)
+	constraint=autoeditor_election_vote_fk_voter
+fk78: edit--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=edit(editor) references editor(id)
+	constraint=edit_fk_editor
+fk79: edit--language -> language--id references source_end=zero_many target_end=zero_one dashed=true
+	example=edit(language) references language(id)
+	constraint=edit_fk_language
+fk80: edit_area--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_area(edit) references edit(id)
+	constraint=edit_area_fk_edit
+fk81: edit_area--area -> area--id references source_end=zero_many target_end=one
+	example=edit_area(area) references area(id)
+	constraint=edit_area_fk_area
+fk82: edit_artist--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_artist(edit) references edit(id)
+	constraint=edit_artist_fk_edit
+fk83: edit_artist--artist -> artist--id references source_end=zero_many target_end=one
+	example=edit_artist(artist) references artist(id)
+	constraint=edit_artist_fk_artist
+fk84: edit_data--edit -> edit--id references source_end=zero_one target_end=one
+	example=edit_data(edit) references edit(id)
+	constraint=edit_data_fk_edit
+fk85: edit_event--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_event(edit) references edit(id)
+	constraint=edit_event_fk_edit
+fk86: edit_event--event -> event--id references source_end=zero_many target_end=one
+	example=edit_event(event) references event(id)
+	constraint=edit_event_fk_event
+fk87: edit_genre--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_genre(edit) references edit(id)
+	constraint=edit_genre_fk_edit
+fk88: edit_genre--genre -> genre--id references source_end=zero_many target_end=one
+	example=edit_genre(genre) references genre(id)
+	constraint=edit_genre_fk_genre
+fk89: edit_instrument--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_instrument(edit) references edit(id)
+	constraint=edit_instrument_fk_edit
+fk90: edit_instrument--instrument -> instrument--id references source_end=zero_many target_end=one
+	example=edit_instrument(instrument) references instrument(id)
+	constraint=edit_instrument_fk_instrument
+fk91: edit_label--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_label(edit) references edit(id)
+	constraint=edit_label_fk_edit
+fk92: edit_label--label -> label--id references source_end=zero_many target_end=one
+	example=edit_label(label) references label(id)
+	constraint=edit_label_fk_label
+fk93: edit_mood--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_mood(edit) references edit(id)
+	constraint=edit_mood_fk_edit
+fk94: edit_mood--mood -> mood--id references source_end=zero_many target_end=one
+	example=edit_mood(mood) references mood(id)
+	constraint=edit_mood_fk_mood
+fk95: edit_note--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=edit_note(editor) references editor(id)
+	constraint=edit_note_fk_editor
+fk96: edit_note--edit -> edit--id references source_end=zero_many target_end=one dashed=true
+	example=edit_note(edit) references edit(id)
+	constraint=edit_note_fk_edit
+fk97: edit_note_change--edit_note -> edit_note--id references source_end=zero_many target_end=one dashed=true
+	example=edit_note_change(edit_note) references edit_note(id)
+	constraint=edit_note_change_fk_edit_note
+fk98: edit_note_change--change_editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=edit_note_change(change_editor) references editor(id)
+	constraint=edit_note_change_fk_change_editor
+fk99: edit_note_recipient--recipient -> editor--id references source_end=zero_many target_end=one
+	example=edit_note_recipient(recipient) references editor(id)
+	constraint=edit_note_recipient_fk_recipient
+fk100: edit_note_recipient--edit_note -> edit_note--id references source_end=zero_many target_end=one
+	example=edit_note_recipient(edit_note) references edit_note(id)
+	constraint=edit_note_recipient_fk_edit_note
+fk101: edit_place--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_place(edit) references edit(id)
+	constraint=edit_place_fk_edit
+fk102: edit_place--place -> place--id references source_end=zero_many target_end=one
+	example=edit_place(place) references place(id)
+	constraint=edit_place_fk_place
+fk103: edit_recording--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_recording(edit) references edit(id)
+	constraint=edit_recording_fk_edit
+fk104: edit_recording--recording -> recording--id references source_end=zero_many target_end=one
+	example=edit_recording(recording) references recording(id)
+	constraint=edit_recording_fk_recording
+fk105: edit_release--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_release(edit) references edit(id)
+	constraint=edit_release_fk_edit
+fk106: edit_release--release -> release--id references source_end=zero_many target_end=one
+	example=edit_release(release) references release(id)
+	constraint=edit_release_fk_release
+fk107: edit_release_group--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_release_group(edit) references edit(id)
+	constraint=edit_release_group_fk_edit
+fk108: edit_release_group--release_group -> release_group--id references source_end=zero_many target_end=one
+	example=edit_release_group(release_group) references release_group(id)
+	constraint=edit_release_group_fk_release_group
+fk109: edit_series--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_series(edit) references edit(id)
+	constraint=edit_series_fk_edit
+fk110: edit_series--series -> series--id references source_end=zero_many target_end=one
+	example=edit_series(series) references series(id)
+	constraint=edit_series_fk_series
+fk111: edit_url--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_url(edit) references edit(id)
+	constraint=edit_url_fk_edit
+fk112: edit_url--url -> url--id references source_end=zero_many target_end=one
+	example=edit_url(url) references url(id)
+	constraint=edit_url_fk_url
+fk113: edit_work--edit -> edit--id references source_end=zero_many target_end=one
+	example=edit_work(edit) references edit(id)
+	constraint=edit_work_fk_edit
+fk114: edit_work--work -> work--id references source_end=zero_many target_end=one
+	example=edit_work(work) references work(id)
+	constraint=edit_work_fk_work
+fk736: vote--editor -> editor--id references source_end=zero_many target_end=one dashed=true
+	example=vote(editor) references editor(id)
+	constraint=vote_fk_editor
+fk737: vote--edit -> edit--id references source_end=zero_many target_end=one dashed=true
+	example=vote(edit) references edit(id)
+	constraint=vote_fk_edit
+in0: from-editor -> edit--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=6
+	example=editor_subscribe_artist, editor_subscribe_artist_deleted, editor_subscribe_label, editor_subscribe_label_deleted, editor_subscribe_series, editor_subscribe_series_deleted

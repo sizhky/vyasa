@@ -1,0 +1,66 @@
+fk203: instrument--type -> instrument_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=instrument(type) references instrument_type(id)
+	constraint=instrument_fk_type
+fk204: instrument_alias--instrument -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=instrument_alias(instrument) references instrument(id)
+	constraint=instrument_alias_fk_instrument
+fk205: instrument_alias--type -> instrument_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=instrument_alias(type) references instrument_alias_type(id)
+	constraint=instrument_alias_fk_type
+fk206: instrument_alias_type--parent -> instrument_alias_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=instrument_alias_type(parent) references instrument_alias_type(id)
+	constraint=instrument_alias_type_fk_parent
+fk207: instrument_annotation--instrument -> instrument--id references source_end=zero_many target_end=one
+	example=instrument_annotation(instrument) references instrument(id)
+	constraint=instrument_annotation_fk_instrument
+fk208: instrument_annotation--annotation -> annotation--id references source_end=zero_many target_end=one
+	example=instrument_annotation(annotation) references annotation(id)
+	constraint=instrument_annotation_fk_annotation
+fk209: instrument_attribute--instrument -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=instrument_attribute(instrument) references instrument(id)
+	constraint=instrument_attribute_fk_instrument
+fk210: instrument_attribute--instrument_attribute_type -> instrument_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=instrument_attribute(instrument_attribute_type) references instrument_attribute_type(id)
+	constraint=instrument_attribute_fk_instrument_attribute_type
+fk211: instrument_attribute--instrument_attribute_type_allowed_value -> instrument_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=instrument_attribute(instrument_attribute_type_allowed_value) references instrument_attribute_type_allowed_value(id)
+	constraint=instrument_attribute_fk_instrument_attribute_type_allowed_value
+fk212: instrument_attribute_type--parent -> instrument_attribute_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=instrument_attribute_type(parent) references instrument_attribute_type(id)
+	constraint=instrument_attribute_type_fk_parent
+fk213: instrument_attribute_type_allowed_value--instrument_attribute_type -> instrument_attribute_type--id references source_end=zero_many target_end=one dashed=true
+	example=instrument_attribute_type_allowed_value(instrument_attribute_type) references instrument_attribute_type(id)
+	constraint=instrument_attribute_type_allowed_value_fk_instrument_attribute_type
+fk214: instrument_attribute_type_allowed_value--parent -> instrument_attribute_type_allowed_value--id references source_end=zero_many target_end=zero_one dashed=true
+	example=instrument_attribute_type_allowed_value(parent) references instrument_attribute_type_allowed_value(id)
+	constraint=instrument_attribute_type_allowed_value_fk_parent
+fk215: instrument_gid_redirect--new_id -> instrument--id references source_end=zero_many target_end=one dashed=true
+	example=instrument_gid_redirect(new_id) references instrument(id)
+	constraint=instrument_gid_redirect_fk_new_id
+fk216: instrument_tag--instrument -> instrument--id references source_end=zero_many target_end=one
+	example=instrument_tag(instrument) references instrument(id)
+	constraint=instrument_tag_fk_instrument
+fk217: instrument_tag--tag -> tag--id references source_end=zero_many target_end=one
+	example=instrument_tag(tag) references tag(id)
+	constraint=instrument_tag_fk_tag
+fk218: instrument_tag_raw--instrument -> instrument--id references source_end=zero_many target_end=one
+	example=instrument_tag_raw(instrument) references instrument(id)
+	constraint=instrument_tag_raw_fk_instrument
+fk219: instrument_tag_raw--editor -> editor--id references source_end=zero_many target_end=one
+	example=instrument_tag_raw(editor) references editor(id)
+	constraint=instrument_tag_raw_fk_editor
+fk220: instrument_tag_raw--tag -> tag--id references source_end=zero_many target_end=one
+	example=instrument_tag_raw(tag) references tag(id)
+	constraint=instrument_tag_raw_fk_tag
+fk221: instrument_type--parent -> instrument_type--id references source_end=zero_many target_end=zero_one dashed=true
+	example=instrument_type(parent) references instrument_type(id)
+	constraint=instrument_type_fk_parent
+in0: from-editing -> instrument--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=edit_instrument
+in1: from-editor -> instrument--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=1
+	example=editor_collection_instrument
+in2: from-relationships -> instrument--id references source_end=zero_many target_end=none dashed=true
+	foreign_keys=15
+	example=l_area_instrument, l_artist_instrument, l_event_instrument, l_genre_instrument, l_instrument_instrument, l_instrument_label, l_instrument_mood, l_instrument_place, l_instrument_recording, l_instrument_release, l_instrument_release_group, l_instrument_series, l_instrument_url, l_instrument_work
