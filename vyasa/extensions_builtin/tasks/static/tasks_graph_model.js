@@ -1,6 +1,6 @@
 import { logTasksPerf, traceTasksEdge } from './tasks_diagnostics.js';
 import {
-    TASKS_STYLE_ATTRS, applyTasksFilterAttributePolicy, resolveTasksNodeImage, sizeTaskNode, tasksNodeImageHero, tasksNodeLook, tasksNodeSubtitle, tasksUngroupModelForGrouping,
+    TASKS_STYLE_ATTRS, applyTasksFilterAttributePolicy, tasksLiftDropsEdge, resolveTasksNodeImage, sizeTaskNode, tasksNodeImageHero, tasksNodeLook, tasksNodeSubtitle, tasksUngroupModelForGrouping,
     tasksViewMatchesContext,
 } from './tasks_graph_core.js';
 
@@ -1169,7 +1169,7 @@ export function buildTasksCollapsedGraph(model) {
         const source = collapsedOwner(edge.source);
         const target = collapsedOwner(edge.target);
         const key = `${source}->${target}`;
-        if (source === target || seen.has(key)) continue;
+        if (tasksLiftDropsEdge(edge, source, target) || seen.has(key)) continue;
         seen.add(key);
         edges.push({ ...edge, source, target, kind: 'collapsed-proxy' });
     }
@@ -1464,7 +1464,7 @@ export function effectiveExpandedGroups(model, expandedSet) {
 }
 
 export function appendProjectedEdge(edges, seen, source, target, label = '', attrs = {}) {
-    if (!source || !target || source === target) return;
+    if (!source || !target || tasksLiftDropsEdge(attrs, source, target)) return;
     const key = `${source}->${target}`;
     const existing = seen.get(key);
     if (existing) {

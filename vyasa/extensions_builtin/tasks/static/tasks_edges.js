@@ -1,9 +1,9 @@
 import { logTasksDebugVerbose, traceTasksEdge } from './tasks_diagnostics.js';
-import { isTasksEdgeLabelVisible, tasksEdgeLabelZForMode } from './tasks_graph_core.js';
+import { isTasksEdgeLabelVisible, tasksEdgeEnds, tasksEdgeLabelZForMode } from './tasks_graph_core.js';
 import {
     TASKS_EDGE_LABEL_FOCUS_Z, TASKS_EDGE_LABEL_SELECTED_Z, TASKS_EDGE_LABEL_TEXT, TASKS_EDGE_LABEL_Z,
-    TASKS_NODE_LABEL_FONT_SIZE, TASKS_PAIR_LABEL_LIFT, tasksCssFontSize, tasksOpenArrowHeadPath,
-    tasksPairedEdgePath, tasksProminentEdgeLabelScale, tasksReviewBloomColor, tasksRouteHeadPath, tasksRoutePath, tasksSideWeightedRibbonPath,
+    TASKS_NODE_LABEL_FONT_SIZE, TASKS_PAIR_LABEL_LIFT, tasksCssFontSize, tasksEndMarkerPath,
+    tasksPairedEdgePath, tasksProminentEdgeLabelScale, tasksReverseBezierPath, tasksReviewBloomColor, tasksRouteHeadPath, tasksRoutePath, tasksSideWeightedRibbonPath,
     tasksTaperedArrowHeadPath, tasksTaperedBezierPath, tasksTrimBezierEnd,
 } from './tasks_paint.js';
 
@@ -82,6 +82,8 @@ export function createTasksEdgeRenderer(React, rf) {
                     : tasksPairedEdgePath(props, pairLift, props.data?.__pair_half__ || '');
                 // The arrowhead follows the last run, which a route states as points.
                 const headPath = route ? tasksRouteHeadPath(route) : path;
+                const tailPath = route ? tasksRouteHeadPath([...route].reverse()) : tasksReverseBezierPath(path);
+                const ends = tasksEdgeEnds(props.data);
                 // A sequence row is a horizontal line, so a centred label sits right on
                 // top of it. Lift it clear of the stroke.
                 // A pair's two halves share one midpoint, so both labels land on the
@@ -162,11 +164,14 @@ export function createTasksEdgeRenderer(React, rf) {
                 const taperTargetWidth = Math.min(taperSourceWidth * 0.1, arrowSize * 1.18 * 0.5);
                 // A routed edge is one even stroke: no ribbon, so the plain casing
                 // and BaseEdge below draw it.
+                // A taper points at its target, so only a plain arrow edge keeps it;
+                // any other end mark sits on one even stroke.
+                const taperArrow = ends.target === 'arrow' && ends.source === 'none';
                 const taperPath = route ? '' : props.data?.__pair_half__ ? tasksTaperedBezierPath(
                     path,
                     Number(props.style?.strokeWidth) || 1.9,
                     0
-                ) : tasksTaperedBezierPath(
+                ) : !taperArrow ? '' : tasksTaperedBezierPath(
                     tasksTrimBezierEnd(path, arrowSize * 0.85),
                     taperSourceWidth,
                     taperTargetWidth
@@ -183,13 +188,12 @@ export function createTasksEdgeRenderer(React, rf) {
                 const taperCasingPath = pairLift
                     ? tasksSideWeightedRibbonPath(path, Number(props.style?.strokeWidth) || 1.9, 0, casingStroke, Math.sign(pairLift))
                     : taperPath;
-                const edgeArrowPath = tasksTaperedArrowHeadPath(
-                    headPath,
-                    arrowSize,
-                    // The barb sits on the side the line was nudged toward, so a
-                    // pair reads as one double harpoon rather than two arrows.
-                    pairLift ? Math.sign(pairLift) : 0
-                );
+                // The barb sits on the side the line was nudged toward, so a
+                // pair reads as one double harpoon rather than two arrows.
+                const endMarks = [
+                    tasksEndMarkerPath(headPath, ends.target, arrowSize, pairLift ? Math.sign(pairLift) : 0),
+                    tasksEndMarkerPath(tailPath, ends.source, arrowSize, 0),
+                ].filter((mark) => mark?.d);
                 // Both halves of a pair are drawn HERE, in the call's element. React
                 // Flow paints every edge as its own group, so a mate drawn in its own
                 // group laid its paper casing over this half's colour and ate its barb
@@ -222,15 +226,8 @@ export function createTasksEdgeRenderer(React, rf) {
                 const mateStroke = (edgeUndimmed && props.data?.__pair_mate_stroke__)
                     || props.style?.stroke
                     || 'currentColor';
-                // UML message kinds. An asynchronous message takes the OPEN head
-                // -- two strokes, no fill -- because nobody is waiting on it and
-                // no value comes back. A synchronous call keeps the filled head,
-                // which is what waiting looks like, and a reply keeps its barb so
-                // an exchange still reads as one double harpoon. Only a view that
-                // names `sequence_message` can mark a row async at all.
-                const uml = Boolean(props.data?.__sequence_uml__);
-                const openHead = uml && String(props.data?.__sequence_message__ || '') === 'async';
-                const umlHeadPath = openHead ? tasksOpenArrowHeadPath(headPath, arrowSize, pairLift ? Math.sign(pairLift) : 0) : '';
+                // An asynchronous UML message takes the OPEN head because nobody
+                // waits on it; tasksEdgeEnds owns that choice with every other mark.
                 const umlLineWidth = Math.max(1.4, Number(props.style?.strokeWidth) || 1.9);
                 // Shift+E turns the words off across the view, and only the edge the
                 // reader asked for by name keeps its own. That is the W preview or a
@@ -315,15 +312,16 @@ export function createTasksEdgeRenderer(React, rf) {
                         strokeLinejoin: 'round',
                         pointerEvents: 'none',
                     }),
-                    !pairReply && !lineOff && !props.data?.__head_off__ && (openHead ? umlHeadPath : edgeArrowPath) && React.createElement('path', {
-                        d: openHead ? umlHeadPath : edgeArrowPath,
-                        fill: openHead ? 'none' : 'var(--vyasa-paper)',
+                    ...(!pairReply && !lineOff ? endMarks : []).map((mark, index) => React.createElement('path', {
+                        key: `end-casing-${index}`,
+                        d: mark.d,
+                        fill: mark.paint === 'stroke' ? 'none' : 'var(--vyasa-paper)',
                         stroke: 'var(--vyasa-paper)',
-                        strokeWidth: openHead ? casingStroke + 1.5 : casingStroke,
+                        strokeWidth: mark.paint === 'solid' ? casingStroke : casingStroke + 1.5,
                         strokeLinejoin: 'round',
                         strokeLinecap: 'round',
                         pointerEvents: 'none',
-                    }),
+                    })),
                     mateCasingPath && React.createElement('path', {
                         d: mateCasingPath,
                         fill: 'var(--vyasa-paper)',
@@ -392,16 +390,17 @@ export function createTasksEdgeRenderer(React, rf) {
                         opacity: props.style?.opacity ?? 1,
                         pointerEvents: 'none',
                     }),
-                    !pairReply && !lineOff && !props.data?.__head_off__ && (openHead ? umlHeadPath : edgeArrowPath) && React.createElement('path', {
-                        d: openHead ? umlHeadPath : edgeArrowPath,
-                        fill: openHead ? 'none' : (props.style?.stroke || 'currentColor'),
-                        stroke: openHead ? (props.style?.stroke || 'currentColor') : 'none',
-                        strokeWidth: openHead ? umlLineWidth : undefined,
+                    ...(!pairReply && !lineOff ? endMarks : []).map((mark, index) => React.createElement('path', {
+                        key: `end-mark-${index}`,
+                        d: mark.d,
+                        fill: { solid: props.style?.stroke || 'currentColor', stroke: 'none' }[mark.paint] ?? 'var(--vyasa-paper)',
+                        stroke: mark.paint === 'solid' ? 'none' : (props.style?.stroke || 'currentColor'),
+                        strokeWidth: mark.paint === 'solid' ? undefined : umlLineWidth,
                         strokeLinecap: 'round',
                         strokeLinejoin: 'round',
                         opacity: props.style?.opacity ?? 1,
                         pointerEvents: 'none',
-                    }),
+                    })),
                     mateArrowPath && React.createElement('path', {
                         d: mateArrowPath,
                         fill: mateStroke,

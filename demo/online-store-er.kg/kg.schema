@@ -11,23 +11,26 @@ base:
 palette=kg.palette
 
 @relations
+owns color=relation.owns
 places color=relation.places
+ships_to color=relation.ships_to
 contains color=relation.contains
 references color=relation.references
 settles color=relation.settles
-ships_to color=relation.ships_to
 classifies color=relation.classifies
-reviews color=relation.reviews
+nests color=relation.nests
+writes color=relation.writes
+rates color=relation.rates
+is_a color=relation.is_a
 
 @views
 entities:
 	source=base
 	group_by=domain
 	node_look=outline
-	edge_path=line
+	edge_path=orthogonal
 	color_by=kind
-	edge_label_from=note
-	caption="Every table and every foreign key. Each box is one table. Each row inside it is one column. Each edge label gives the cardinality."
+	caption="Each box is a table and each row in it is a column. A foreign key runs from its column to the key it references. The marks at each end give the cardinality in crow's-foot notation. A solid line is an identifying relationship. A dashed line is a non-identifying relationship."
 layered:
 	source=base
 	layout=layered
@@ -36,5 +39,4 @@ layered:
 	node_look=outline
 	edge_path=orthogonal
 	color_by=kind
-	edge_label_from=note
-	caption="Three bands. People place orders. Orders hold line items. Line items point at the catalog. An edge points from the referenced table to the table that holds the foreign key."
+	caption="Three bands. People place orders. Orders hold line items. Line items point at the catalog. Book and gift_card are subtypes of product, joined through one generalization point."

@@ -2,8 +2,11 @@
   "node_color_palettes": {
     "kind": {
       "Entity": "#2563eb",
+      "AssociativeEntity": "#0891b2",
+      "Subtype": "#7c3aed",
+      "Generalization": "#7c3aed",
       "PrimaryKey": "#ca8a04",
-      "ForeignKey": "#7c3aed",
+      "ForeignKey": "#db2777",
       "Column": "#64748b"
     },
     "domain": {
@@ -14,13 +17,17 @@
   },
   "edge_color_palettes": {
     "relation": {
+      "owns": "#0891b2",
       "places": "#16a34a",
+      "ships_to": "#0e7490",
       "contains": "#2563eb",
-      "references": "#7c3aed",
+      "references": "#4f46e5",
       "settles": "#ca8a04",
-      "ships_to": "#0891b2",
       "classifies": "#dc2626",
-      "reviews": "#db2777"
+      "nests": "#b91c1c",
+      "writes": "#db2777",
+      "rates": "#be185d",
+      "is_a": "#7c3aed"
     }
   }
 }

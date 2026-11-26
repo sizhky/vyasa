@@ -809,7 +809,7 @@ function edgeAnchorSides(sourceRect, targetRect, sourceNode = null, targetNode =
 // Attrs that set how an item is drawn or which role a node plays, never what
 // it says. Detail cards and filters skip them; layouts.py PRESENTATION_ATTRS
 // is the same set.
-export const TASKS_STYLE_ATTRS = new Set(['node_look', 'node_image', 'edge_path', 'edge_corner', 'canvas', 'subtitle_from', 'dashed', 'source_port', 'target_port', 'node_role', 'internals']);
+export const TASKS_STYLE_ATTRS = new Set(['node_look', 'node_image', 'edge_path', 'edge_corner', 'canvas', 'subtitle_from', 'dashed', 'source_port', 'target_port', 'source_end', 'target_end', 'node_role', 'internals']);
 export const TASKS_EDGE_CORNERS = ['sharp', 'round'];
 export const TASKS_NODE_IMAGES = ['inline', 'hero'];
 
@@ -927,6 +927,52 @@ export function tasksStraightRoute(sourceRect, targetRect, targetGap = 3) {
 // A node or edge the author marked `dashed` is drawn with a dashed stroke.
 export function tasksIsDashed(item) {
     return ['true', 'yes', '1'].includes(String(item?.dashed ?? '').trim().toLowerCase());
+}
+
+// The marks an author may put at either end of an edge. `one` .. `zero_many`
+// are crow's-foot cardinality; `triangle` is a generalization head.
+export const TASKS_EDGE_END_MARKERS = new Set(['none', 'arrow', 'open', 'one', 'zero_one', 'many', 'one_many', 'zero_many', 'triangle']);
+
+/**
+ * The one owner of what an edge draws at each end. An author's `source_end` or
+ * `target_end` wins; otherwise the target takes an arrow, an async UML message
+ * takes the open head, and an edge into a junction takes none.
+ * >>> tasksEdgeEnds({}) -> { source: 'none', target: 'arrow' }
+ * >>> tasksEdgeEnds({ source_end: 'zero_many', target_end: 'one' }) -> { source: 'zero_many', target: 'one' }
+ * >>> tasksEdgeEnds({ __head_off__: true }) -> { source: 'none', target: 'none' }
+ */
+export function tasksEdgeEnds(data) {
+    const pick = (value, fallback) => {
+        const name = String(value ?? '').trim().toLowerCase();
+        return TASKS_EDGE_END_MARKERS.has(name) ? name : fallback;
+    };
+    const asyncUml = Boolean(data?.__sequence_uml__) && String(data?.__sequence_message__ || '') === 'async';
+    const target = data?.__head_off__ ? 'none' : asyncUml ? 'open' : 'arrow';
+    return { source: pick(data?.source_end, 'none'), target: pick(data?.target_end, target) };
+}
+
+/**
+ * Lifting endpoints to a collapsed owner can merge both ends into one box; such
+ * an edge is internal to the box and is dropped. An authored self-reference
+ * (source equals target before the lift) is a fact about the box and survives.
+ * >>> tasksLiftDropsEdge({ source: 'a1', target: 'a2' }, 'a', 'a') -> true
+ * >>> tasksLiftDropsEdge({ source: 'a', target: 'a' }, 'a', 'a') -> false
+ */
+export function tasksLiftDropsEdge(edge, source, target) {
+    return source === target && edge?.source !== edge?.target;
+}
+
+// A self-loop leaves the right side, runs over the top-right corner, and comes
+// back down into the top edge, so it never crosses its own box.
+export function tasksSelfLoopRoute(rect, targetGap = 3, reach = 28) {
+    const right = rect.x + rect.width;
+    const exitY = rect.y + Math.min(24, rect.height * 0.3);
+    const entryX = right - Math.min(48, rect.width * 0.3);
+    const overY = rect.y - reach;
+    return [
+        { x: right, y: exitY }, { x: right + reach, y: exitY }, { x: right + reach, y: overY },
+        { x: entryX, y: overY }, { x: entryX, y: rect.y - targetGap },
+    ];
 }
 
 /**
@@ -1279,7 +1325,7 @@ export function tasksRouteEdges(nodes, edges, gutter = 44, presetRoutes = null) 
     const orthogonalRoutes = new Map();
     const routed = [];
     sourceEdges.map((edge, index) => ({ edge, index }))
-        .filter(({ edge }) => edge.data?.__edge_path__ === 'orthogonal' && rects[edge.source] && rects[edge.target])
+        .filter(({ edge }) => edge.data?.__edge_path__ === 'orthogonal' && edge.source !== edge.target && rects[edge.source] && rects[edge.target])
         .sort((a, b) => String(a.edge.id || '').localeCompare(String(b.edge.id || '')) || a.index - b.index)
         .forEach(({ edge, index }) => {
             const [sourcePort, targetPort] = portsOf(edge);
@@ -1295,6 +1341,11 @@ export function tasksRouteEdges(nodes, edges, gutter = 44, presetRoutes = null) 
         const edgePath = edge.data?.__edge_path__;
         // A point is a junction, so an edge into one draws no arrowhead.
         const headOff = targetGapOf(edge) === 0 ? { __head_off__: true } : {};
+        if (edge.source === edge.target && rects[edge.source]) {
+            const loop = tasksSelfLoopRoute(rects[edge.source], targetGapOf(edge));
+            const loopLabel = tasksRouteLabelPoint(loop, edge.label, obstacles, Number.parseFloat(edge.labelStyle?.fontSize) || 12);
+            return { ...edge, data: { ...edge.data, ...headOff, __route__: loop, __route_label__: loopLabel } };
+        }
         if (!edgePath || edgePath === 'ribbon') return headOff.__head_off__ ? { ...edge, data: { ...edge.data, ...headOff } } : edge;
         const [sourcePort, targetPort] = portsOf(edge);
         const route = edgePath === 'orthogonal' && orthogonalRoutes.has(index)

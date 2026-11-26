@@ -295,6 +295,60 @@ export function tasksOpenArrowHeadPath(bezierPath, size, side = 0) {
     ].join(' ');
 }
 
+// The same curve walked from its target back to its source, so the helpers
+// that read a path's last run can mark the source end.
+export function tasksReverseBezierPath(bezierPath) {
+    const nums = String(bezierPath || '').match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi)?.map(Number) || [];
+    if (nums.length < 8) return '';
+    const [x0, y0, x1, y1, x2, y2, x3, y3] = nums;
+    return `M ${x3} ${y3} C ${x2} ${y2} ${x1} ${y1} ${x0} ${y0}`;
+}
+
+/**
+ * The mark drawn where a path ends, for one name from TASKS_EDGE_END_MARKERS.
+ * `paint` is `solid` (filled in the edge colour), `stroke` (lines only, so the
+ * edge shows through an open head), or `outline` (stroked over a paper fill, so
+ * a crow's-foot circle or a generalization triangle reads hollow).
+ * Crow's-foot marks sit on the line in the order the reader meets them from
+ * the box: the many-fork touches the box, then a bar, then a circle.
+ * >>> tasksEndMarkerPath('M 0 0 C 0 0 0 0 100 0', 'none', 10) -> null
+ * >>> tasksEndMarkerPath('M 0 0 C 0 0 0 0 100 0', 'one', 10).paint -> 'outline'
+ */
+export function tasksEndMarkerPath(bezierPath, marker, size, side = 0) {
+    if (!marker || marker === 'none') return null;
+    if (marker === 'arrow') return { d: tasksTaperedArrowHeadPath(bezierPath, size, side), paint: 'solid' };
+    if (marker === 'open') return { d: tasksOpenArrowHeadPath(bezierPath, size, side), paint: 'stroke' };
+    const nums = String(bezierPath || '').match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi)?.map(Number) || [];
+    if (nums.length < 8) return null;
+    const [, , , , x2, y2, x3, y3] = nums;
+    const len = Math.hypot(x3 - x2, y3 - y2) || 1;
+    const ux = (x3 - x2) / len;
+    const uy = (y3 - y2) / len;
+    const s = Math.max(8, Number(size) || 10);
+    const w = s * 0.55;
+    const at = (back, across = 0) => [x3 - ux * back - uy * across, y3 - uy * back + ux * across];
+    const move = ([x, y]) => `M ${x} ${y}`;
+    const line = ([x, y]) => `L ${x} ${y}`;
+    const bar = (back) => `${move(at(back, w))} ${line(at(back, -w))}`;
+    const circle = (back) => {
+        const r = s * 0.3;
+        const [cx, cy] = at(back + r);
+        return `M ${cx + r} ${cy} A ${r} ${r} 0 1 0 ${cx - r} ${cy} A ${r} ${r} 0 1 0 ${cx + r} ${cy}`;
+    };
+    const fork = `${move(at(s))} ${line(at(0, w))} ${move(at(s))} ${line(at(0))} ${move(at(s))} ${line(at(0, -w))}`;
+    if (marker === 'triangle') {
+        return { d: `${move(at(0))} ${line(at(s * 1.2, s * 0.7))} ${line(at(s * 1.2, -s * 0.7))} Z`, paint: 'outline' };
+    }
+    const parts = {
+        one: [bar(s * 0.6), bar(s * 1.0)],
+        zero_one: [bar(s * 0.6), circle(s * 1.0)],
+        many: [fork],
+        one_many: [fork, bar(s * 1.3)],
+        zero_many: [fork, circle(s * 1.3)],
+    }[marker];
+    return parts ? { d: parts.join(' '), paint: 'outline' } : null;
+}
+
 // Slide the whole curve sideways, along the normal of its own chord. A reply
 // runs the other way, so its normal points the other way, and one signed lift
 // puts the two halves on opposite sides of the same path at any angle.

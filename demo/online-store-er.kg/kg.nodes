@@ -53,8 +53,14 @@ orders: orders
 		type=text
 		description=One of pending, paid, shipped, delivered, cancelled.
 		example=paid
+	orders-total: total
+		kind=Column
+		type=numeric(10,2)
+		derived=true
+		dashed=true
+		description=A derived attribute. It is the sum of quantity times unit_price over the order's lines, so no column stores it.
 order-item: order_item
-	kind=Entity
+	kind=AssociativeEntity
 	description=One line on an order. It is the join table between orders and product.
 	example=2 x "The Beginning of Infinity" at \$18.00 each.
 	order-item-order-id: order_id
@@ -103,7 +109,8 @@ category: category
 		description=Surrogate key.
 	category-parent-id: parent_id
 		kind=ForeignKey
-		type=bigint -> category.id, nullable
+		type=bigint -> category.id
+		nullable=true
 		description=The parent shelf. Null for a top-level category.
 	category-name: name
 		kind=Column
@@ -131,7 +138,7 @@ product: product
 		type=numeric(10,2)
 		description=Current list price.
 review: review
-	kind=Entity
+	kind=AssociativeEntity
 	description=A customer's rating of a product. One review per customer per product.
 	example=5 stars: "Changed how I think about explanations."
 	review-customer-id: customer_id
@@ -146,3 +153,33 @@ review: review
 		kind=Column
 		type=smallint check 1..5
 		description=Star rating.
+product-subtype: is a
+	kind=Generalization
+	node_look=point
+	disjoint=true
+	complete=false
+	description=The generalization point. Each subtype row shares its key with exactly one product row.
+book: book
+	kind=Subtype
+	description=A product that is a printed book.
+	example=Hardcover "The Beginning of Infinity".
+	book-id: id
+		kind=PrimaryKey
+		type=bigint -> product.id
+		description=The primary key is also a foreign key to the product's key.
+	book-isbn: isbn
+		kind=Column
+		type=text unique
+		example=978-0-670-02275-5
+gift-card: gift_card
+	kind=Subtype
+	description=A product that stores value to spend later.
+	example=A \$25 card emailed to a friend.
+	gift-card-id: id
+		kind=PrimaryKey
+		type=bigint -> product.id
+		description=The primary key is also a foreign key to the product's key.
+	gift-card-value: face_value
+		kind=Column
+		type=numeric(10,2)
+		example=25.00

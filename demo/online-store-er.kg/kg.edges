@@ -1,30 +1,39 @@
-r1: customer -> address ships_to note="1 to many"
-	description=A customer keeps zero or more addresses. Each address has exactly one owner.
-	example=address.customer_id -> customer.id
-r2: customer -> orders places note="1 to many"
+r1: address-customer-id -> customer-id owns source_end=zero_many target_end=one dashed=true
+	description=A customer keeps zero or more addresses. Each address has exactly one owner. The address has its own key, so the relationship is non-identifying.
+	example=address.customer_id references customer.id
+r2: orders-customer-id -> customer-id places source_end=zero_many target_end=one dashed=true
 	description=A customer places zero or more orders. Each order has exactly one customer.
-	example=orders.customer_id -> customer.id
-r3: address -> orders ships_to note="1 to many"
+	example=orders.customer_id references customer.id
+r3: orders-address-id -> address-id ships_to source_end=zero_many target_end=one dashed=true
 	description=One address can receive many orders. Each order ships to exactly one address.
-	example=orders.ship_address_id -> address.id
-r4: orders -> order-item contains note="1 to many"
-	description=An order holds one or more line items. Deleting an order deletes its lines.
-	example=order_item.order_id -> orders.id on delete cascade
-r5: product -> order-item references note="1 to many"
-	description=A product appears on many order lines. Together, r4 and r5 resolve the many-to-many link between orders and products.
-	example=order_item.product_id -> product.id
-r6: orders -> payment settles note="1 to many"
+	example=orders.ship_address_id references address.id
+r4: order-item-order-id -> orders-id contains source_end=one_many target_end=one
+	description=An order holds one or more line items. The order key is part of the line's key, so the relationship is identifying. Deleting an order deletes its lines.
+	example=order_item.order_id references orders.id on delete cascade
+r5: order-item-product-id -> product-id references source_end=zero_many target_end=one
+	description=A product appears on zero or more order lines. Together, r4 and r5 resolve the many-to-many link between orders and products.
+	example=order_item.product_id references product.id
+r6: payment-order-id -> orders-id settles source_end=zero_many target_end=one dashed=true
 	description=An order can have several payment attempts. At most one of them is captured.
-	example=payment.order_id -> orders.id
-r7: category -> product classifies note="1 to many"
-	description=A category holds many products. Each product sits on exactly one shelf.
-	example=product.category_id -> category.id
-r8: category -> category classifies note="0..1 to many"
-	description=A self-reference. A category can hold child categories, which forms a tree.
-	example=category.parent_id -> category.id
-r9: customer -> review reviews note="1 to many"
-	description=A customer writes zero or more reviews.
-	example=review.customer_id -> customer.id
-r10: product -> review reviews note="1 to many"
+	example=payment.order_id references orders.id
+r7: product-category-id -> category-id classifies source_end=zero_many target_end=one dashed=true
+	description=A category holds zero or more products. Each product sits on exactly one shelf.
+	example=product.category_id references category.id
+r8: category-parent-id -> category-id nests source_end=zero_many target_end=zero_one dashed=true
+	description=A self-reference. A category holds zero or more child categories. A top-level category has no parent, so the parent end is optional.
+	example=category.parent_id references category.id
+r9: review-customer-id -> customer-id writes source_end=zero_many target_end=one
+	description=A customer writes zero or more reviews. The customer key is part of the review's key.
+	example=review.customer_id references customer.id
+r10: review-product-id -> product-id rates source_end=zero_many target_end=one
 	description=A product receives zero or more reviews. The composite key allows one review per customer per product.
-	example=review.product_id -> product.id
+	example=review.product_id references product.id
+r11: book-id -> product-subtype is_a target_end=none
+	description=A book is a product. Its key is the product key.
+	example=book.id references product.id
+r12: gift-card-id -> product-subtype is_a target_end=none
+	description=A gift card is a product. Its key is the product key.
+	example=gift_card.id references product.id
+r13: product-subtype -> product-id is_a target_end=triangle
+	description=The generalization. The subtypes are disjoint, because a product is a book or a gift card but not both. The set is incomplete, because other products have no subtype row.
+	example=disjoint=true, complete=false
