@@ -5,6 +5,7 @@ color_by=kind
 
 @sources
 nodes=event.kg.nodes
+attrs=kg.attrs
 base:
 	edges=event.kg.edges
 palette=kg.palette

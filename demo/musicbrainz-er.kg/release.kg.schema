@@ -5,6 +5,7 @@ color_by=kind
 
 @sources
 nodes=release.kg.nodes
+attrs=kg.attrs
 base:
 	edges=release.kg.edges
 palette=kg.palette

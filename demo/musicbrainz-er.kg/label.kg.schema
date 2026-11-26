@@ -5,6 +5,7 @@ color_by=kind
 
 @sources
 nodes=label.kg.nodes
+attrs=kg.attrs
 base:
 	edges=label.kg.edges
 palette=kg.palette

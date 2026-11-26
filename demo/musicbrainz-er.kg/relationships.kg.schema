@@ -5,6 +5,7 @@ color_by=kind
 
 @sources
 nodes=relationships.kg.nodes
+attrs=kg.attrs
 base:
 	edges=relationships.kg.edges
 palette=kg.palette

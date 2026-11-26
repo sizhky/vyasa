@@ -5,6 +5,7 @@ color_by=kind
 
 @sources
 nodes=classification.kg.nodes
+attrs=kg.attrs
 base:
 	edges=classification.kg.edges
 palette=kg.palette

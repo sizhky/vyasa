@@ -5,6 +5,7 @@ color_by=kind
 
 @sources
 nodes=area.kg.nodes
+attrs=kg.attrs
 base:
 	edges=area.kg.edges
 palette=kg.palette

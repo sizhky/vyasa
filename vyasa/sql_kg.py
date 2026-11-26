@@ -187,6 +187,7 @@ color_by=kind
 
 @sources
 nodes={stem}.nodes
+attrs=kg.attrs
 base:
 \tedges={stem}.edges
 palette=kg.palette
@@ -209,6 +210,7 @@ def slug(text): return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 def write_pack(schema, module, out, title):
     out.mkdir(parents=True, exist_ok=True)
     (out / "kg.palette").write_text(PALETTE)
+    (out / "kg.attrs").write_text("@node_attrs\n")
     fk_cols = defaultdict(set)
     for s, c, _, _, _ in schema.fks: fk_cols[s].update(c)
     by_module = defaultdict(list)

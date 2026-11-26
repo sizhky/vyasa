@@ -368,6 +368,7 @@ node or edge attr → view → fence frontmatter or `@graph` line → site `kg_d
 | `canvas` | `plain`, `blueprint` | none, view-wide | `plain` |
 | `subtitle_from` | a node attr name | a node's own `subtitle=` wins | no subtitle |
 | `dashed` | `true` | node or edge attr only | solid |
+| `source_end`, `target_end` | `none`, `arrow`, `open`, `one`, `zero_one`, `many`, `one_many`, `zero_many`, `triangle` | edge attr only | source `none`; target `arrow`, `open` for an async sequence message, `none` into a junction |
 
 ```text
 @graph id=flow title="Flow" node_look=outline subtitle_from=summary
@@ -469,6 +470,31 @@ Reader gestures: hold `1` on a stacked node to peek, `1`+Enter to pin, double-ta
 
 Demos: `demo/transformer.kg` (MHA → `mha.kg` → `sdpa.kg`), `demo/browser-page-load.kg` (DNS, TCP, TLS 1.3 → key schedule, compositor).
 
+## ER Diagrams
+
+Draw an entity-relationship diagram as a KG pack in crow's-foot notation. The full vocabulary table is in `demo/online-store-er.md`.
+
+- A table is a parent node (`kind=Entity` or `kind=AssociativeEntity`). Each column is a child node with `kind=PrimaryKey|ForeignKey|Column`, `type=`, and `nullable=true` where it applies.
+- A foreign key is an edge from the foreign-key column to the referenced key column, not between the two tables. It reads from the many side to the one side: `fk1: orders--customer_id -> customer--id references source_end=zero_many target_end=one`.
+- A solid edge is identifying, because the foreign key is part of the primary key. A non-identifying edge has `dashed=true`.
+- A derived attribute takes `derived=true dashed=true`. For a supertype and its subtypes, the subtype edges meet at a `node_look=point` node, and that node's edge to the supertype takes `target_end=triangle`. Put `disjoint=` and `complete=` on the point node.
+- Do not add Chen-notation diamonds or double borders. They are ER-only looks.
+
+For a real schema, generate the pack from its DDL instead of writing it by hand:
+
+```bash
+vyasa sql-kg schema.sql [constraints.sql ...] -o out.kg --title "Name" \
+  [--module NAME=REGEX ...] [--exclude REGEX ...]
+```
+
+- It reads `CREATE TABLE`, inline `PRIMARY KEY`/`UNIQUE`/`REFERENCES`, and `ALTER TABLE ... ADD [CONSTRAINT n] PRIMARY KEY | UNIQUE | FOREIGN KEY`. Pass every file that holds keys.
+- It writes one top-level pack of subject areas. Each area node opens `<area>.kg.schema` in the same folder through `internals`. An area edge carries `foreign_keys=<count>`.
+- The crow's-foot ends come from the DDL. A `NOT NULL` foreign key gives `one` at the referenced end, and a nullable one gives `zero_one`. A foreign key that is the whole key, or a unique key, gives `zero_one` at the source end.
+- A table in another area that this area references is an `External` stub that opens that area. All tables in another area that reference this one form one `ExternalArea` node.
+- Area assignment: the first `--module` rule that matches wins. Next, a table joins the root of its longest table-name prefix, so `artist_alias_type` joins `artist`. A table left alone in its own area joins the area it links to most. Check the printed area sizes, then add `--module` rules for families that the prefix rule splits, such as `relationships=^l_`.
+- Keep each area under about 50 tables. One area pack with 120 tables and 960 nodes loads in 12 ms, but it may render slowly.
+- Record the generating command in the demo document, so the pack can be regenerated when the schema changes. See `demo/musicbrainz-er.md`.
+
 ## Slides
 
 Author new slide sequences inside `@views`. Each view owns zero or one ordered sequence, so one graph can keep several explanations:
@@ -548,6 +574,8 @@ e2: n2 -> n3 creates
 - Use another edge for another semantic relation between the same nodes.
 - Keep unique edge attrs inline only when UI/CLI can query or display them; otherwise omit dead text attrs.
 - `dashed=true` draws the edge dashed. Use it for a feedback path or an optional step.
+- `source_end=` and `target_end=` set the mark at each end. `one`, `zero_one`, `many`, `one_many`, and `zero_many` are crow's-foot cardinality. `triangle` is a hollow generalization head. An edge with any mark other than the default arrow is drawn as one even stroke instead of a taper.
+- A self-loop (`a -> a`) is drawn as a loop over the box's top-right corner. When groups collapse, an authored self-loop survives. An edge whose two ends land in one collapsed box only after the lift is dropped as internal to that box.
 - Edge order sets direction in a free graph. ELK lays out every node and edge in one pass; an edge that closes a cycle is laid out reversed, and the edge listed later is the one reversed. List structural edges before feedback edges such as `records` or a sequence's `returns`, or a writer node drops below the nodes that record into it.
 - A view with no `@views` entry selected merges every source. A sequence source then adds its calls and returns to the structure graph, so give the structure view its own `source=`.
 - In a free graph, `edge_path=orthogonal` follows the lanes ELK reserved; `ribbon` (the default) uses ELK's node positions only. Use `orthogonal` when edges cross groups.

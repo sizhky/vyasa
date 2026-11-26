@@ -1,5 +1,5 @@
 @node_attrs
 domain:
-  people: customer address
-  sales: orders order-item payment
-  catalog: category product review product-subtype book gift-card
+  people: customer customer-id customer-email customer-created-at address address-id address-customer-id address-line
+  sales: orders orders-id orders-customer-id orders-address-id orders-status orders-total order-item order-item-order-id order-item-product-id order-item-quantity order-item-unit-price payment payment-id payment-order-id payment-amount payment-status
+  catalog: category category-id category-parent-id category-name product product-id product-category-id product-sku product-price review review-customer-id review-product-id review-rating product-subtype book book-id book-isbn gift-card gift-card-id gift-card-value
